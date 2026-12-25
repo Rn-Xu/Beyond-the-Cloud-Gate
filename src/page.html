@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#142e37">
+<title>叩天门 · Beyond the Cloud Gate</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:fixed;left:-100px" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="32" cy="31" r="26"/><path d="M13 48 32 7 51 48M19 52l13-25 13 25M7 37l15-8M57 37l-15-8M32 4v55M26 44h12M23 49h18"/>
+</symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silence" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="arrows" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12ZM4 21 20 3"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15m8-12v15"/></symbol>
+<symbol id="vr" viewBox="0 0 24 24"><path d="M6 5H18q2 0 3 2l1 9q0 3-3 3h-2q-2 0-4-4h-2q-2 4-4 4H5q-3 0-3-3l1-9q1-2 3-2ZM6 10h2m8 0h2"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M2 12h20m-8-6 8 6-8 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="sword" viewBox="0 0 24 24"><path d="m12 1 2 5v10h-4V6ZM6 14q6 5 12 0m-6 3v5m-1 0h2"/></symbol>
+<symbol id="wind" viewBox="0 0 24 24"><path d="M2 10h13c7 0 4-9 0-5m-12 9h16q4 0 3-4M6 18h8q5 0 3 3"/></symbol>
+</defs></svg>
+<canvas id="scene" tabindex="0" aria-label="叩天门 3D"></canvas>
+<div id="shade"></div>
+<header id="top" class="bar">
+ <button class="badge playOnly" id="atlas" title="山图 M" data-tip="Atlas M"><svg><use href="#map"/></svg><span id="region"></span><small>M</small></button>
+ <div id="tools" class="bar">
+  <button id="vrBtn" title="进入头显" data-tip="WebXR"><svg><use href="#vr"/></svg><span>VR</span></button>
+  <button id="audio" title="声音 V" data-tip="Sound V"><svg><use href="#sound"/></svg></button>
+  <button id="day" class="playOnly" title="晨光与星夜 T" data-tip="Dawn / starlight T"><svg viewBox="0 0 24 24"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2ZM17 2v7m-3.5-3.5h7"/></svg></button>
+  <button id="hide" class="playOnly" title="隐藏界面 H" data-tip="Hide UI H"><svg><use href="#eye"/></svg></button>
+  <button id="full" title="全屏 G" data-tip="Fullscreen G"><svg><use href="#arrows"/></svg></button>
+  <button id="help" title="玩法与操作" data-tip="How to play"><svg><use href="#info"/></svg></button>
+  <button id="lang" title="English / 中文">EN</button>
+ </div>
+</header>
+<section id="intro">
+ <div class="kicker"><svg><use href="#mark"/></svg><i></i><span data-en="A SWORD IN THE SKY">云 上 剑 宗</span></div>
+ <h1 aria-label="叩天门">
+ <svg viewBox="0 0 502 161" fill="currentColor" stroke="none" xmlns="http://www.w3.org/2000/svg">
+ <g transform="skewX(-6) translate(19,1)">
+ <path d="M6 43Q11 38 23 44L53 37Q59 34 69 44Q63 52 58 81L63 88Q57 94 48 91L29 95Q24 109 19 99L12 57ZM27 53L29 84L45 82L50 47Z" fill-rule="evenodd"/>
+ <path d="M60 32Q79 30 108 17L120 13Q136 15 142 31Q134 34 134 43Q135 92 122 106Q116 117 110 109L93 90L108 95Q115 96 119 75L121 28L92 36Q96 40 92 60L90 132L85 151Q82 156 78 151L74 132L79 76Q81 39 75 40L68 41ZM78 144L72 158L75 137Z"/>
+ <path d="M189 36Q214 37 247 23Q264 16 274 26Q275 30 257 35L227 42Q220 44 206 47Q196 47 189 36ZM167 80Q205 74 226 66Q230 47 224 41L239 38Q249 41 244 54L241 63L281 55Q294 54 301 64Q301 68 291 68Q262 68 240 74L237 84Q204 140 146 152L167 139Q199 119 219 82L189 89Q180 92 167 80Z"/>
+ <path d="M230 79Q245 87 262 101L314 132L294 135L312 139Q284 141 270 132Q261 128 252 115L231 84ZM171 150L187 140L170 146Z"/>
+ <path d="M357 11Q361 7 370 11L391 20Q398 28 394 34Q386 45 379 36ZM336 49Q347 46 355 53Q358 60 354 71L349 130Q346 150 340 150Q330 139 333 123Q338 65 336 49ZM386 47L437 29Q446 23 452 25Q466 29 471 41Q465 47 465 58Q469 114 463 135Q460 149 448 153L424 127Q442 136 446 128Q450 104 449 66L447 39Q431 42 400 54Q393 57 386 47ZM332 91L330 131V113Z"/>
+ </g></svg>
+ </h1>
+ <div class="latin" lang="en">BEYOND THE CLOUD GATE</div>
+ <div class="startline">
+  <button id="enter" class="primary"><svg><use href="#sword"/></svg><span data-en="Ride the sword">御剑入山</span><svg><use href="#forward"/></svg></button>
+  <button id="walk"><span data-en="Explore on foot">徒步入山</span></button>
+ </div>
+ <button id="tour"><svg><use href="#play"/></svg><span data-en="Guided flight">随剑漫游</span><small>01′52″</small></button>
+</section>
+<section id="hud" class="playOnly">
+ <div id="goal" class="readout"><span id="next"></span><div id="seals"></div></div>
+ <div id="sign"><b></b><span></span></div>
+ <div id="crosshair"></div>
+ <div id="hint"><em></em><strong></strong><span></span></div>
+ <button id="exitTour"><span data-en="Take control">接手飞行</span><svg><use href="#forward"/></svg></button>
+ <div id="timeline"><i></i></div>
+ <div id="bottom">
+  <div id="keys"></div>
+  <div id="actions"><button id="ink" title="空中写剑 Q" data-tip="Skywriting Q"><svg><use href="#sword"/></svg><span data-en="Draw">写剑</span><small>Q</small></button><button id="act" class="primary"></button><button id="ride"></button></div>
+ </div>
+ <div id="touch">
+  <div id="pad"><i></i></div>
+  <div id="height"><button id="up">↑</button><button id="down">↓</button></div>
+ </div>
+</section>
+<button id="reveal" title="显示界面 H" data-tip="Show controls H">◇</button>
+<div id="overlay" hidden>
+ <section role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <button id="close" title="关闭" data-tip="Close"><svg><use href="#cross"/></svg></button>
+  <div id="panelMark" class="kicker"><svg><use href="#mark"/></svg><i></i><span data-en="CLOUD GATE">云 上 剑 宗</span></div>
+  <h2 id="panelTitle"></h2>
+  <div id="content"></div>
+ </section>
+</div>
+<div id="load"><div><svg><use href="#mark"/></svg><h2 data-en="Beyond the Cloud Gate">叩 天 门</h2><i></i><span data-en="Opening the mountain pass">正 在 入 山</span></div></div>
+<script>/*APP*/</script>
+<!--LICENSE-->
+</body></html>

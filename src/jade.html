@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14293a">
+<title>观龙台 · 玉宸 | 叩天门</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--ink:#13304a;--gold:#946229;--text:#faf3df;--fade:#394455}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#14293a;color:var(--text);font:15px 'Microsoft YaHei UI','PingFang SC',sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#vignette{position:fixed;inset:0;background:linear-gradient(180deg,#0d294c4f,transparent 21%,transparent 72%,#06173321 80%,#081a2f9b 100%);pointer-events:none}
+header,footer,aside,#show{opacity:0;visibility:hidden;transition:opacity .32s,visibility .32s}
+.ready:not(.clear) :is(header,footer,aside),.clear #show{visibility:visible;opacity:1}
+header{position:fixed;left:max(4.5vw,20px,env(safe-area-inset-left));top:max(5vh,22px,env(safe-area-inset-top));text-shadow:0 2px 15px #07192f99;pointer-events:none}
+header>div{display:flex;align-items:center;color:#fff6db;font:13px STSong,'SimSun',serif;letter-spacing:.27em}
+header>div:before,header>div:after{content:'';width:14px;height:1px;display:inline-block;background:#ffedce;margin:0 9px 0 0;opacity:.85}
+header>div:after{margin:0 0 0 5px;width:33px}
+h1{display:flex;align-items:center;gap:.19em;line-height:1;margin:11px 0 7px;font:500 clamp(38px,4vw,68px)/1.1 'STKaiti','KaiTi','Songti SC',serif;letter-spacing:.115em;color:#fffbed}
+h1 em{font:15px/1.14 'STKaiti','KaiTi',serif;background:#a03b29e6;color:#fff1ce;border:1px solid #ffdfb7;padding:4px 2px;border-radius:3px;letter-spacing:0;box-shadow:0 2px 15px #07192f25;writing-mode:vertical-rl}
+header small{font:11px/1.5 Georgia,serif;letter-spacing:.25em;margin-left:3px;color:#fff5de}
+aside,#show{position:fixed;top:max(5vh,22px,env(safe-area-inset-top));right:max(4vw,20px,env(safe-area-inset-right));display:flex;align-items:center;gap:8px}
+button,a{cursor:pointer;border:none;background:none;color:inherit;font:inherit;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap;outline-offset:4px;padding:0}
+aside button,#show{width:42px;height:42px;border:1px solid #faf0c891;background:#10263963;border-radius:50%;backdrop-filter:blur(9px);transition:color .3s,background .3s}
+button:hover,a:hover{color:#fff9d0}aside button:hover,#show:hover{background:#132b40bc}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#moon .sun,#pause .play,.night #moon .crescent,.still #pause .pause{display:none}
+.night #moon .sun,.still #pause .play{display:block}
+footer{position:fixed;left:50%;bottom:max(4.7vh,22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:16px}
+nav{background:#0e253bae;backdrop-filter:blur(14px);border:1px solid #eed6a483;padding:4px;border-radius:36px;display:flex;align-items:center;box-shadow:0 7px 30px #10263938}
+nav button{font:17px/1 'SimSun','Songti SC',serif;letter-spacing:.2em;text-indent:.2em;border-radius:28px;padding:0 25px;height:41px}
+nav button[aria-pressed=true]{color:#142938;background:linear-gradient(135deg,#fff5d8,#ecd29e);box-shadow:0 0 10px #ffe8b029}
+nav button[aria-pressed=false]:hover{background:#ffffe21f}
+footer p{margin:0;font-size:12px;letter-spacing:.135em;text-shadow:0 1px 5px #081c37cf;white-space:nowrap;color:#fff9ed}
+footer p b{display:inline-block;margin:0 12px;opacity:.67;font-weight:400}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(150deg,#0c2339,#1c4958);color:#fce4a0;letter-spacing:.25em;line-height:2.1;text-align:center;padding:24px;transition:opacity .49s;pointer-events:none}
+.ready #loading{opacity:0}.clear #vignette{display:none}
+#show{opacity:0;pointer-events:none}.clear #show{opacity:.56;pointer-events:auto}
+@media(max-width:650px),(max-height:540px){
+ aside{gap:6px;right:max(15px,env(safe-area-inset-right))}aside button,#show{width:36px;height:36px}
+ nav button{font-size:15px;padding:0 clamp(10px,4vw,20px);height:38px}
+ footer p{font-size:11px;letter-spacing:.05em}footer{gap:10px}footer p b{margin:0 6px}
+ h1{font-size:36px}h1 em{font-size:11px}header>div{font-size:11px}header small{font-size:9px}
+}
+@media(max-height:540px){header{top:16px}header h1{font-size:32px;margin-top:6px}header small,footer p{display:none}footer{bottom:13px}nav button{height:32px}aside{top:15px}}
+@media(max-width:348px){#save{display:none}nav button{padding:0 11px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="青龙玉宸三维模型。拖动旋转，滚轮或双指缩放。" tabindex="0"></canvas>
+<div id="vignette"></div>
+<header><div>叩天门</div><h1>玉宸<em>青龙</em></h1><small>YU CHEN</small></header>
+<aside aria-label="观龙选项">
+ <button id="moon" title="切换昼夜 (T)" aria-label="切换昼夜"><svg viewBox="0 0 24 24"><path class="crescent" d="M20.8 14.6A9.3 9.3 0 0 1 9.2 3.3a9.3 9.3 0 1 0 11.6 11.3Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g></svg></button>
+ <button id="pause" title="暂停或继续 (空格)" aria-label="暂停动作"><svg viewBox="0 0 24 24"><path class="pause" d="M8.5 5v14m7-14v14" stroke-width="2.5"/><path class="play" d="M7 4.5 19 12 7 19.5z"/></svg></button>
+ <button id="save" title="保存无界面画面 (P)" aria-label="保存画面"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+ <button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</aside>
+<footer>
+<nav aria-label="镜头"><button data-pose="0" aria-pressed="true">龙首</button><button data-pose="1" aria-pressed="false">腾云</button><button data-pose="2" aria-pressed="false">金睛</button><button data-pose="3" aria-pressed="false">探爪</button></nav>
+<p id="help">拖动环视<b>·</b>滚轮缩放<b>·</b>右键平移</p>
+</footer>
+<button id="show" title="显示界面 (H)" aria-label="显示界面"><svg viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button>
+<div id="loading">云起 · 观龙台</div>
+<!--LICENSE-->
+<script>/*APP*/</script></body></html>
