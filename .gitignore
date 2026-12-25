@@ -1,0 +1,34 @@
+# Installed dependencies, renders, test artefacts and generated builds
+node_modules/
+/production/
+/output/
+/stills/
+/work/
+/test-results/
+/playwright-report/
+/coverage/
+*.log
+*.tmp
+*.bak
+*.wav
+*.mp4
+*.webm
+*.zip
+__pycache__/
+*.pyc
+
+# Editor preferences, local credentials and personal settings
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.dpapi
+*.local

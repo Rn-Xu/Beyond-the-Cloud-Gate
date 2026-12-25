@@ -1,0 +1,7 @@
+# Preserve the templates exactly so that builds match the offline distribution.
+* -text
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.glb binary
+*.zip binary

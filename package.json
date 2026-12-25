@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "esbuild": "^0.25.11",
+    "playwright": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "iwer": "^2.10.0"
+  },
+  "name": "cloudgate",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node dev/build.cjs && node dev/jade.cjs",
+    "test": "node tests/all.cjs"
+  }
+}
