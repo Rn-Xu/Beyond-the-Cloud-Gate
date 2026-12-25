@@ -1,0 +1,32 @@
+叩天门　/　Beyond the Cloud Gate
+XR 作品介绍草稿　·　供作者审阅
+
+English title
+Beyond the Cloud Gate
+
+One-line pitch
+Fly through a mountain on a sword, draw a stroke in midair, and call a jade dragon out of the clouds.
+
+Description
+The first sound you hear is a bell under the eaves. The last one is a temple bell you ring yourself. Between them lies a floating mountain school inspired by Chinese xianxia.
+
+Twelve blades fan out beside you as you fly through the stone gate. At each landing, your sword turns in the air and settles beneath your feet. The mountain paths lead to an ancient sword, a lotus and an orrery. Visit them in any order. Pinch with both hands and draw with the right. When you let go, a flock of blades traces your stroke through three-dimensional space and dives into the seal. Turn the celestial rings and lanterns rise into the night. Ring the bell at the summit, then turn around. Yuchen, the jade dragon, rises from the clouds and looks you in the eye.
+
+The world supports free exploration on foot and in flight. When you dismount, Jiguang rises from your feet and slides into a jade scabbard. Summon it again to watch it draw, turn and lift you into the air. For headsets, use hand tracking or controllers. A short introductory flight, a mountain atlas and a continuous guided tour offer different ways into the same world on desktop and touch devices.
+
+AI and production workflow
+The creator chose the direction of a sword-riding xianxia world and the visual references for its mountains, materials and light. OpenAI Codex assisted with spatial design, procedural 3D modeling, shaders, interaction code, camera choreography and testing. Custom geometry builds the gate, curved roofs, arched bridges, a lotus with 33 individually shaped petals, sword sanctuary, orrery, hollow bell and dragon. The desktop dragon has 1,935 overlapping scales on a 119-joint spine. The body follows the aerial route by arc length. The jaw, whiskers, mane and four clawed limbs move independently. Five OpenAI ImageGen textures supply the sky, mist, vegetation, rock and architectural surfaces. OpenAI Sound generated an original instrumental score and seven environmental or interaction sounds. The runtime uses Three.js, WebGL 2, Web Audio and WebXR. No Meshy-generated assets were used.
+
+Viewing notes
+The guided tour was rendered frame by frame from the playable scene. The sound was mixed separately from the same eight assets. The 30-second edit uses the same rendered frames with its own mix. The five 4K stills come from the playable 3D world with the rider’s sword hidden. The lotus, orrery and vertical dragon portrait use dedicated camera angles. The stereo interaction clip was rendered frame by frame using scripted controller and hand inputs in the IWER WebXR emulator. The separate 12.4-second sword sequence was rendered in one continuous shot from free play. Physical headset testing is pending.
+
+中文简介
+檐下有一只小铃。穿过群山，最后一声钟要由你自己敲响。
+
+从听风台召剑起飞，穿过瀑布间的圆形天门，去山中寻找古剑、莲花与浑天仪。越过水亭的飞檐，霁光绕身一周，稳稳接住你。收剑时，剑尖对准身侧的青玉鞘，最后一寸剑光悄然没入鞘口。踏上朱桥，桥下流水潺潺，三层莲瓣向外舒展。伸手向空中写下一笔。松手时，群剑沿着你的轨迹飞向灵印。星印转动，天色渐暗，谷底升起灯火。待三印齐聚，登天阙宫叩钟。钟声还在梁间回荡，回身望向殿外，青龙玉宸已从云海探首，与你对望。
+
+创作说明
+作者选定了云海剑宗、第一人称御剑和手势互动的方向，并提出了山石、植被与光照的质感要求。创作中使用 OpenAI Codex 辅助设计空间、编写程序化建模与交互代码，使用 OpenAI ImageGen 生成五张天空与材质贴图，使用 OpenAI Sound 生成一段原创器乐配乐和七条环境及交互声音。山门、建筑、霁光剑、莲台剑阵、朱桥、玉莲、浑天仪、天钟与青龙均由程序建模。桌面版青龙由 119 节脊骨带动 1,935 片交叠的鳞甲，四肢、长须、鬃毛和下颌各有独立动作。未使用 Meshy 生成模型。世界使用 Three.js、WebGL 2、Web Audio 与 WebXR 运行。
+
+交付记录，供作者核对
+封面为作品启动场景实景渲染，隐藏菜单后保留标题。漫游片使用同一三维场景和导览镜头逐帧渲染，声音另行混合。30 秒短片取自相同的渲染帧。五幅 4K 图从场景中直接渲染，拍摄时隐藏了玩家的剑。玉莲、浑天仪和青龙竖图另选机位。双眼演示用 IWER 模拟 WebXR，由脚本驱动手柄和手部追踪，逐帧渲染。另附 12.4 秒朱桥归鞘与召剑的连续镜头，来自自由操作模式。参赛者姓名、公开链接与报名资料留给作者在正式提交时填写。尚未上传或投稿。

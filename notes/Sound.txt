@@ -1,0 +1,25 @@
+OpenAI Sound · 《叩天门》原创声音设计
+
+assets/score.mp3 · 112s
+An entirely original, sumptuous instrumental score for slowly exploring a daylight Chinese mountain monastery in the sky, then riding a sword above a golden ocean of clouds. High fidelity spacious recording, no vocals. A lyrical, distinctive but simple new Chinese pentatonic theme growing out of silence. 72 BPM. Tactile sparse guqin plucks and a single breathy xiao bamboo flute in a serene opening. Warm long orchestral strings gently unfold around 22 seconds, delicate yangqin and soaring expressive dizi arrive at 44 seconds for a powerful feeling of weightless, exhilarating flight, restrained rolling frame drum swells. Lush harmonies and organic woodwind textures with a magical uplifting crest at 75 seconds. Return to an intimate tender guqin, sustained bowed strings and soft fading woodwind phrase by 96 seconds, resolving to a full spacious ending with a few seconds of room tone. Beautiful dynamics, no abrupt cuts. No sung voices, no speech, no modern drumkit, no electronic dance beat.
+
+assets/pines.mp3 · 42s
+Seamlessly loopable stereo nature recording on a high mountain courtyard in the quiet early morning. Softly rustling pine tree canopy, sweet intermittent oriental magpie and thrush bird calls very clearly separated at natural intervals and distances, far-away valley breeze. Airy, natural luminous daybreak. Stable sound at beginning and end. No music, voices, footsteps or traffic.
+
+assets/falls.mp3 · 23s
+Isolated natural stereo ambience for a looping video game source, a broad thirty-foot waterfall splashing onto a rock pool heard from eight meters away. Bright lapping clear water foreground and soothing constant low powerful roar. Constant intensity. No birds, thunder, people or music.
+
+assets/wind.mp3 · 22s
+Seamless cinematic rushing wind bed, soaring through open high mountain air with slight fluctuations of speed, soft whistling of rushing wind over smooth metal and airy soft flutter of cloth in a continual jet stream. First person flight, clean stereo, no harsh microphone turbulence, thunder, vehicle, voices or music.
+
+assets/summon.mp3 · 5.8s
+Single ethereal sword summon sound effect, cinematic close stereo. A short vacuum pull of air gathers, then metallic clear shing of a sword drawn from a sheath at 0.65 seconds, immediately blooms into a fine shimmering resonant high ringing sound over a velvet bass impact. Slow magical sparkle trailing off into silence. No voices or music.
+
+assets/bell.mp3 · 10.4s
+A single, large mellow bronze Chinese temple bell struck only once at the beginning, distinct round wooden impact, a deep well-defined bronze body and sweet complex high overtones with long, low, natural resonance floating far into a mountain valley until silence. No music, no voices, no second strike.
+
+assets/steps.mp3 · 8.5s
+Dry close isolated foley of leather shoes walking on a smooth, slightly gritty stone terrace at a steady measured pace. Eight clear separated footfall impacts alternating heel and sole, beginning immediately, at a pace of one step each second. Silence between steps. No music, voices or other sounds.
+
+assets/chimes.mp3 · 12s
+A wind catching three small brass wind bells hanging from the corner of a Chinese wooden temple eave. Gentle bright pure tinkling at the start, pausing then another short natural flurry giving way to ringing soft decays. A dry isolated outdoor sound effect for a game, no music, no birds or people.

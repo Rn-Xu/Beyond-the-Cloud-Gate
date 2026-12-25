@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2025">
+<title>云上剑宗 · 叩天门实景图鉴</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--text:#fff7e6;--warm:#f3cd92;--muted:#b0c0be;--border:#a3bdb630;--bg:#0b2025;--book:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif}
+html{background:var(--bg);color:var(--text)}
+body{margin:0;background:radial-gradient(ellipse 86% 30% at 62% 5%,#183b42,transparent);font:16px/1.9 "Microsoft YaHei",system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+header,main,footer{max-width:1536px;width:91%;margin:0 auto}
+header,.row,nav,footer,.brand,.tools,.dbar{display:flex;align-items:center}
+header,.row,footer,.dbar{justify-content:space-between;gap:18px}
+header{padding:19px 0}
+.brand{font:600 20px/1 var(--book);letter-spacing:.2em;gap:12px}
+.brand svg{color:var(--warm);height:44px;width:44px;flex-shrink:0}
+a{color:inherit;text-decoration:none}
+button:not(:disabled),input{cursor:pointer}
+a:hover,button:hover{color:var(--warm)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+nav,.tools{flex-wrap:wrap;gap:14px 30px;font-size:15px}
+.enter,.enter:hover{display:inline-flex;align-items:center;justify-content:center;padding:10px 23px;background:var(--warm);color:#132b2f;letter-spacing:.085em;font-weight:600}
+.enter:hover{background:#ffdfad}
+.enter::after{content:"↗";font-family:Arial;margin-left:17px}
+section{margin:90px 0}
+.first{margin:0}
+.compare{position:relative;aspect-ratio:16/9;isolation:isolate;--at:55%;touch-action:pan-y}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.sun{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.line{position:absolute;left:var(--at);top:0;bottom:0;width:2px;background:#fff8de;transform:translateX(-50%);pointer-events:none}
+.line:after{content:"‹　›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #fff8de;color:#fff8de;background:#15313aa8;border-radius:50%;display:grid;place-items:center;font:21px/1 Georgia}
+#time{position:absolute;width:100%;height:100%;inset:0;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid var(--warm);outline-offset:4px}
+.time{position:absolute;top:4%;left:2.5%;letter-spacing:.2em;background:#09202ab8;padding:3px 12px;color:var(--text);font:16px/2 var(--book);pointer-events:none}
+.time.right{right:2.5%;left:auto}
+.under{padding:21px 0 26px;border-bottom:1px solid var(--border)}
+.under p{margin:0}
+h1,h2,h3{font-family:var(--book);font-weight:500;line-height:1.35;letter-spacing:.08em;margin:.15em 0}
+h1{font-size:clamp(24px,2.4vw,41px)}
+h2{font-size:clamp(28px,2.56vw,42px)}
+h3{font-size:24px}
+.eyebrow,small{font:13px/1.7 Georgia,serif;letter-spacing:.24em;color:var(--warm);text-transform:uppercase}
+p{margin:9px 0 0;color:var(--muted)}
+kbd{display:inline-block;font:15px/1.45 Georgia;border:1px solid #acc6bf6e;border-radius:4px;padding:0 6px;margin:0 2px;color:var(--text)}
+.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:31px 22px;margin:28px 0}
+button{appearance:none;border:0;padding:0;background:transparent;color:var(--text);font:inherit}
+.frame{text-align:left;display:block;grid-column:span 2}
+.frame:nth-child(5n+1),.frame:nth-child(5n+2){grid-column:span 3}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.frame .meta{padding:14px 0 0;display:flex;align-items:baseline;gap:15px}
+.frame strong{font:500 22px/1.4 var(--book);letter-spacing:.1em}
+.frame .caption{display:block;font-size:14px;color:var(--muted);margin-top:4px;text-wrap:pretty}
+.frame:hover img{box-shadow:0 0 0 2px var(--warm)}
+.split{display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(19px,4vw,76px);align-items:center;padding:37px 0;border-block:1px solid var(--border)}
+.split img{width:100%;display:block}
+.split h2{margin:.48em 0}
+.split a{color:var(--warm);display:inline-block;margin-top:23px;text-decoration:underline;text-underline-offset:6px}
+details{border-top:1px solid var(--border);padding:22px 0}
+summary{cursor:pointer;font:21px var(--book);letter-spacing:.1em}
+summary::marker{color:var(--warm)}
+details p{max-width:58em}
+details a{padding:9px 0;color:var(--warm);display:inline-block}
+footer{padding:20px 0 64px;border-top:1px solid var(--border)}
+dialog{width:min(96vw,1720px);max-width:none;max-height:97svh;margin:auto;color:var(--text);background:transparent;border:0;padding:0}
+dialog::backdrop{background:#050c10f5}
+dialog img,dialog video{display:block;width:100%;max-height:77svh;object-fit:contain;aspect-ratio:16/9}
+dialog [hidden]{display:none}
+#story{display:block;flex:1 1 auto;min-width:0}
+#watch{color:#122b2c;background:var(--warm);border-color:var(--warm)}
+.dbar button{cursor:pointer}
+.frame .at{margin-left:auto;color:var(--warm);font:14px/1.5 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1140px){#story span{display:block;margin:0!important;font-size:13px!important}}
+@media(max-width:850px){.dbar #controls{gap:6px}.dbar #controls button{padding:5px 8px;font-size:13px}}
+@media(max-width:380px){.dbar #controls{gap:4px;flex-wrap:wrap}.dbar #controls button{padding:4px 6px;font-size:12px}}
+.dbar{padding:12px 2px}
+.dbar div{display:flex;gap:10px;flex:none}
+.dbar button{border:1px solid #ffffff55;padding:3px 16px;font-size:15px}
+#story b{font:21px/1.5 var(--book);letter-spacing:.1em}
+#story span{color:var(--muted);font-size:15px;margin-left:22px}
+@media (max-width:880px){
+header,main,footer{width:93%}
+nav,.tools{gap:10px 16px}
+nav .film{display:none}
+.frame,.frame:nth-child(n){grid-column:span 3}
+.row,.split,footer{align-items:flex-start;display:flex;gap:16px;flex-direction:column}
+.places{gap:23px 17px}
+section{margin:61px 0}
+.under{gap:5px}
+#story span{display:block;margin:0}
+.split img{max-width:660px}
+}
+@media(max-width:600px){
+header{gap:8px;padding:15px 0}
+.brand{font-size:17px;gap:6px;letter-spacing:.13em}
+.brand svg{width:30px;height:30px}
+nav>a:not(.enter){display:none}
+.enter{padding:7px 15px;font-size:14px}
+body{font-size:14px}
+.places{display:block}
+.frame{margin-bottom:23px;width:100%}
+.time{font-size:13px;padding:0 8px}
+.line:after{height:38px;width:38px;font-size:15px}
+.eyebrow,small{font-size:11px;letter-spacing:.16em}
+.dbar{display:block}
+.dbar div{margin-top:10px}
+.dbar button{padding:5px 12px}
+.split{padding:25px 0}
+dialog img,dialog video{max-height:65svh}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="32" cy="31" r="26"/><path d="M13 48 32 7 51 48M19 52l13-25 13 25M7 37l15-8M57 37l-15-8M32 4v55M26 44h12M23 49h18"/></svg>云上剑宗</div>
+ <nav><a class="film" href="御剑漫游.mp4">漫游影片</a><a href="双眼操作演示.mp4">头显操作</a><a class="enter" href="叩天门.html">进入叩天门</a></nav>
+</header>
+<main>
+<section class="first">
+ <div class="compare">
+  <img src="Gallery/night.jpg" alt="夜色中的天门，群灯从山谷浮上来">
+  <img class="sun" src="Gallery/dawn.jpg" alt="晨光中的听风台，桃花与檐铃">
+  <div class="line"></div><span class="time">晨光</span><span class="time right">星夜</span>
+  <input id="time" aria-label="对照听风台的晨光与星夜" type="range" min="0" max="100" value="55">
+ </div>
+ <div class="row under"><div><small>Beyond the Cloud Gate</small><h1>听风台的朝与暮</h1></div><p>拖动金线，看同一座山从日出到入夜。入山后按 <kbd>T</kbd> 可随时切换。</p></div>
+</section>
+<section>
+ <div class="row"><div><div class="eyebrow">01　 /　 The pilgrimage</div><h2>跟着一柄剑去看山</h2></div><p>十五幅实景取自「随剑漫游」。点击放大，选「从这里看」播放对应片段。</p></div>
+ <div class="places" id="places"></div>
+ <div class="tools"><a class="enter" href="御剑漫游.mp4">看完整漫游　01′52″</a><a href="霁光归鞘.mp4">归鞘与召剑　00′12″</a><a href="Captions/CloudGate.zh.srt" download>中文字幕</a><a href="Captions/CloudGate.en.srt" download>English subtitles</a><a href="Cover.jpg">封面原图</a><a href="Art/JadeLotus.jpg">玉莲 · 4K</a><a href="Art/LunarClock.jpg">摘星楼 · 4K</a></div>
+</section>
+<section class="split">
+ <img src="Gallery/ink.jpg" loading="lazy" alt="从桃树间的木桥划过一道弧线，剑分出许多把，向莲花飞去">
+ <div>
+  <div class="eyebrow">02　 /　 Skywriting</div>
+  <h2>以手写剑</h2>
+  <p>站在照花汀的朱桥上，靠近莲花。按 <kbd>Q</kbd>，用鼠标划一笔。松开时，小剑会沿着笔迹排开，陆续飞入花心。触屏上点「写剑」，用指尖作画。</p>
+  <p>在支持手部追踪的头显中，双手捏合，用右手在前后、上下、左右三个方向运笔。松手时，群剑会走过你刚才划出的立体轨迹。</p>
+  <a href="双眼操作演示.mp4">观看 WebXR 双眼模拟演示　↗</a>
+ </div>
+</section>
+<section>
+ <div class="eyebrow">03　 /　 Yuchen</div><h2>云端见玉宸</h2>
+ <p style="margin-bottom:27px">龙角映着天光，须尾随风轻摆。在观龙台转动视角，看看从钟楼一掠而过的青龙。</p>
+ <div class="tools" style="margin-bottom:30px"><a class="enter" href="观龙台.html">进入观龙台　↗</a><a href="青龙出云.mp4">看实景短片　00′30″</a><a href="Art/Yuchen.jpg">龙首 · 4K</a><a href="Art/CloudGate.jpg">绕山 · 4K</a><a href="Art/Portrait.jpg">出云 · 竖屏 4K</a></div>
+ <details open><summary>六件三维作品</summary>
+ <p>可用支持 glTF 的三维软件打开。青龙附有六秒游动循环，另可单独观看玉莲开放、剑阵升起、天钟摆动和浑天仪运转。游戏中的云雾、反光与飞行轨迹由程序实时计算。</p>
+ <div class="tools"><a href="Models/Jiguang.glb" download>霁光剑 · GLB</a><a href="Models/Lotus.glb" download>照花汀 · 玉莲 GLB</a><a href="Models/Orrery.glb" download>浑天仪 · GLB</a><a href="Models/SwordArray.glb" download>莲台剑阵 · GLB</a><a href="Models/TempleBell.glb" download>天钟 · GLB</a><a href="Models/SwordDragon.glb" download>青龙玉宸 · GLB</a></div>
+ </details>
+ <details><summary>怎样进入云海</summary>
+ <p>电脑上打开「叩天门.html」，选「御剑入山」。穿门后在藏剑峰按 E 降落，向前靠近古剑，按 F 唤醒剑印。随后前往照花汀和摘星楼，最后在天阙宫叩钟。想随时换一座山，按 M 查看山图。</p>
+ <p>头显需要支持沉浸式 WebXR 的浏览器。将 Web.zip 解压并放在自己的 HTTPS 站点，打开后选 VR。操作演示使用 IWER 双眼模拟，尚未在实体头显上验证。</p>
+ <div class="tools"><a href="说明.txt">完整操作</a><a href="Web.zip" download>网页部署包</a></div>
+ </details>
+ <details><summary>从第一笔到整座山</summary>
+ <p>先搭出可以穿过的石环，再从檐下校准它和视线的关系。青瓦的弧度、松树的分枝和群剑的飞行都由程序生成。天空、云团、树枝与材质使用 ImageGen 生成的贴图。琴箫与环境声由 Sound 生成，游戏按距离、方向与速度混音。</p>
+ <div class="tools"><a href="Source.zip" download>完整工程</a><a href="参赛文案.txt">中英文创作说明</a><a href="Process/ImageGen.txt">图像提示词</a><a href="Process/Sound.txt">声音提示词</a></div>
+ </details>
+</section>
+</main>
+<footer><div><small>叩天门　 ·　 Beyond the Cloud Gate</small></div><a class="enter" href="叩天门.html">御剑入山</a></footer>
+<dialog id="light" aria-labelledby="heading">
+ <img id="still" alt="">
+ <video id="clip" tabindex="-1" controls playsinline preload="none" hidden src="御剑漫游.mp4"></video>
+ <div class="dbar"><div id="story"><b id="heading"></b><span id="desc"></span></div><div id="controls"><button id="watch" autofocus>从这里看</button><button id="prev">← 上一幅</button><button id="next">下一幅 →</button><button id="exit">关闭</button></div></div>
+</dialog>
+<script>
+const chapters=[
+ ['summon','檐下召剑','檐铃还在风里，剑已横到眼前。',0],
+ ['pass','穿过天门','望着石环中心，从瀑布之间飞过去。',7.7],
+ ['wake','十二剑开道','穿过天门，十二柄飞剑在两侧排成双翼。',12.59],
+ ['catch','回剑','霁光调转剑锋，绕一圈停在脚下。',19.95],
+ ['blade','藏剑峰','莲台托起古剑，两侧的十柄剑依次升起。',23.47],
+ ['roof','掠过飞檐','掠过亭顶，隔着朱桥看见桃花。',39.83],
+ ['spring','照花汀','桥下有流水，花间藏着第二枚灵印。',43.24],
+ ['lotus','玉莲初开','三层花瓣向外舒展，金露升出花心。',44.64],
+ ['leave','离桥','轻提剑尖，回望庭前两座水亭。',48.15],
+ ['stars','摘星楼','星环沿着原来的方向渐渐加速。',67.58],
+ ['twilight','暮色入珠','金色渐褪，天灯逐盏升起。',69.27],
+ ['palace','飞灯引路','跟着灯火，飞向天门上方的宫阙。',75.58],
+ ['bell','叩响天钟','唤醒剑、花、星三印，再来钟前。',87.13],
+ ['dragon','回首见龙','钟声越过群山，青龙玉宸从云间抬首。',95.49],
+ ['home','重见山门','回到出发的地方，试着自己飞一次。',103.64]
+]
+const $=id=>document.getElementById(id),time=$('time'),d=$('light')
+function mix(){time.parentElement.style.setProperty('--at',time.value+'%');time.setAttribute('aria-valuetext','晨光 '+time.value+'%，星夜 '+(100-time.value)+'%')}
+time.oninput=mix;mix()
+let index=0
+const clip=$('clip'),watch=$('watch')
+function stamp(t){return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function photo(){
+ clip.pause();clip.hidden=true;clip.tabIndex=-1;$('still').hidden=false
+ watch.textContent='从这里看'
+}
+watch.onclick=()=>{
+ if(!clip.hidden){photo();return}
+ const [key,name,desc,sec]=chapters[index]
+ clip.setAttribute('aria-label','从'+stamp(sec)+'播放'+name)
+ clip.poster='Gallery/'+key+'.jpg'
+ $('still').hidden=true;clip.hidden=false;clip.tabIndex=0;clip.currentTime=sec
+ watch.textContent='回到照片'
+ clip.play().catch(e=>{if(e.name!=='AbortError'&&!clip.hidden)photo()})
+}
+d.onclose=photo
+function choose(i){
+ photo()
+ index=(i+chapters.length)%chapters.length
+ const [file,title,desc]=chapters[index]
+ $('still').src='Gallery/'+file+'.jpg';$('still').alt=title
+ $('heading').textContent=String(index+1).padStart(2,'0')+'　'+title
+ $('desc').textContent=desc
+ if(!d.open){d.showModal();watch.focus({preventScroll:true})}
+}
+chapters.forEach(([file,name,explain,sec],i)=>{
+ const b=document.createElement('button')
+ b.className='frame'
+ b.innerHTML='<img loading="lazy" alt="" width="1920" height="1080" src="Gallery/'+file+'.jpg"><span class="meta"><small>'+String(i+1).padStart(2,'0')+'</small><strong>'+name+'</strong><span class="at">▷ '+stamp(sec)+'</span></span><span class="caption">'+explain+'</span>'
+ b.onclick=()=>choose(i);$('places').append(b)
+})
+$('prev').onclick=()=>choose(index-1)
+$('next').onclick=()=>choose(index+1)
+$('exit').onclick=()=>d.close()
+$('still').onclick=()=>choose(index+1)
+d.onkeydown=e=>{if(!clip.hidden&&e.target===clip)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(index+(e.key==='ArrowLeft'?-1:1))}}
+d.onclick=e=>{if(e.target===d)d.close()}
+</script>
+</body>
+</html>
