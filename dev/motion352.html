@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>循星实测 · 叩天门</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="先看这里.html"><svg viewBox="0 0 46 48" width="40" height="42" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 41V12h30v29M3 17Q16 16 23 5q7 11 20 12M4 22h38M15 41V26h16v15M12 41h7m8 0h7M2 41h9m24 0h9"/><path d="M23 17v-5m-2.5 2.5h5M23 30l1.2 3.8L28 35l-3.8 1.2L23 40l-1.2-3.8L18 35l3.8-1.2Z" fill="currentColor" stroke-width=".7"/></svg><span data-en="Cloud Gate">叩天门</span></a>
+ <span class="edition">3.0　/　H35.2</span>
+ <nav id="book" aria-label="动作">
+  <button id="Return" aria-pressed="true" data-en="Return and sheathe">落剑归鞘</button>
+  <button id="Draw" aria-pressed="false" data-en="Summon">贴栏召剑</button>
+ </nav>
+ <div class="actions"><button id="lang" aria-label="English">EN</button><a class="start" href="叩天门.html" data-en="Enter world  ↗">入山试玩　↗</a></div>
+</header>
+<main>
+ <section class="projection">
+   <div id="comp">
+    <figure><div class="frame"><div class="clip"><video muted playsinline preload="auto" id="v0"></video><img hidden alt="H35.1" id="j0"></div></div>
+    <figcaption><b>H35.1</b><output id="p0"></output><a id="a0" target="_blank" rel="noopener"></a></figcaption></figure>
+    <figure><div class="frame"><div class="clip"><video muted playsinline preload="auto" id="v1"></video><img hidden alt="H35.2" id="j1"></div></div>
+    <figcaption><b>H35.2</b><output id="p1"></output><a id="a1" target="_blank" rel="noopener"></a></figcaption></figure>
+    <div id="warning" role="alert" hidden></div>
+   </div>
+   <div class="graph">
+     <svg id="chart" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 68H1000M0 35H1000" stroke="#b1cebf38" stroke-width=".7"/><path class="line" id="line0"/><path class="line" id="line1"/><path id="marker" stroke="#ffefcf" stroke-width="1.75" d="M0 1V70"/></svg>
+     <input type="range" id="scrub" min="0" max="217" value="97" step="1" aria-label="逐帧查看">
+   </div>
+   <div class="tools">
+     <div class="switch transport"><button id="step0" aria-label="上一帧">‹</button><button id="play" data-en="Play">播放</button><button id="step1" aria-label="下一帧">›</button></div>
+     <output id="index"></output>
+     <div class="switch"><button id="quarter">¼×</button><button id="half">½×</button><button id="normal">1×</button></div>
+     <div class="switch"><button id="left" data-en="Left">左眼</button><button id="right" data-en="Right">右眼</button><button id="both" data-en="Stereo">双眼</button></div>
+   </div>
+   <p id="detail"></p>
+ </section>
+ <aside>
+  <div class="eyebrow"><span id="measure"></span><i></i><span>IWER　/　PC</span></div>
+  <h1 id="name"></h1>
+  <p class="intro" id="lead"></p>
+  <div id="cues"></div>
+  <div class="result" id="stats"></div>
+  <p id="explain"></p>
+  <div class="bottom"><a id="movie0" target="_blank" rel="noopener">H35.1　MP4 ↗</a><a id="movie1" target="_blank" rel="noopener">H35.2　MP4 ↗</a></div>
+ </aside>
+</main>
+<div class="below">
+ <details><summary data-en="What these numbers measure">数字是怎样测得的</summary>
+ <div id="notes"></div>
+ <p><a href="Records/Trail/Blade.json" target="_blank" rel="noopener" data-en="Motion records ↗">动作记录 ↗</a>　<a href="验收记录.md" target="_blank" rel="noopener" data-en="Test results ↗">完整验收记录 ↗</a></p>
+ </details>
+</div>
+<footer><span><a href="先看这里.html" data-en="Visitor guide">游历指南</a><a href="五曜留影.html" data-en="Models and views">五曜留影</a><a href="五曜入剑.mp4" data-en="H35 film">H35 影片</a></span><span data-en="Five Lights  ·  In motion">叩天门　·　循星实测</span></footer>
+<script>/*APP*/</script>
+</body></html>

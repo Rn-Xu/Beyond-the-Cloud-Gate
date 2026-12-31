@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>五曜留影 · 叩天门</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="先看这里.html"><svg viewBox="0 0 46 48" width="40" height="42" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 41V12h30v29M3 17Q16 16 23 5q7 11 20 12M4 22h38M15 41V26h16v15M12 41h7m8 0h7M2 41h9m24 0h9"/><path d="M23 17v-5m-2.5 2.5h5M23 30l1.2 3.8L28 35l-3.8 1.2L23 40l-1.2-3.8L18 35l3.8-1.2Z" fill="currentColor" stroke-width=".7"/></svg><span data-en="Cloud Gate">叩天门</span></a>
+ <span class="edition">3.0　/　H35.2</span>
+ <nav id="book" aria-label="展览分区"></nav>
+ <div class="actions"><button id="lang" aria-label="English">EN</button><a class="start" href="叩天门.html" data-en="Enter world  ↗">入山试玩　↗</a></div>
+</header>
+<main>
+ <section class="mount" aria-label="展品">
+  <div id="stage">
+   <div id="frame" role="group">
+    <div id="after" class="panel"><img id="new" alt="H35.2"></div>
+    <div id="before" class="panel"><img id="old" alt="H35.1"></div>
+    <div id="divider"><span>‹　›</span></div>
+    <div id="oldTag">H35.1</div><div id="newTag">H35.2</div>
+    <input type="range" min="0" max="100" value="39" id="split" aria-label="对照位置">
+   </div>
+   <canvas hidden id="model" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放"></canvas>
+   <div id="compass" hidden aria-hidden="true"><span>上</span><i></i></div>
+   <div id="busy" role="status" hidden></div>
+   <div class="angle" id="angle"></div>
+   <output id="meshNote" data-study=""></output>
+  </div>
+  <div id="timeBar" hidden><button id="run" data-en="Play motion">播放动作</button><input type="range" id="seek" min="0" max="1" step=".002" value="0" aria-label="动画进度"><output id="time"></output></div>
+  <div class="under" id="stillBar">
+    <div class="switch" id="picture"></div>
+    <div class="inspect"><button id="mag" type="button" aria-pressed="false" aria-controls="frame">放大 2×</button>
+     <a id="original" target="_blank" rel="noopener" data-en="Open image ↗">查看原图 ↗</a>
+    </div>
+    <div class="stepping"><button id="prev" aria-label="上一景">←</button><output id="number"></output><button id="next" aria-label="下一景">→</button></div>
+  </div>
+  <div class="under" id="artBar" hidden>
+    <div class="switch" id="angles"></div>
+    <div class="switch surface"><button id="spin" aria-pressed="false" data-en="Spin">转台</button><button id="clay" aria-pressed="false" data-en="Clay">素胎</button><button id="grille" aria-pressed="false" data-en="Wire">线框</button></div>
+  </div>
+ </section>
+ <aside>
+   <div class="eyebrow"><span id="count"></span><i></i><span id="theme"></span></div>
+   <h1 id="name"></h1><p class="intro" id="caption"></p>
+   <div id="art" hidden>
+     <select id="objects" aria-label="选择藏品"></select>
+     <div class="switch full" id="quality"></div>
+     <div id="assemblies">
+       <div class="ribbon"><label for="disperse" data-en="Separate parts">分件查看</label><output id="spread"></output></div>
+       <input type="range" min="0" max="100" value="0" id="disperse">
+       <div id="parts" class="parts"></div>
+     </div>
+     <p id="studioNote"></p>
+     <div class="bottom"><span id="faces"></span><a id="glb" href="Axis/Pear.glb" download data-en="Save GLB ↓">保存 GLB ↓</a></div>
+   </div>
+   <div id="still">
+     <label class="hiddenLabel" for="scenes" data-en="Camera view">选择视角</label>
+     <select id="scenes"></select>
+     <div id="tiles" class="tiles"></div>
+     <div id="orbital">
+       <div class="ribbon"><label for="around" data-en="Walk around">环看一周</label><output id="degrees">0°</output></div>
+       <input type="range" id="around" min="0" max="16" step="1" value="0">
+     </div>
+     <div class="switch full" id="devices"></div>
+     <div class="switch full" id="eyes" hidden></div>
+     <p id="caption2"></p>
+     <button class="leaf" id="swap"></button>
+   </div>
+ </aside>
+</main>
+<footer><span><a href="先看这里.html" data-en="Visitor guide">游历指南</a><a href="循星实测.html" data-en="In motion">飞剑实测</a><a href="五曜入剑.mp4" data-en="H35 film">H35 影片</a></span><span data-en="Five Lights  ·  Collected studies">叩天门　·　五曜留影</span></footer>
+<!--DATA-->
+<!--LICENSE-->
+<script>/*APP*/</script>
+</body></html>

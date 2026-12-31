@@ -27,10 +27,10 @@ for(let [k,i] of [['zh',2],['en',3]]){
 }
 if(process.argv.includes('--captions'))process.exit(0)
 for(let i=0;i<N;i++){
- const file='work/rushes/'+String(i).padStart(5,'0')+'.jpg'
+ const file='work/rushes-v2/'+String(i).padStart(5,'0')+'.jpg'
  if(!fs.existsSync(file)||fs.statSync(file).size<30000)throw Error('Missing frame '+i)
 }
-let args=['-v','error','-stats','-y','-framerate','60','-i','work/rushes/%05d.jpg','-i','work/journey-mix.wav','-i','production/Captions/CloudGate.zh.srt','-i','production/Captions/CloudGate.en.srt',
+let args=['-v','error','-stats','-y','-framerate','60','-i','work/rushes-v2/%05d.jpg','-i','work/journey-mix.wav','-i','production/Captions/CloudGate.zh.srt','-i','production/Captions/CloudGate.en.srt',
 '-map','0:v','-map','1:a','-map','2:s','-map','3:s','-vf','scale=iw:ih:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,fade=t=out:st=110.71:d=1.24',
 '-c:v','libx264','-crf','18','-preset','fast','-threads','8','-profile:v','high','-level:v','4.2','-maxrate','22500k','-bufsize','41000k','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',
 '-c:a','aac','-b:a','256k','-c:s','mov_text','-disposition:s:0','0','-disposition:s:1','0','-metadata:s:s:0','language=zho','-metadata:s:s:1','language=eng','-metadata','title=叩天门 · Beyond the Cloud Gate','-metadata','comment=Continuous guided flight, rendered from the playable 3D experience.','-movflags','+faststart','-t','112','production/CloudGate.mp4']

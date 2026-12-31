@@ -1,0 +1,24 @@
+.tower{display:grid;align-items:center;grid-template-columns:1.29fr 1fr;gap:6%;margin-block:4.25em 5.75em}
+.tower small{font:12px/1.5 Georgia;letter-spacing:.25em;color:var(--gilt)}
+.tower h2{font:clamp(31px,2.6vw,60px)/1.5 var(--kai);letter-spacing:.075em;margin:.15em 0 .3em}
+.tower p{font-size:.98em;letter-spacing:.035em;color:#c1d4d9;line-height:1.94}
+.look{display:block;position:relative;color:var(--paper);height:100%;min-height:328px;overflow:hidden;isolation:isolate}
+.look img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:30% center;transition:transform 1s}
+.look:hover img{transform:scale(1.025)}
+.look span{position:absolute;left:5%;bottom:6%;font:1.1em var(--song);letter-spacing:.12em;text-shadow:0 2px 6px #000}
+.look span:after,.chapters span:after{content:" ↗";color:var(--gilt);letter-spacing:0}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;margin-top:1.65em}
+.chapters a{display:block;line-height:1.3}
+.chapters img{width:100%;aspect-ratio:1.74/1;object-fit:cover;margin-bottom:.56em;display:block}
+.chapters .orb{position:relative;overflow:hidden;aspect-ratio:1.74/1;margin-bottom:.56em}
+.chapters .orb img{width:200%;max-width:none;position:absolute;top:50%;transform:translateY(-50%);aspect-ratio:2016/1104;margin:0}
+.chapters a:last-child{overflow:hidden}
+.chapters span{font:1em var(--song);display:block;letter-spacing:.035em}
+.tower a:hover span,.fieldlink{color:var(--gilt)}
+.hero .fieldlink{white-space:nowrap}
+@media(max-width:1060px){.mast{gap:2vw}.mast nav{gap:2.3vw}.mast .crest{letter-spacing:.07em}.crest small{letter-spacing:0}.tower{gap:4%;grid-template-columns:1fr 1fr}.chapters{gap:7px}.tower p{font-size:.9em}}
+@media(max-width:825px){.tower{display:block;margin-block:3em}.look{min-height:0;aspect-ratio:16/9;margin-bottom:1.2em}.tower h2{font-size:clamp(24px,5.45vw,36px)}.tower p{line-height:1.87}.chapters span{font-size:.93em}.chapters img{margin-bottom:.41em}.mast .crest{white-space:nowrap}}
+@media(max-width:970px){.mast nav a.hide-mid{display:none}}
+@media(max-width:450px){.mast .crest small{font-size:11px;padding-left:.35em}.chapters{gap:11px}.chapters span{font-size:13px;letter-spacing:.004em}.chapters span:after{content:""}}
+@media(max-width:375px){.mast .crest svg{width:24px;height:24px}.mast .crest{gap:.38em}}
+@media(prefers-reduced-motion:reduce){.look:hover img{transform:none}}

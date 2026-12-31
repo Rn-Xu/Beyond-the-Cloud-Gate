@@ -2,7 +2,7 @@
 // frame poses and scripted controller/hand inputs. Only used by the lab build.
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const rig=require('../tests/rig.cjs'),browser=require('../tests/browser.cjs')
-const first=process.argv.includes('--preview'),fps=30,n=first?255:1200
+const first=process.argv.includes('--preview'),fps=30,n=first?425:1200
 const dir='output/playwright/'+(first?'stereo-test':'stereo')
 fs.mkdirSync(dir,{recursive:true})
 browser(async(p,errors)=>{
@@ -41,12 +41,22 @@ browser(async(p,errors)=>{
        device.primaryInputMode='hand'
        h.right.position.set(.191,1.36,-.418);h.left.position.set(-.191,1.36,-.418)
      }
+     if(i>=301&&i<335){
+       const u=smooth(i,301,334)
+       h.right.position.set(.191-.353*u,1.36+.106*u,-.418-.106*u)
+       h.left.position.set(-.191-.061*u,1.36-.064*u,-.418+.049*u)
+     }
      if(i===301||i===406)h.right.updatePinchValue(1)
      if(i===328||i===531)h.right.updatePinchValue(0)
      if(i===335){cues.draw=i/fps;h.left.updatePinchValue(1);h.right.updatePinchValue(1)}
      if(i>=335&&i<380){
        const u=smooth(i,335,379)
-       h.right.position.set(-.224+.458*u,1.397+.096*Math.sin(u*Math.PI*2),-.418-.073*Math.sin(u*Math.PI))
+       h.right.position.set(-.162+.435*u,1.466+.093*Math.sin(u*Math.PI*2),-.524-.067*Math.sin(u*Math.PI))
+     }
+     if(i>=380&&i<=405){
+       const u=smooth(i,380,405)
+       h.right.position.set(.273-.082*u,1.466-.106*u,-.524+.106*u)
+       h.left.position.set(-.252+.061*u,1.296+.064*u,-.369-.049*u)
      }
      if(i===380){cues.cast=i/fps;h.right.updatePinchValue(0);h.left.updatePinchValue(0)}
      if([539,588,604,652,679,727,755,803].includes(i))h.left.updatePinchValue(1)

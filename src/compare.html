@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>叩天门 · 新旧对照</title>
+<style>
+ *{box-sizing:border-box}
+ :root{--jade:#a9d9ce;--gold:#ffda93;--ink:#eef3ec;--mute:#89a8ad;--rule:#42606975;--kai:STKaiti,KaiTi,"Songti SC",serif;color:var(--ink);background:#0a1d28;font-family:"Microsoft YaHei",sans-serif}
+ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 6%,#21505a65,transparent 58%),linear-gradient(153deg,#102b36,#091923)}
+ header,.controls,.legend,.pages,.keys,.row,.side{display:flex;align-items:center}
+ main{width:min(96vw,1776px,max(820px,calc((100dvh - 238px) * 1.7778)));margin:auto;padding:3vh 0 2.1vh}
+ header{justify-content:space-between;margin-bottom:17px}
+ .row{gap:12px}
+ .mark{border:1px solid #e8ca99ab;font:20px var(--kai);color:#f9cf8d;padding:4px 6px 6px;border-radius:2px}
+ h1,h2,p{margin:0;font-weight:400}h1{font:clamp(24px,2.06vw,39px) var(--kai);letter-spacing:.09em}
+ small,.mini{font-size:12px;color:var(--mute);letter-spacing:.1em}
+ .mini{font-family:Georgia,serif;letter-spacing:.174em;color:var(--gold)}
+ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+ button:hover,button:focus-visible{color:var(--gold);outline-color:var(--gold)}
+ .pages{gap:16px;font-size:12px;font-variant-numeric:tabular-nums}
+ .pages button{width:35px;height:35px;border:1px solid var(--rule);border-radius:50%;font:22px Georgia,serif}
+ #frame{position:relative;isolation:isolate;touch-action:none;cursor:ew-resize;width:100%;aspect-ratio:16/9;background:#061217;overflow:hidden;border:1px solid #bdad795f;--at:39%}
+ #frame:focus-visible{outline:2px solid var(--gold)}
+ #frame>img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;pointer-events:none;user-select:none}
+ #old{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+ #seam{position:absolute;left:var(--at);inset-block:0;transform:translateX(-50%);width:2px;background:#fff3cc;box-shadow:0 0 10px #04151a66;pointer-events:none}
+ #seam>div{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff3c8;
+   border:1px solid #ffeead;border-radius:50%;width:46px;height:46px;background:#102733cc;font:20px Georgia,serif;box-shadow:0 4px 20px #0004}
+ .tag{position:absolute;top:18px;padding:7px 14px;border-radius:2px;background:#071f29df;pointer-events:none;font-size:14px;letter-spacing:.2em}
+ .left{left:19px}.right{right:19px;color:var(--gold)}
+ .controls{justify-content:space-between;padding:14px 1px;gap:15px}
+ .legend{gap:16px;min-width:0}h2{color:var(--gold);font:clamp(19px,1.5vw,28px) var(--kai);letter-spacing:.1em;white-space:nowrap}
+ #caption{font:clamp(14px,1.11vw,18px)/1.55 var(--kai);letter-spacing:.025em;color:#d2dfda}
+ .keys{border:1px solid var(--rule);flex-shrink:0}
+ .keys button{width:65px;padding:8px 0;font-size:13px}
+ .keys button[aria-pressed=true]{background:#d7b8841c;color:var(--gold)}
+ nav{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#457071 transparent;padding:3px 0 6px;scroll-snap-type:x proximity}
+ nav button{position:relative;width:clamp(97px,9vw,158px);aspect-ratio:16/9;flex:none;overflow:hidden;isolation:isolate;scroll-snap-align:center;border:1px solid var(--rule);background:#152f39}
+ nav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ nav span{position:absolute;inset:auto 0 0;text-align:left;padding:17px 8px 7px;background:linear-gradient(transparent,#04131cdb);font:15px var(--kai)}
+ nav button[aria-current=true]{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+ nav button:not([aria-current=true]):not(:hover) img{opacity:.76}
+ footer{display:flex;justify-content:space-between;line-height:1.7;font-size:12px;color:var(--mute);padding-top:7px;gap:11px}
+ #frame:fullscreen{display:flex;align-items:center;justify-content:center;background:black;height:100%;width:100%;border:0}
+ #frame:fullscreen>img{object-fit:contain}
+ @media(max-width:960px){
+   main{width:94vw}header{margin-bottom:12px}.mini{display:none}.legend{display:block}
+   #caption{margin-top:6px}.keys button{width:51px}.tag{top:9px;font-size:12px;padding:5px 10px}.left{left:9px}.right{right:9px}}
+ @media(max-width:680px){
+   main{padding-top:17px}.controls{display:block;padding-top:16px}.legend{min-height:94px}
+   .keys{width:max-content;margin:0 auto}.keys button{width:77px;padding:10px 0}
+   .pages{gap:8px}.pages button{width:29px;height:29px}
+   nav button{width:125px}#seam>div{width:34px;height:34px}
+   .mark{display:none}footer{flex-direction:column;gap:4px}
+   h1{font-size:22px}small{letter-spacing:.01em}}
+ @media(orientation:landscape) and (max-height:560px){main{padding:6px 0;width:min(92vw,154vh)}header{display:none}.controls{padding:7px 0}.legend{min-height:0}#caption{display:none}}
+</style>
+<body>
+<main>
+ <header>
+  <div class="row"><span class="mark">鉴</span><h1>叩天门 · 新旧对照</h1><span class="mini">BEYOND THE CLOUD GATE</span></div>
+  <div class="pages"><button id="prev" title="上一幅" aria-label="上一幅">‹</button><span id="count"></span><button id="next" title="下一幅" aria-label="下一幅">›</button></div>
+ </header>
+ <div id="frame" tabindex="0" role="slider" aria-label="原版所占比例" aria-valuemin="0" aria-valuemax="100">
+   <img id="fresh" alt="精修版">
+   <img id="old" alt="原版">
+   <div class="tag left">原版</div><div class="tag right">精修</div>
+   <div id="seam"><div>‹　›</div></div>
+ </div>
+ <section class="controls">
+   <div class="legend"><h2 id="where"></h2><p id="caption"></p></div>
+   <div class="keys">
+     <button data-split="100">原版</button><button data-split="50">对照</button><button data-split="0">精修</button><button id="expand">全屏</button>
+   </div>
+ </section>
+ <nav aria-label="场景选择"></nav>
+ <footer><span>同机位实景渲染　·　拖动分界线查看两版</span><span>左右键翻页，Shift 加左右键移动分界线，双击画面切换全屏</span></footer>
+</main>
+<script>
+const items=/*PAIRS*/[]
+const $=x=>document.getElementById(x),frame=$('frame'),nav=document.querySelector('nav')
+const toggles=Array.from(document.querySelectorAll('[data-split]'))
+let page=0,amount=42,drag=false
+const src=s=>'data:image/jpeg;base64,'+s
+const pad=v=>String(v).padStart(2,'0')
+function split(x){
+ amount=Math.max(0,Math.min(100,x))
+ frame.style.setProperty('--at',amount+'%')
+ frame.setAttribute('aria-valuenow',String(Math.round(amount)))
+ $('seam').hidden=amount===0||amount===100
+ document.querySelector('.left').hidden=amount<16
+ document.querySelector('.right').hidden=amount>84
+ toggles.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.split===0?amount===0:+b.dataset.split===100?amount===100:amount>0&&amount<100)))
+}
+const buttons=items.map(([name,caption,before,after],i)=>{
+ const b=document.createElement('button'),img=document.createElement('img'),span=document.createElement('span')
+ img.src=src(after);img.loading='lazy';img.alt='';span.textContent=name
+ b.append(img,span);b.onclick=()=>load(i);nav.append(b);return b
+})
+function load(i){
+ page=(i+items.length)%items.length
+ const [name,caption,before,after]=items[page]
+ $('old').src=src(before);$('fresh').src=src(after)
+ $('where').textContent=name;$('caption').textContent=caption
+ $('count').textContent=pad(page+1)+' / '+pad(items.length)
+ buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===page)))
+ buttons[page].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})
+}
+function trace(e){const b=frame.getBoundingClientRect();split(100*(e.clientX-b.left)/b.width)}
+frame.onpointerdown=e=>{drag=true;frame.setPointerCapture(e.pointerId);trace(e)}
+frame.onpointermove=e=>{if(drag)trace(e)}
+frame.onpointerup=frame.onpointercancel=frame.onlostpointercapture=()=>{drag=false}
+toggles.forEach(b=>b.onclick=()=>split(+b.dataset.split))
+$('prev').onclick=()=>load(page-1);$('next').onclick=()=>load(page+1)
+frame.ondblclick=$('expand').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await frame.requestFullscreen()}
+ catch{window.open($('fresh').src,'_blank','noopener')}
+}
+addEventListener('keydown',e=>{
+ if(e.key==='Home')split(100)
+ else if(e.key==='End')split(0)
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    const d=e.key==='ArrowLeft'?-1:1
+    if(e.shiftKey)split(amount+d*4);else load(page+d)
+ }else return
+ e.preventDefault()
+})
+split(amount);load(0)
+document.body.classList.add('ready')
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>叩天门 · 云上剑宗 2.1</title>
+<style>
+:root{color-scheme:dark;--ink:#08171a;--paper:#f8edd5;--gold:#e4bf87;--rule:#c6deda35;--kai:KaiTi,STKaiti,"Songti SC",SimSun,serif;--aux:"Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.7 var(--aux)}
+a{color:inherit;text-decoration:none;transition:color .18s,border-color .18s,background .18s}
+h1,h2,h3,p{font-weight:400;margin:0}
+a:focus-visible{outline:2px solid #fff1bd;outline-offset:5px}
+a:hover{color:#ffe0a3}
+svg{display:block}
+.wrap{width:min(88%,1760px);margin:auto}
+header{position:relative;min-height:520px;height:clamp(510px,43vw,980px);isolation:isolate;display:flex;flex-direction:column}
+#panorama{position:absolute;inset:0;z-index:-2;background:url("Gallery/view21/hero.jpg") no-repeat right 45%/auto 116%;background-color:#15333b}
+header:before,header:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+header:before{background:linear-gradient(90deg,#09191eef 1%,#10222bdc 14%,#102029a1 27%,#15252d36 41%,transparent 56%),linear-gradient(180deg,#101d2660 0%,transparent 21%,transparent 68%,#08171af9 99%,var(--ink))}
+header:after{background:radial-gradient(ellipse at 4% 73%,#081a215c,transparent 53%)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:clamp(74px,6vw,110px);border-bottom:1px solid #ffefcc4a}
+.mast{display:flex;align-items:center;gap:13px;color:#ffe7bd}
+.mast svg{width:38px;stroke-width:1.6;fill:none;stroke:currentColor}
+.mast>span{letter-spacing:.23em;font:20px var(--kai)}
+.mast small{font:13px Georgia;letter-spacing:.14em;color:#e1d3b7;padding-left:14px;border-left:1px solid #f8e6ca59}
+nav .links{display:flex;align-items:center;gap:clamp(24px,2.8vw,56px);color:white;letter-spacing:.08em;text-shadow:0 1px 4px #08141f,0 0 16px #142339}
+nav .links a{padding:12px 0}
+.intro{flex:1;display:flex;align-items:center}
+.copy{width:48%;color:#fffae9;padding:40px 0 52px}
+h1{display:flex;align-items:flex-start;gap:1.3vw}
+h1 svg{width:min(29vw,535px);height:auto;overflow:visible;filter:drop-shadow(0 5px 10px #04101844)}
+h1:after{content:"御剑";display:block;color:#fff0d5;font:clamp(14px,1.19vw,24px)/1.14 var(--kai);letter-spacing:.1em;border:1px solid #f2c998;background:#a63e2c;writing-mode:vertical-rl;padding:6px 3px;margin-top:1.06vw;border-radius:2px;box-shadow:0 0 0 3px #9b382e}
+.roman{font:clamp(12px,1.05vw,20px)/1.5 Georgia,serif;letter-spacing:.34em;margin-top:.9em;color:#f6dcaf;white-space:nowrap}
+.copy p{font:clamp(19px,1.6vw,34px)/1.8 var(--kai);letter-spacing:.13em;margin:clamp(18px,2.1vw,42px) 0;color:#fff4db;text-shadow:0 2px 8px #09141b}
+.cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta a{min-height:48px;padding:12px clamp(16px,1.6vw,31px);display:inline-flex;align-items:center;gap:13px;border-radius:2px;font:16px/1.5 var(--aux);letter-spacing:.08em}
+.cta svg,.row svg,footer svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.go{color:#14282e;background:linear-gradient(105deg,#fff0ca,#eac18d);box-shadow:0 5px 15px #07141640}
+.go:hover{background:#fff4df;color:#091a1d}
+.film{border:1px solid #ffefd48c;background:#10212759}
+.film:hover{background:#102326b3;border-color:#fff0cf}
+.heroLink{position:absolute;bottom:7%;right:6%;color:#ffefcf;display:flex;align-items:center;gap:10px;letter-spacing:.18em;font-size:13px;text-shadow:0 2px 4px #000}
+.heroLink span{font:italic 14px Georgia;color:#ffe1ad}
+.heroLink:before{content:"";width:45px;height:1px;background:#ffefcf90}
+section{padding:22px 0 49px}
+.label{display:flex;align-items:center;gap:16px;margin-bottom:23px}
+h2{font:clamp(25px,2.05vw,44px) var(--kai);letter-spacing:.16em}
+.label:after{content:"";height:1px;background:var(--rule);flex:1}
+.label a{order:3;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold);letter-spacing:.075em;padding:7px 0}
+.label a:hover{text-decoration:underline;text-underline-offset:4px}
+.label span{font:13px Georgia;letter-spacing:.21em;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.1vw,45px)}
+.plate{display:block;position:relative}
+.art{width:100%;aspect-ratio:2.04;overflow:hidden;position:relative;border-radius:2px}
+.art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s ease}
+.art:after{content:"";position:absolute;inset:0;border:1px solid #fcedd530;transition:border-color .25s}
+.plate:hover img{transform:scale(1.045)}
+.plate:hover .art:after{border-color:#f8deae}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:19px;color:#f5e5c7}
+h3{font:clamp(22px,1.7vw,34px) var(--kai);letter-spacing:.12em}
+.row svg{color:var(--gold);transition:transform .25s}
+.plate:hover svg{transform:translate(3px,-3px)}
+.plate p{margin:10px 0 0;color:#a9c3c0;font-size:14px;line-height:1.85}
+.plate .tag{position:absolute;top:12px;left:12px;background:#102228c7;color:#fff2d4;border:1px solid #dec59c66;text-align:center;font:15px/1.8 Georgia;width:34px}
+#watch{padding-top:15px}
+.cinema{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center}
+.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#061114;border-radius:2px;outline:1px solid #e4dabb30}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);margin:23px 0 0;gap:12px}
+.chapters button{border:0;background:transparent;cursor:pointer;font:18px/1.6 var(--kai);color:#eee1c6;letter-spacing:.05em;text-align:left;border-top:1px solid #799b964f;padding:12px 0;display:flex;align-items:center;gap:10px;white-space:nowrap;flex-wrap:wrap}
+.chapters button[aria-current=true],.chapters button:hover{color:#ffe4ae;border-color:#efc682;background:linear-gradient(#c9964717,transparent)}
+.chapters button small{color:#acbfbb;font:14px Georgia;letter-spacing:.05em}
+.chapters button[aria-current=true] small{color:var(--gold)}
+.chapters button:focus-visible,.queue button:focus-visible{outline:2px solid #ffe2ab;outline-offset:3px}
+@media(max-width:1080px){.chapters{grid-template-columns:repeat(3,1fr);gap:5px 14px}.chapters button{font-size:17px}}
+@media(max-width:550px){.chapters{grid-template-columns:repeat(3,1fr);gap:5px 10px}.chapters button{font-size:16px;display:grid;gap:4px}.chapters button small{font-size:13px}}
+.queue button{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:17px;cursor:pointer;font:16px/1.4 var(--aux);width:100%;padding:15px 3px;color:#d7e4de;background:none;border:none;border-bottom:1px solid var(--rule);text-align:left}
+.queue button:first-child{border-top:1px solid var(--rule)}
+.queue button:hover,.queue button[aria-pressed=true]{color:#f3ca90}
+.queue button[aria-pressed=true] b{background:currentColor}
+.queue b{width:8px;height:8px;transform:rotate(45deg);border:1px solid #cfbb90}
+.queue small{font:16px Georgia;letter-spacing:.05em}
+.queue a{display:inline-block;color:var(--gold);margin-top:14px;font-size:13px}
+#desc{font-size:14px;margin-top:20px;line-height:1.84;color:#accecb;min-height:3.68em}
+footer{padding:24px 0 40px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;color:#95afaf}
+footer p{font-size:13px;line-height:1.94}
+footer div{display:flex;gap:23px;flex-wrap:wrap}
+footer a{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#d7c8a5}
+footer svg{width:16px}
+@media(min-width:2130px){header{max-width:2300px;margin:auto}header:after{box-shadow:inset 54px 0 42px -21px var(--ink),inset -54px 0 42px -21px var(--ink)}}
+@media(max-width:1100px){.wrap{width:91%}.heroLink{right:4.5%}#panorama{background-size:auto 103%;background-position:64% 66%}h1 svg{width:32vw}.cta a{font-size:14px;gap:8px}.copy p{letter-spacing:.07em}.queue button{font-size:14px;padding:12px 3px}.queue small{font-size:14px}#desc{margin-top:14px;font-size:13px}.plate p{font-size:13px}footer{flex-direction:column}}
+@media(max-width:800px){.wrap{width:90%}header{height:auto;min-height:0}.links a:nth-child(2){display:none}nav{min-height:64px}.mast{gap:8px}.mast>span{font-size:17px}.mast small{font-size:12px;padding-left:9px}.mast svg{width:30px}nav .links{gap:16px;font-size:13px}.intro{align-items:flex-end;min-height:71vw}.copy{width:65%;padding:22vw 0 60px}h1 svg{width:38vw}header:before{background:linear-gradient(180deg,#102734a6,transparent 20%,transparent 47%,#08171ac2 74%,var(--ink)),linear-gradient(90deg,#091d25ab,transparent 80%)}#panorama{background-size:cover;background-position:64% 20%}.heroLink{bottom:5%;font-size:11px}.heroLink:before{width:25px}.roman{font-size:11px}.grid{gap:20px;grid-template-columns:1fr}.plate{display:grid;grid-template-columns:41% 1fr;gap:18px;align-items:center}.art{aspect-ratio:1.62}.row{margin:0}.plate .tag{top:7px;left:7px;font-size:12px;width:26px}.cinema{grid-template-columns:1fr;gap:23px}.queue button{padding:14px 2px;font-size:15px}.queue small{font-size:16px}.queue a{margin-top:6px}.plate p{margin-top:7px}section{padding-bottom:37px}.label{margin-bottom:17px}}
+@media(max-width:580px){nav{min-height:60px}.mast small{display:none}nav .links a:first-child{display:none}#panorama{background-size:auto 99vw;background-position:68% top}.intro{min-height:0}.copy{padding:61vw 0 14px;width:100%}.heroLink{display:none}header:before{background:linear-gradient(180deg,#0d202989 0,transparent 17%,transparent 48vw,#08171a8a 71vw,var(--ink) 99vw)}header:after{background:none}h1 svg{width:52vw}h1{gap:4vw}h1:after{font-size:12px;padding:5px 2px}.roman{font-size:10px;margin-top:11px;letter-spacing:.27em}.copy p{font-size:17px;letter-spacing:.05em;margin:15px 0 17px}.cta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cta a{justify-content:center;padding:9px;min-height:45px;font-size:14px}.plate{gap:14px;grid-template-columns:38% 1fr}.plate h3{font-size:20px}.plate p{font-size:12px;line-height:1.68}.art{aspect-ratio:1.27}.label span{font-size:11px}.row svg{width:16px}.queue button{gap:10px}.queue button span{font-size:14px}footer div{gap:16px}}
+@media(max-width:480px){nav .links{gap:12px}nav .links a:last-child{display:none}.label a{font-size:13px}.label{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.655fr);gap:16px}
+.photos a{position:relative;overflow:hidden;border-radius:2px;background:#102427}
+.photos a:last-child{grid-column:3;grid-row:1/3}
+.photos img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .65s}
+.photos a:last-child img{position:absolute;inset:0;aspect-ratio:9/16}
+.photos span{position:absolute;inset:auto 0 0;padding:26px 20px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between;font:20px/1.6 var(--kai);letter-spacing:.08em;background:linear-gradient(transparent,#061217c4);color:#fff4d8}
+.photos svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.photos a:hover img{transform:scale(1.035)}
+.photos a:hover span{color:var(--gold)}
+@media(max-width:760px){.photos{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.photos span{font-size:15px;padding:10px 10px 6px}.photos svg{width:14px;height:14px}.photos a:last-child{grid-column:1/3;grid-row:auto;aspect-ratio:2}.photos a:last-child img{object-position:50% 41%}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 19h16"/></symbol>
+</defs></svg>
+<header>
+<div id="panorama" role="img" aria-label="云海之上，青龙在天门前抬首"></div>
+<nav class="wrap"><div class="mast"><svg viewBox="0 0 64 64"><circle cx="32" cy="31" r="26"/><path d="M13 48 32 7 51 48M19 52l13-25 13 25M7 37l15-8M57 37l-15-8M32 4v55M26 44h12M23 49h18"/></svg><span>云上剑宗</span><small>WEBXR　/　2.1</small></div>
+<div class="links"><a href="#explore">观景</a><a href="#watch">影像</a><a href="同机位对照.html">静帧对照</a><a href="动态对照.html">动态对照</a><a href="实测报告.html">实测记录</a></div>
+</nav>
+<div class="wrap intro"><div class="copy">
+<!--TITLE-->
+<div class="roman">BEYOND THE CLOUD GATE</div>
+<p>御剑过天门，叩钟见青龙。</p>
+<div class="cta">
+<a class="go" href="叩天门.html">进入仙境 <svg><use href="#arrow"/></svg></a>
+<a class="film" href="#watch" id="play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>观看短片</a>
+</div>
+</div></div>
+<a class="heroLink" href="同机位对照.html#view-hero"><span>01 / 54</span> 云中相见</a>
+</header>
+<div class="wrap">
+<section id="explore">
+<div class="label"><h2>观景</h2><span>EXPLORE</span></div>
+<div class="grid">
+<a class="plate" href="同机位对照.html#view-profile"><div class="art"><img src="Gallery/view21/profile.jpg" alt="迎光的龙鬃与耳后金边"><span class="tag">I</span></div><div><div class="row"><h3>同机位对照</h3><svg><use href="#up"/></svg></div><p>拖动分界线查看 54 组新旧实景，含 20 组模拟双眼画面。</p></div></a>
+<a class="plate" href="观龙台.html"><div class="art"><img src="Gallery/view21/front.jpg" alt="青龙正面"><span class="tag">II</span></div><div><div class="row"><h3>观龙台</h3><svg><use href="#up"/></svg></div><p>选择「巡龙」环视青龙，切换正面、侧面与背面，暂停留影。</p></div></a>
+<a class="plate" href="万象阁.html"><div class="art"><img src="Gallery/view21/lotusSeal.jpg" alt="天钟莲花纹"><span class="tag">III</span></div><div><div class="row"><h3>万象阁</h3><svg><use href="#up"/></svg></div><p>转动十件独立模型，切换线框、慢放动画或保存 GLB 文件。</p></div></a>
+</div>
+</section>
+<section id="watch">
+<div class="label"><h2>影像</h2><span>FILMS</span><a href="动态对照.html">逐帧看新旧两版 ↗</a></div>
+<div class="cinema">
+<video controls playsinline preload="none" poster="Gallery/view21/gate.jpg" id="screen" aria-label="叩天门影片"></video>
+<div class="queue"><div id="menu"></div><p id="desc" aria-live="polite"></p><a id="save" download>保存当前影片 ↓</a></div>
+</div>
+<div class="chapters" aria-label="完整航程选段" id="moments" role="group"></div>
+</section>
+<section class="still">
+<div class="label"><h2>留影</h2><span>4K　/　STILLS</span></div>
+<div class="photos">
+<a target="_blank" rel="noopener" href="Art/Yuchen.jpg"><img loading="lazy" src="Gallery/art/Yuchen.jpg" alt="云海中抬首的青龙"><span>玉宸抬首 <svg><use href="#up"/></svg></span></a>
+<a target="_blank" rel="noopener" href="Art/CloudGate.jpg"><img loading="lazy" src="Gallery/art/CloudGate.jpg" alt="青龙盘过天门"><span>龙过山门 <svg><use href="#up"/></svg></span></a>
+<a target="_blank" rel="noopener" href="Art/JadeLotus.jpg"><img loading="lazy" src="Gallery/art/JadeLotus.jpg" alt="桃花与玉莲"><span>桃汀莲开 <svg><use href="#up"/></svg></span></a>
+<a target="_blank" rel="noopener" href="Art/LunarClock.jpg"><img loading="lazy" src="Gallery/art/LunarClock.jpg" alt="月下的浑天仪"><span>摘星夜月 <svg><use href="#up"/></svg></span></a>
+<a target="_blank" rel="noopener" href="Art/Portrait.jpg"><img loading="lazy" src="Gallery/art/Portrait.jpg" alt="青龙竖幅"><span>游龙 · 竖幅 <svg><use href="#up"/></svg></span></a>
+</div>
+</section>
+<footer><p>双击《叩天门》可用键鼠或触屏游览。<br>头显体验可将 Web.zip 解压到支持 HTTPS 的静态站点，使用 WebXR 浏览器打开。</p>
+<div><a href="Cover.jpg" download>封面 <svg><use href="#down"/></svg></a><a href="说明.txt" target="_blank" rel="noopener">操作说明 <svg><use href="#up"/></svg></a><a href="实测报告.html">实测记录 <svg><use href="#up"/></svg></a><a href="Source.zip" download>项目源码 <svg><use href="#down"/></svg></a><a href="Web.zip" download>网页包 <svg><use href="#down"/></svg></a></div></footer>
+</div>
+<script>
+const films=[
+ ['Showcase','叩天门 · 作品短片','01′10″','先看云上五景，再看模拟手柄与双手如何控制飞剑。第 30 秒起为 IWER 双眼模拟。','gate'],
+ ['CloudGate','御剑漫游 · 完整航程','01′52″','跟随一条连续航线，经过听风台、藏剑峰、照花汀和摘星楼，在天阙宫叩钟。中英文字幕另存于 Captions。','valley'],
+ ['WebXR','双眼视角 · 手势与飞行','00′40″','浏览器 WebXR 会话实景。IWER 模拟 Quest 3 的头部、手柄与关节数据，画面按固定时间步长录制。','hero'],
+ ['Sheathe','霁光 · 归鞘与召剑','00′12″','看霁光绕行、入鞘，再从身侧回到脚下。收剑后可以步行。','bridge'],
+ ['Reel','青龙出云 · 风物剪影','00′30″','三十秒精选。飞越山门，掠过桃枝，循钟声寻龙。','profile']
+]
+const screenEl=document.querySelector('video'),menu=document.getElementById('menu')
+const moments=document.getElementById('moments')
+const points=[[19,'落剑回旋'],[38,'飞檐桃雨'],[44,'莲台共鸣'],[68,'星河入夜'],[88,'叩响天钟'],[95,'玉宸出云']]
+function mark(){
+ const now=screenEl.currentTime
+ const current=screenEl.getAttribute('src')==='Films/CloudGate.mp4'?points.findLastIndex(([start])=>now>=start): -1
+ Array.from(moments.children).forEach((btn,i)=>btn.setAttribute('aria-current',i===current?'true':'false'))
+}
+function select(n,play,at){
+ const [name,title,duration,description,poster]=films[n]
+ const file='Films/'+name+'.mp4'
+ if(screenEl.getAttribute('src')!==file){
+   screenEl.poster='Gallery/view21/'+poster+'.jpg'
+   screenEl.src=file;screenEl.setAttribute('aria-label',title)
+   document.getElementById('desc').textContent=description
+   document.getElementById('save').href=file
+ }
+ Array.from(menu.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===n?'true':'false'))
+ screenEl.onloadedmetadata=null
+ if(Number.isFinite(at)){
+    const seek=()=>{screenEl.currentTime=at;mark()}
+    if(play&&screenEl.readyState)seek()
+    else screenEl.onloadedmetadata=()=>{screenEl.onloadedmetadata=null;seek()}
+    if(!play){
+      screenEl.pause()
+      screenEl.preload='auto'
+      screenEl.load()
+    }
+ }
+ mark()
+ if(play)screenEl.play().catch(()=>{})
+}
+films.forEach(([key,title,time],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<span>'+title+'</span><small>'+time+'</small><b></b>'
+ btn.onclick=()=>select(i,true)
+ menu.append(btn)
+})
+document.getElementById('play').onclick=()=>select(0,true)
+points.forEach(([start,label])=>{
+ const btn=document.createElement('button')
+ const clock=[Math.floor(start/60),start%60].map(v=>String(v).padStart(2,'0')).join(':')
+ btn.innerHTML='<small>'+clock+'</small>'+label
+ btn.setAttribute('aria-label','播放完整航程 '+clock+' '+label)
+ btn.onclick=()=>{
+   if(location.hash.startsWith('#time-'))history.replaceState(null,'','#time-'+start)
+   select(1,true,start)
+   screenEl.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ moments.append(btn)
+})
+screenEl.addEventListener('timeupdate',mark)
+function fromHash(){
+ const ref=points.find(([start])=>location.hash==='#time-'+start)
+ if(!ref)return false
+ select(1,false,ref[0])
+ screenEl.scrollIntoView({block:'center',behavior:'instant'})
+ return true
+}
+addEventListener('hashchange',fromHash)
+if(!fromHash())select(0,false)
+</script>
+</body>
+</html>

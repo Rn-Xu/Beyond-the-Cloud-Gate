@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <title>石上松 · 叩天门</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="color-scheme" content="dark">
+ <meta name="referrer" content="no-referrer">
+ <style>/*CSS*/</style>
+</head>
+<body>
+ <header>
+  <a class="brand" href="先看这里.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M3 30q13-3 21-24 8 21 21 24M15 37l9-23 9 23M10 38q14-7 28 0M24 24v20M5 33q20-9 38 0"/></svg>叩天门</a>
+  <span class="crumb">飞来峰　/　造型近观</span>
+  <nav><a href="实测报告.html#wind">同机位实景 ↗</a><a href="叩天门.html">入山 ↗</a></nav>
+ </header>
+ <main>
+  <section id="board" aria-label="两版石上松三维对照">
+   <div class="bar">
+    <div class="pills" id="mode" role="group" aria-label="显示哪一版">
+     <button data-mode="old">H31</button><button data-mode="now">H32</button><button data-mode="both" aria-pressed="true">同步对照</button>
+    </div>
+    <div id="angles" class="pills" role="group" aria-label="回剑观察方向" hidden>
+     <button data-angle="side" aria-pressed="true">侧看</button><button data-angle="tip">剑尖</button><button data-angle="eye">原视角</button>
+    </div>
+    <div class="actions"><button hidden id="match" aria-pressed="false">回旋实景</button><button id="rotate" aria-pressed="false">环绕</button><button id="reset">复位</button></div>
+   </div>
+   <figure id="stage">
+    <canvas id="model" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放，右键平移。也可以用方向键旋转，按加减号调整远近。"></canvas>
+    <figcaption aria-live="polite" id="loading">正在展开两版松峰…</figcaption>
+    <span id="dodge-flag" hidden>贴近树干，剑向眼前收回</span>
+    <div id="meter" hidden><strong id="length"></strong><span>剑尖到木面</span></div>
+    <img id="take" src="data:image/jpeg;base64,STILL_FRAME" alt="回旋时从游戏中实际录下的原图" hidden>
+    <div id="versions" hidden>
+     <div data-version="old"><strong>旧　/　H31</strong><span></span></div>
+     <div data-version="now"><strong>今　/　H32</strong><span></span></div>
+    </div>
+   </figure>
+   <div id="timeline" hidden>
+    <button id="movie" type="button" aria-pressed="false">慢放</button>
+    <button id="back" type="button" aria-label="上一帧" title="上一帧">‹</button>
+    <label class="ruler" title="拖动逐帧查看">
+     <input type="range" id="step" min="0" max="291" step="1" aria-label="回剑时间">
+     <span id="pin-near"></span><span id="pin-photo"></span>
+    </label>
+    <button id="forward" type="button" aria-label="下一帧" title="下一帧">›</button>
+    <output id="seconds" for="step"></output>
+   </div>
+   <div class="floor"><span id="how">拖动旋转　滚轮缩放　右键平移</span><span id="readout">单位　米</span></div>
+  </section>
+  <aside>
+   <div class="headline">
+    <p class="kicker">石　·　木　·　草</p>
+    <h1>石上松 <i>苍</i></h1>
+    <p id="note" aria-live="polite"></p>
+   </div>
+   <div class="tools">
+    <div class="presets" id="shots" role="group" aria-label="选择观察位置"><button data-at="whole" aria-pressed="true">全树</button><button data-at="limbs">枝杈</button><button data-at="roots">盘根</button><button data-at="stone">山形</button><button data-at="return">回剑</button></div>
+    <div id="measure-tools" hidden>
+     <p id="phase"></p>
+     <div class="jumps"><button id="first">落剑</button><button id="at-gap">最接近</button><button id="at-photo">回旋</button><button id="at-dodge">避让</button><button id="at-rest">落稳</button></div>
+     <label><input id="ruler" type="checkbox" checked>显示测距线</label>
+    </div>
+    <fieldset><legend>观察方式</legend>
+     <div class="pills" id="style" role="group" aria-label="切换材质"><button data-style="color" aria-pressed="true">本色</button><button data-style="clay">白模</button><button data-style="edges">线框</button></div>
+    </fieldset>
+    <fieldset id="layers-box"><legend>分层查看</legend>
+     <div id="layers">
+      <label><input id="needles" checked type="checkbox">松针</label>
+      <label><input id="grass" checked type="checkbox">花草</label>
+      <label><input id="timber" checked type="checkbox">枝干</label>
+      <label><input id="buttress" checked type="checkbox">盘根</label>
+      <label><input id="rock" checked type="checkbox">岩体</label>
+      <button id="show">全显</button>
+     </div>
+    </fieldset>
+   </div>
+   <div class="below">
+    <div id="timing-info" hidden>
+     <p class="summary">橙线量的是剑尖参考点到木面的距离，半米内显示。点「避让」再切换视角，可见剑向眼前收回，侧看会变小。这里保留实际位置和尺度，省略剑气、风和远景。</p>
+     <div class="exports"><a id="still" href="Gallery/Trial/pathMountain32/circle.jpg" target="_blank" rel="noopener">回旋实景原帧 ↗</a><a id="arc-file" href="Grove/Return.glb" download="Return.glb">回剑 GLB ↓</a></div>
+    </div>
+    <div id="plain-note">
+    <p class="summary">数值为当前可见层的三角面总数。两版均取自游戏近景网格，同一视角下两版的尺度和光位一致。松针使用带透明轮廓的叶片。地表与树皮为静态检查色，云雾与风见游戏实景。</p>
+    <div class="exports"><a id="now" download="Pine-H32.glb" href="Grove/Pine-H32.glb">新版 GLB ↓</a><a id="old" download="Pine-H31.glb" href="Grove/Pine-H31.glb">旧版 GLB ↓</a></div>
+    </div>
+   </div>
+  </aside>
+ </main>
+ <!--DATA-->
+ <script>/*APP*/</script>
+</body></html>

@@ -45,6 +45,16 @@ footer p b{display:inline-block;margin:0 12px;opacity:.67;font-weight:400}
 }
 @media(max-height:540px){header{top:16px}header h1{font-size:32px;margin-top:6px}header small,footer p{display:none}footer{bottom:13px}nav button{height:32px}aside{top:15px}}
 @media(max-width:348px){#save{display:none}nav button{padding:0 11px}}
+#angles{display:flex;gap:5px;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,#081d31bd 14%,#081d31bd 86%,transparent);border-radius:24px;padding:2px 22px}
+#angles[hidden]{display:none}
+#angles button{font-size:14px;height:34px;padding:0 12px;letter-spacing:.12em;color:#fcf2da;text-shadow:0 1px 4px #10273d}
+#angles button[aria-pressed=true]{color:#ffdd94;text-decoration:underline;text-underline-offset:6px}
+#angles button:hover{color:#ffe2a7}
+#angles span{font-size:10px;opacity:.75;color:#edd59b}
+.circuit footer{gap:10px}
+@media(max-width:650px){nav button{padding:0 clamp(6px,calc(8vw - 15px),19px);letter-spacing:.1em;font-size:15px}#angles button{padding:0 10px;font-size:13px}#angles{padding:0 9px}}
+@media(max-height:540px){.circuit footer{gap:4px}#angles button{height:26px;font-size:13px}}
+@media(max-width:350px){nav button{font-size:14px;padding:0 9px}#angles button{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -58,7 +68,8 @@ footer p b{display:inline-block;margin:0 12px;opacity:.67;font-weight:400}
  <button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
 </aside>
 <footer>
-<nav aria-label="镜头"><button data-pose="0" aria-pressed="true">龙首</button><button data-pose="1" aria-pressed="false">腾云</button><button data-pose="2" aria-pressed="false">金睛</button><button data-pose="3" aria-pressed="false">探爪</button></nav>
+<div id="angles" role="group" aria-label="巡龙视角" hidden><button data-angle="0" aria-pressed="false">正面</button><span>◆</span><button data-angle="1" aria-pressed="false">侧面</button><span>◆</span><button data-angle="2" aria-pressed="false">背面</button><span>◆</span><button data-angle="3" aria-pressed="true">环视</button></div>
+<nav aria-label="镜头"><button data-pose="0" aria-pressed="true">龙首</button><button data-pose="1" aria-pressed="false">腾云</button><button data-pose="2" aria-pressed="false">金睛</button><button data-pose="3" aria-pressed="false">探爪</button><button data-pose="4" aria-pressed="false" title="巡龙 · 近看正面、侧面与背面 (5)">巡龙</button></nav>
 <p id="help">拖动环视<b>·</b>滚轮缩放<b>·</b>右键平移</p>
 </footer>
 <button id="show" title="显示界面 (H)" aria-label="显示界面"><svg viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button>

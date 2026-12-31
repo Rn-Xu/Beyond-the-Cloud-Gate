@@ -1,4 +1,5 @@
 import {T,tau,vec,clamp,sin,smooth,lerp} from './base'
+import {cruise} from './cruise'
 import {tailMesh} from './wake'
 
 // A single, continuous transform of the rider's sword. Phase 0-1 is a salute,
@@ -84,6 +85,36 @@ export function ride(w,carrier,blade){
    tip.commit();line.commit()
    return true
  }
- return {hide,move}
+ // The return arc is known before the hilt reaches a post or lintel.
+ // Read one future pose without advancing the animation or its ribbon.
+ function ahead(j,seconds,probe,guide){
+   if(j.motion){
+     // Restore the entire coupled pose, including the moving tassel. No
+     // events, trail vertices, time or hand controls are advanced here.
+     const sample=(time,slide)=>{
+       pose(blade,time,j.dock,j.bladeHand,j.turn,j.vr)
+       guide(slide,j.vr)
+     }
+     const k=clamp(j.stow+seconds*(j.motion==='draw'?-1/1.27:1/1.68),.002,.999)
+     try{
+       sample(j.t+seconds,k)
+       return probe()
+     }finally{sample(j.t,j.stow)}
+   }
+   const phase=j.dock>1?Math.min(2,j.dock+seconds/j.liftSpan):Math.min(.965,j.dock+seconds/(j.vr?2.731:2.181))
+   dummy.position.copy(blade.position)
+   dummy.quaternion.copy(blade.quaternion)
+   dummy.scale.copy(blade.scale)
+   try{
+      pose(blade,j.t+seconds,phase,j.bladeHand,j.turn,j.vr)
+      if(phase>1)cruise(blade,j,j.pitch,j.t+seconds,j.turn,j.vr,smooth(phase,1.428,2))
+      return probe()
+   }finally{
+      blade.position.copy(dummy.position)
+      blade.quaternion.copy(dummy.quaternion)
+      blade.scale.copy(dummy.scale)
+   }
+ }
+ return {hide,move,ahead}
 }
 

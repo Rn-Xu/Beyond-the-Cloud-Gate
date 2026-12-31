@@ -20,8 +20,10 @@ async function test(mobile){
     await p.keyboard.up('w');await snap('cross')
     await p.keyboard.press('m')
     await p.click('[data-visit="2"]')
-    await p.keyboard.down('w');await p.waitForTimeout(1516);await p.keyboard.up('w')
-    await p.waitForSelector('#act:visible',{timeout:4000})
+    // Movement advances by simulation frames. Stop at the interaction zone
+    // even on a slow GPU or when another render is running concurrently.
+    await p.keyboard.down('w')
+    try{await p.waitForSelector('#act:visible',{timeout:9500})}finally{await p.keyboard.up('w')}
     await p.keyboard.press('q')
     await p.mouse.move(360,453);await p.mouse.down()
     for(let i=0;i<=37;i++)await p.mouse.move(622+192*Math.cos(i*.165),366+167*Math.sin(i*.165))

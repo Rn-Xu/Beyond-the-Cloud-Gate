@@ -41,7 +41,7 @@
  </div>
 </header>
 <section id="intro">
- <div class="kicker"><svg><use href="#mark"/></svg><i></i><span data-en="A SWORD IN THE SKY">云 上 剑 宗</span></div>
+ <div class="kicker"><svg><use href="#mark"/></svg><i></i><span data-en="THE FLOATING REALM · III">云 上 剑 宗　·　浮 生 卷</span></div>
  <h1 aria-label="叩天门">
  <svg viewBox="0 0 502 161" fill="currentColor" stroke="none" xmlns="http://www.w3.org/2000/svg">
  <g transform="skewX(-6) translate(19,1)">
@@ -53,28 +53,84 @@
  </g></svg>
  </h1>
  <div class="latin" lang="en">BEYOND THE CLOUD GATE</div>
+ <p class="invitation" id="invitation" data-en="Draw a star for the whale in the clouds.">把你画的星，送给云海里的鲲。</p>
  <div class="startline">
-  <button id="enter" class="primary"><svg><use href="#sword"/></svg><span data-en="Ride the sword">御剑入山</span><svg><use href="#forward"/></svg></button>
-  <button id="walk"><span data-en="Explore on foot">徒步入山</span></button>
+  <button id="festival" class="primary" aria-describedby="invitation"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 23.64 26.5 3.61 12 28.39 12 8.36 26.5Z"/><circle cx="16" cy="16" r="14.2"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg><span data-en="Five Stars">五曜入剑</span><svg aria-hidden="true"><use href="#forward"/></svg></button>
+  <button id="enter"><svg aria-hidden="true"><use href="#map"/></svg><span data-en="Explore">入世探索</span></button>
  </div>
+ <div class="titlepaths">
+ <button id="walk"><svg><use href="#sword"/></svg><span data-en="Ride the sword">御剑入山</span></button>
+ <i aria-hidden="true"></i>
  <button id="tour"><svg><use href="#play"/></svg><span data-en="Guided flight">随剑漫游</span><small>01′52″</small></button>
+ </div>
 </section>
 <section id="hud" class="playOnly">
- <div id="goal" class="readout"><span id="next"></span><div id="seals"></div></div>
+ <button id="goal" class="readout" title="山行录 J" data-tip="Journal J"><span id="next"></span><span id="seals"></span><span id="tether" aria-hidden="true"><i></i><i></i></span><small>山行录</small></button>
  <div id="sign"><b></b><span></span></div>
  <div id="crosshair"></div>
+ <div id="gesture" hidden>
+  <div id="spellguide">
+    <b id="shrinkguide" data-en="Trace two cat ears in a single stroke, like M.">一笔画出两只猫耳，像字母 M。</b>
+    <b id="callguide" data-en="Trace W to learn how to call the ship in flight.">一笔画 W，学会御剑时唤舟。</b>
+    <b id="mountainguide" data-en="Draw a mountain range from left to right. Release to raise the peaks.">从左到右画出远山的起伏，松手让群峰升起。</b>
+    <b id="brandguide" data-en="Draw a sigil in one stroke. This mark goes on your blade.">随心画一笔，晏铁会把它铸进你的飞剑。</b>
+    <b id="seamguide" data-en="Draw a single straight cut across the heart of the gem.">对准矿心，划出一道直线。</b>
+    <b id="coralguide" data-en="Draw a line. Release to grow it into coral.">随心画一笔，松手让它长成珊瑚。</b>
+    <b id="weaveguide" data-en="Draw an emblem. Release to weave it into the sails.">一笔画下帆印，松手织进云帆。</b>
+    <b id="puppetguide" data-en="Draw the dragon’s path across the stage.">牵好丝线，画出影龙游过的路线。</b>
+    <b id="replyguide" data-en="Trace the star you gave the Kun, or draw a circle to board.">一笔描出赠给游衡的星。画圆也能唤它。</b>
+    <b id="constellationguide" data-en="Hold and trace the star. Join all five gems and release at the first one.">按住一颗星，沿金线连完五颗，回到起点再松手。</b>
+    <b id="poundguide" data-en="Trace down to strike. Three strokes make mooncakes.">对准石臼往下划。捣满三下，桂花团出笼。</b>
+    <b id="clayguide" data-en="Draw one side of a vase, top to bottom. Try any curve.">从瓶口画到瓶底，画一侧就好。曲线随你。</b>
+    <b id="skylaneguide" data-en="Draw a path in a single stroke. Seven lotus lamps will follow your line.">按住画一条航路，七盏莲灯会沿着笔迹排开。</b>
+    <b id="wishguide" data-en="Draw any shape in one stroke. Release to send it aloft.">一笔画下心愿，松开放灯</b>
+    <span data-en="Trace one sign and release">按住画一笔，松开施法</span>
+    <div class="charms">
+      <b data-spell="cut"><svg viewBox="0 0 100 100"><path d="M18 79L83 20"/></svg><i data-en="Sever">破封</i></b>
+      <b data-spell="circle"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/></svg><i data-en="Gather">聚灵</i></b>
+      <b data-spell="wind"><svg viewBox="0 0 100 100"><path d="M13 73L50 22L87 73"/></svg><i data-en="Wind">借风</i></b>
+      <b data-spell="shrink"><svg viewBox="0 0 100 100"><path d="M9 74L23 25L50 54L77 25L91 74"/></svg><i data-en="Shrink">借形</i></b>
+      <b data-spell="call"><svg viewBox="0 0 100 100"><path d="M8 24L29 76L50 37L71 76L92 24"/></svg><i data-en="Ship">唤舟</i></b>
+      <b data-spell="bottle"><svg viewBox="0 0 100 100"><path d="M13 25L50 78L87 25"/></svg><i data-do="mark" data-en="Mark">留印</i><i data-do="clear" data-en="Clear">收印</i><i data-do="return" data-en="Return">入境</i></b>
+    </div>
+  </div>
+  <svg id="stencil" viewBox="0 0 100 100">
+   <g data-spell="recall" stroke-linejoin="round" stroke-linecap="round">
+    <path id="starreply" stroke-dasharray="2.15 1.72" fill="none"/>
+    <circle id="replystart" r="1.68" stroke="none" fill="#fff8cf"/>
+   </g>
+   <g data-spell="constellation">
+    <path d="M50 6L76 86L8 37L92 37L24 86Z"/>
+    <path d="M50 6L76 86L8 37L92 37L24 86Z" pathLength="100" class="guidepath"/>
+    <g fill="#fff1c8" stroke="none">
+     <circle cx="50" cy="6" r="2.1"/><circle cx="76" cy="86" r="1.45"/><circle cx="8" cy="37" r="1.45"/><circle cx="92" cy="37" r="1.45"/><circle cx="24" cy="86" r="1.45"/>
+    </g>
+   </g>
+   <path data-spell="call" d="M8 24L29 76L50 37L71 76L92 24"/>
+   <path data-spell="shrink" d="M9 74L23 25L50 54L77 25L91 74"/>
+   <path data-spell="pound" d="M50 9V89M43 79L50 90L57 79"/>
+   <path data-spell="clay" d="M60 9C51 33 55 37 70 47C85 57 83 78 62 92"/>
+   <path data-side d="M40 9C49 33 45 37 30 47C15 57 17 78 38 92"/>
+   <path data-spell="cut" d="M18 79L83 20"/>
+   <circle data-spell="circle" cx="50" cy="50" r="34"/>
+   <path data-spell="wind" d="M13 73L50 22L87 73"/>
+  </svg>
+ </div>
+ <div id="stepsight" hidden><i></i><span></span></div>
  <div id="hint"><em></em><strong></strong><span></span></div>
  <button id="exitTour"><span data-en="Take control">接手飞行</span><svg><use href="#forward"/></svg></button>
  <div id="timeline"><i></i></div>
  <div id="bottom">
   <div id="keys"></div>
-  <div id="actions"><button id="ink" title="空中写剑 Q" data-tip="Skywriting Q"><svg><use href="#sword"/></svg><span data-en="Draw">写剑</span><small>Q</small></button><button id="act" class="primary"></button><button id="ride"></button></div>
+  <div id="actions"><button id="swordstep" hidden></button><button id="ink" title="画符布阵 Q" data-tip="Cast a spell Q"><svg><use href="#sword"/></svg><span data-en="Cast">画符</span><small>Q</small></button><button id="act" class="primary"></button><button id="ride"></button></div>
  </div>
  <div id="touch">
   <div id="pad"><i></i></div>
+  <button id="stoop" data-en="Lean" hidden>俯身</button>
   <div id="height"><button id="up">↑</button><button id="down">↓</button></div>
  </div>
 </section>
+<div id="stepveil" aria-hidden="true"></div>
 <button id="reveal" title="显示界面 H" data-tip="Show controls H">◇</button>
 <div id="overlay" hidden>
  <section role="dialog" aria-modal="true" aria-labelledby="panelTitle">
@@ -84,7 +140,16 @@
   <div id="content"></div>
  </section>
 </div>
-<div id="load"><div><svg><use href="#mark"/></svg><h2 data-en="Beyond the Cloud Gate">叩 天 门</h2><i></i><span data-en="Opening the mountain pass">正 在 入 山</span></div></div>
+<div id="load">
+ <svg aria-hidden="true" class="panorama" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice">
+ <defs>
+  <g id="cloudline" stroke-linecap="round" fill="none"><path d="M0 6h43a5 5 0 0 0 0-10a10 10 0 0 0-20 0H9a15 15 0 0 1 30-4a12 12 0 0 1 19 8h43M30 1H-4M76 8h64M-28 11H37M114 0h34"/><path d="M151 8h6M20 16h69"/></g>
+ </defs>
+ </svg>
+ <div class="passing"><svg aria-hidden="true"><use href="#mark"/></svg><h2>叩 天 门</h2>
+ <span role="status">入山</span><ol role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></ol>
+ <p>走近木门便能进屋，沿浅滩下水可寻珠。</p></div>
+</div>
 <script>/*APP*/</script>
 <!--LICENSE-->
 </body></html>

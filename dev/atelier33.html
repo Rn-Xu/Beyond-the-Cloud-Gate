@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月下天阙　·　天阙宫近观｜叩天门</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header class="flex"><a class="mark" href="先看这里.html" aria-label="返回五曜入剑"><span>叩</span>天门</a>
+<nav class="tools"><a href="#court">实景</a><a href="#relief">看雕工</a><a href="#ride">御剑</a><a href="#window">辨亮窗</a><a href="独显实测.html">实测</a></nav>
+<a href="Start.html" class="go">进入仙山 ↗</a></header>
+<main>
+<section id="court">
+<div class="topline"><h1>月下天阙</h1><div class="phase" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<p class="intro">桂月坊里举杵的玉兔，也藏在天阙宫的月梁上。御剑越过一重檐，沿着五扇月相，试着找到它。</p>
+<div class="flex">
+<div class="tools" id="places"><select id="view" aria-label="机位"></select><button id="back" aria-label="上个机位">←</button><button id="next" aria-label="下个机位">→</button></div>
+<div class="tools"><select id="size" aria-label="设备"><option value="desk">桌面</option><option value="stereo">双眼模拟</option><option value="portrait">竖屏模拟</option></select><button id="sun" aria-pressed="true">昼</button><button id="night" aria-pressed="false">夜</button></div>
+</div>
+<figure id="duo"><div class="stack" id="pair">
+<img id="new" alt="H33 新版实景"><img id="old" alt="H32 原版实景">
+<span class="flag old">H32</span><span class="flag new">H33</span><i id="bar"><b>‹　›</b></i></div>
+<input id="cut" aria-label="左右拖动查看新旧画面" type="range" min="0" max="100" value="23">
+</figure>
+<div class="flex under"><span id="pose" aria-live="polite"></span><div class="tools"><a id="fullOld" rel="noopener" target="_blank">原版整图 ↗</a><a id="fullNew" rel="noopener" target="_blank">新版整图 ↗</a></div></div>
+<div id="jump" class="chips tools"></div>
+<p class="note">左右拖动分隔线。实景对照来自游戏调试页，在同一块显卡上固定时间、眼位、朝向和光照。桌面、双眼模拟、竖屏模拟各含 21 处机位的昼夜图。为看清檐下和室内结构，部分相机直接放在空中。下方「<a href="#ride">御剑近观</a>」另用游戏内操作实飞。</p>
+</section>
+<section id="relief">
+<div class="eyebrow">壹　／　木作与嵌饰</div>
+<h2>月中捣桂</h2>
+<p>玉兔、桂枝、朱砂巾、石臼都从弧形月面上起伏。拖动模型看侧影，或把下方的「分层」向右推，看月面、饰板和托架怎样叠合。</p>
+<div class="flex"><div class="tools">
+<button data-view="rabbit" aria-pressed="true">玉兔</button><button data-view="panel">云纹</button><button data-view="front">五间</button><button data-view="corner">转角</button><button data-view="door">门扇</button><button data-view="inside">背面</button><button data-view="all">全貌</button></div>
+<div class="tools"><button data-level="full" aria-pressed="true">标准</button><button data-level="compact">轻量</button></div></div>
+<div id="stage"><canvas id="art" tabindex="0" aria-label="天阙宫月梁，拖动旋转，滚轮缩放，右键平移。也可以按方向键和加减键。"></canvas>
+<div class="legend"><span id="faces"></span><span>月梁与门扇 · 展示灯光</span></div>
+<button id="reset">复位</button>
+<span id="spin">正在载入月梁</span></div>
+<div id="wood" class="flex"><div class="tools filters">
+<label><input type="checkbox" checked data-layer="0">梁架</label>
+<label><input type="checkbox" checked data-layer="1">月相</label>
+<label><input type="checkbox" checked data-layer="2">玉兔</label>
+<label><input type="checkbox" checked data-layer="3">门扇</label>
+<label><input type="checkbox" id="support" checked>楼板与柱网</label>
+<label><input type="checkbox" id="wire">线框</label>
+</div><div class="tools">
+<label>分层<input id="separate" type="range" min="0" max="100" value="0"></label>
+<label>转灯<input id="shine" type="range" min="-78" max="78" value="36"></label></div></div>
+<p class="note">拖动旋转，右键平移，滚轮或双指缩放。双击回到当前机位，按 0 复位。在模型上也可以用方向键和加减键。面数只统计月梁和门扇，取消「楼板与柱网」即可单独看它们。分层时故意拉开零件。此处使用中性展灯和简化材质，贴图、阴影与氛围以游戏实景为准。</p>
+<div class="resources"><a href="Court/Moon.glb" id="glblink" download>下载当前月梁　↓</a><a href="Court/Mount.glb" download>下载楼板与柱网　↓</a><a href="Court/模型记录.json">顶点与校验记录</a></div>
+</section>
+<section id="ride">
+<div class="eyebrow">贰　／　沿阶御剑</div>
+<h2>檐外赏月，殿内闻钟</h2>
+<p>山图选天阙宫，捏合右手召剑，向上指，过一重檐再指向前方。松手停在玉兔前，放低右手。看完从山图回到庭院，向前推左手上阶，望向天钟，轻捏左手叩钟。</p>
+<div class="flex"><div class="tools"><select id="fstep" aria-label="飞行阶段"></select><button id="fprev" aria-label="上一步">←</button><button id="fnext" aria-label="下一步">→</button></div>
+<div class="tools"><button data-eye="left" aria-pressed="true">左眼</button><button data-eye="right">右眼</button><button data-eye="both">双眼</button></div></div>
+<div class="duet" id="flight"><a id="liftOld" target="_blank" rel="noopener"><div><img alt="H32 御剑实景"></div><span>H32　·　完整双眼图 ↗</span></a><a id="liftNew" target="_blank" rel="noopener"><div><img alt="H33 御剑实景"></div><span>H33　·　完整双眼图 ↗</span></a></div>
+<p class="under" id="fcap" aria-live="polite"></p>
+<p class="note">使用浏览器 IWER 模拟双眼和手部关节，按固定输入重走同一路线，没有强制把镜头传到梁前。对照的 448 个记录点位置和游戏时间一致。靠近月梁的 141 次采样里，旧版有 139 次能隔层触发天钟或显示叩钟提示，新版为 0。两版走上台阶后都能叩钟。未集齐四印时钟会响应，青龙要等集齐后才出现。<br>另将起飞观察段的模拟步长拉长至 50 毫秒，修正了步行提示残留。逐步检查和稳定帧率分开测试。没有使用实体头显。</p>
+<div id="book"><h3>从月梁再升一段，穿门入书室</h3>
+<p>停在月梁前时，向上飞到露出圆窗，再从两片门扇之间飞入。在桌前俯视地毯，轻捏左手落地。等剑绕回归鞘，向桌边走两步。见到「翻阅天门志」时轻捏左手，卷上的话会指向摘星楼。</p>
+<p class="note">下列十二张图取自同一次连续操作，先看第二排的剑，再看第三排的书。点图可看双眼原帧。这里的《天门志》是桌上摊开的手卷，读取后出现线索文字。</p>
+<div class="tools"><button data-eye="left" aria-pressed="true">左眼</button><button data-eye="right">右眼</button><button data-eye="both">双眼</button></div>
+<div class="duet left" id="reading"><a href="Court/Ride/Book-loft.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-loft.jpg" loading="lazy" alt="升至门口" width="2016" height="1104"></div><span>01　升至门口 ↗</span></a>
+<a href="Court/Ride/Book-threshold.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-threshold.jpg" loading="lazy" alt="穿过门洞" width="2016" height="1104"></div><span>02　穿过门洞 ↗</span></a>
+<a href="Court/Ride/Book-desk.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-desk.jpg" loading="lazy" alt="俯视落脚处" width="2016" height="1104"></div><span>03　俯视落脚处 ↗</span></a>
+<a href="Court/Ride/Book-returnArc.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-returnArc.jpg" loading="lazy" alt="飞剑回旋" width="2016" height="1104"></div><span>04　飞剑回旋 ↗</span></a>
+<a href="Court/Ride/Book-stowing.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-stowing.jpg" loading="lazy" alt="剑入鞘口" width="2016" height="1104"></div><span>05　剑入鞘口 ↗</span></a>
+<a href="Court/Ride/Book-sheathed.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-sheathed.jpg" loading="lazy" alt="双手空出" width="2016" height="1104"></div><span>06　双手空出 ↗</span></a>
+<a href="Court/Ride/Book-book.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-book.jpg" loading="lazy" alt="上前约 95 厘米" width="2016" height="1104"></div><span>07　上前约 95 厘米 ↗</span></a>
+<a href="Court/Ride/Book-read.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-read.jpg" loading="lazy" alt="读观星篇" width="2016" height="1104"></div><span>08　读观星篇 ↗</span></a>
+<a href="Court/Ride/Book-shelf.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-shelf.jpg" loading="lazy" alt="望向侧窗" width="2016" height="1104"></div><span>09　回望东窗 ↗</span></a>
+<a href="Court/Ride/Book-facingOut.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-facingOut.jpg" loading="lazy" alt="转向云海" width="2016" height="1104"></div><span>10　转向云海 ↗</span></a>
+<a href="Court/Ride/Book-draw.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-draw.jpg" loading="lazy" alt="召剑出鞘" width="2016" height="1104"></div><span>11　召剑出鞘 ↗</span></a>
+<a href="Court/Ride/Book-outside.jpg" target="_blank" rel="noopener"><div><img src="Court/Ride/Book-outside.jpg" loading="lazy" alt="飞出书室" width="2016" height="1104"></div><span>12　飞出书室 ↗</span></a></div><p class="note">这一程从山图出发，经月梁、书室，飞出后再用山图回到地面，走上石阶叩钟。双眼手势模拟过程中没有触发视点碰撞或视野遮黑。桌面可用 E 召剑、收剑，F 翻阅。</p></div>
+</section>
+<section id="window"><div class="eyebrow">叁　／　远近有别</div><h2>找回天际的八扇亮窗</h2>
+<p>从云海回望，原先有时会少一排灯。薄背板与窗纸只隔 3.5 毫米，远处深度精度下降时，背板会盖过发亮的窗纸。现在只在上下坎与接缝处留木条。匾额也改成三级内槽，给书法面留出完整开口。</p>
+<div id="depth" class="tools"></div>
+<div class="duet zoom"><a id="wOld" target="_blank" rel="noopener"><div><img alt="H32 夜窗全帧局部"></div><span>H32　·　原帧 ↗</span></a><a id="wNew" target="_blank" rel="noopener"><div><img alt="H33 夜窗全帧局部"></div><span>H33　·　原帧 ↗</span></a></div>
+<p class="under" id="wcaption" aria-live="polite"></p>
+<details><summary>哪里变暗了 ·　71 组测量与判定</summary>
+<p>图中只放大了原帧中央区域。点图打开 1920 × 1080 原始 PNG。所有截图在正常镜头和原光照下拍摄。每组另作两次诊断，关闭后期，保持相机不动，将正常近裁面 0.052 米与 1.46 米参照相比较。对比窗纸区域红通道均值，降低超过 45 记为异常。对比匾面绿色通道均值，降低超过 12 记为异常。阈值按本次固定画面选定，只作局部遮挡筛查。</p>
+<div class="numbers"><div><big>98 → 0</big><span>568 次窗纸采样</span></div><div><big>32 → 0</big><span>71 次匾额采样</span></div><div><big>0</big><span>522 段窗口截面查到的贯通缝</span></div></div>
+<p>另从三维模型本身检查了 41 组窗，用站点编号、宽高去重后得到 11 类。对标准和轻量构型逐段核对窗纸、边梃、上下坎在中间截面的连续性。</p>
+<div class="resources"><a href="Court/实测明细.json">原始采样摘要 ↗</a><a href="Court/复核资料.zip">完整记录与脚本 ↓</a></div>
+</details>
+<details><summary>转角留缝 ·　月梁与下层屋脊</summary>
+<p>修整过程中发现侧板会压住瓦脊。现在四角改用短托肩，侧板往内收，既保留前脸五个月相，也让屋脊在两道托肩之间收头。下面是同一角度的两次试装。这两张均在 H33 制作中拍摄。</p>
+<div class="duet"><a href="Court/Fit/trial.jpg" target="_blank" rel="noopener"><img loading="lazy" src="Court/Fit/trial.jpg" alt="初次试装的月梁"><span>初次试装 ↗</span></a><a href="Court/Fit/resolved.jpg" target="_blank" rel="noopener"><img loading="lazy" src="Court/Fit/resolved.jpg" alt="侧板内收后的转角"><span>调整后 ↗</span></a></div>
+<p>按程序实际生成的三角面与四角扭曲后的筒瓦复算，标准版月梁与屋脊最近 2.12 厘米，与筒瓦最近 5.95 厘米。本次检查覆盖这组新增梁饰和下层屋面，未穷举全世界的碰撞组合。</p>
+</details>
+</section>
+<footer class="flex"><a href="先看这里.html">← 五曜入剑</a><a href="#court">回到檐下 ↑</a><a href="独显实测.html">独显与双眼实测 ↗</a></footer>
+</main>
+<script>/*SCRIPT*/</script></body></html>

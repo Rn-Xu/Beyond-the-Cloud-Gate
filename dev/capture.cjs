@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),cp=require('child_process')
 process.chdir(path.resolve(__dirname,'..'))
-const fps=60,height=1080,width=1920,folder='work/rushes'
+const fps=60,height=1080,width=1920,folder='work/rushes-v2'
 fs.mkdirSync(folder,{recursive:true})
 const n=fps*112
 const file=i=>folder+'/'+String(i).padStart(5,'0')+'.jpg'

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="color-scheme" content="dark light">
+ <meta name="referrer" content="no-referrer">
+ <title>叩天门 · 实测报告</title>
+ <style>/*CSS*/</style>
+</head>
+<body>
+ <div class="night">
+ <header>
+  <div class="row">
+   <a href="先看这里.html" class="brand">叩天门 <i>三</i></a>
+   <nav><a href="#route">游程</a><a href="#shapes">建模</a><a href="#wind">松峰</a><a href="#time">性能</a><a href="#notes">记录</a></nav>
+   <a class="play" href="叩天门.html">进入游戏　↗</a>
+  </div>
+ </header>
+ <main>
+  <section id="route" class="inner first">
+   <div class="title">
+    <div><small>五曜入剑　 /　实测报告　 3.0 · H32</small>
+     <h1>一笔星纹，三种视角</h1>
+    </div>
+    <p>从桂月坊捣米到御剑返航，沿途都能切换视角。桌面和触控使用正式页，双眼画面来自 IWER 模拟。三次操作独立进行，镜头和时刻各有不同。</p>
+   </div>
+   <div id="story"></div>
+   <div class="stroker" id="strokes"></div>
+   <details id="mistake">
+    <summary>画错之后，怎样再试一次</summary>
+    <p>在五曜供盘前，先故意画一个圆。阵法没有打开。留在原地按 Q，触屏等画符键亮起再点它，换一枚星结起笔，沿着金线反向画回起点。看向双角后，指引会收起。</p>
+    <div id="retry-list"></div>
+    <p class="caption" id="retry-data"></p>
+   </details>
+  </section>
+ </main>
+ </div>
+ <div class="paper">
+  <section id="pass" class="inner" hidden>
+   <div class="title"><div><small>01　 /　 正式页实走</small><h2>从门槛到海底</h2></div><p>在空存档按空格出发，全程用按键和山图。尝试从正门进屋煮茶、下水观察锦鲤，再从金拱门游入蜃汐海。按下“收剑”后，还能随时反向拔剑。</p></div>
+   <div id="ramble"></div>
+   <p class="caption">切换「进屋与下水」和「飞剑收放」，点画面可以放大。实走脚本向游戏发送按键和鼠标操作，按固定时钟推进。人物没有通过调试接口移到指定机位。</p>
+   <p id="keycheck" class="caption"></p>
+   <p id="wallclear" class="caption" hidden></p>
+   <p id="wading" class="caption" hidden></p>
+  </section>
+  <section id="shapes" class="inner">
+   <div class="title"><div><small>02　 /　 三维近观</small><h2>暮合，花丝随瓣而收</h2></div><p>看画面下方的花药。之前细丝埋进了花瓣，露在表面的花药像是悬在空中。现在花丝从根部向内弯，花药和细丝长在同一片连续曲面上。</p></div>
+   <div id="flower-box">
+    <div class="reel-head">
+     <div class="tabs" id="botany" role="group" aria-label="切换观察位置"></div>
+     <output id="fold" for="sun"></output>
+    </div>
+    <div id="lotus" aria-busy="false"></div>
+    <div id="sunpath">
+     <button type="button" id="animate" aria-pressed="false">回放</button>
+     <label for="sun">日照</label>
+     <input id="sun" type="range" min="0" max="12" value="8" step="1" aria-label="拖动查看白天到入夜时的花瓣和花心">
+     <span>入夜</span>
+    </div>
+    <p class="caption" id="suninfo">拖动看同一朵花由日入夜，点任一幅看原图。每个视角实测 73 个姿态，这里选取 13 组 1920 × 1080 的原图。左右同机位、同光照、同一时刻。收拢量取自花的形态参数，受水波影响，夜间也会轻轻摆动。<a href="Records/flower-frames.json">帧索引</a></p>
+   </div>
+   <div class="pairnotes">
+    <div id="intersections"></div>
+    <div>
+     <h3>怎样检查开合</h3>
+     <p id="geometry"></p>
+     <div class="links"><a href="实景对照.html#pollen">拖动比较　↗</a><a href="万象阁.html#Zhaohua">旋转与慢放　↗</a><a href="Models/Zhaohua.glb" download>取出原模型　↓</a></div>
+    </div>
+   </div>
+   <div class="title line"><div><small>万象阁　 /　 模型归档</small><h2>看造型，也看结构</h2></div><p id="filecheck"></p></div>
+   <div class="tabs cabinet" role="group" aria-label="模型观察方式" hidden id="cabinet"><button aria-pressed="true">游戏实景</button><button aria-pressed="false">模型近观</button><button aria-pressed="false">同姿线框</button></div>
+   <div id="sculptures" class="grid"></div>
+   <p class="caption">实景来自各自精修轮次。「模型近观」和「同姿线框」在万象阁同一帧切换显示。点击图片打开该件模型。面数取自单件 GLB，游戏运行时会按距离与视野切换。<a href="Records/matchD31.json">逐件校验记录 ↗</a></p>
+   <details id="dragon-eye" hidden>
+    <summary>环绕玉宸苍龙　/　正侧背与近景</summary>
+    <p>青龙经过天门。前三张在同一个时刻转到它的正面、侧面与身后，顺着金须观察耳根和颈鬃。眨眼一排按动作先后排列。点击照片可看原图。</p>
+    <div id="facets" class="grid album"></div>
+    <p class="caption" id="eyelids"></p>
+   </details>
+   <details id="models">
+    <summary>按名称取出单件模型　/　53 件</summary>
+    <p>文件夹里的 Models 可以逐件打开。选「取出 GLB」只需读取一个文件。点中文名会打开约 299 MB 的万象阁，里面可以暂停、旋转和查看线框。角色的注视、手写星纹和场景灯光由游戏实时控制。</p>
+    <div class="sieve">
+     <input type="search" id="q-model" aria-label="查找模型" placeholder="找模型、地点或文件名" autocomplete="off">
+     <select id="motion" aria-label="按动作筛选">
+      <option value="">全部模型</option><option value="yes">有动画片段</option><option value="no">静态造型</option>
+     </select>
+     <span id="found" role="status"></span>
+    </div>
+    <div id="single"></div>
+    <p class="caption">43 件来自本轮场景，玉宸苍龙单独绑定导出，9 件是项目历版馆藏。清单含每件的中英文名、面数、字节数与校验值。<a href="Records/catalogue.json">模型清单 ↗</a></p>
+   </details>
+  </section>
+  <section id="wind" class="inner">
+   <div class="title"><div><small>03　 /　 同机位复拍</small><h2>松生石上，鳌行云间</h2></div><p>拖动分界线比较两版。每组都在游戏中固定机位、朝向、昼夜与时间，保留 1920 × 1080 原图。最后三组专看玄鳌摆鳍，用同一组预设动作检查轮廓。</p></div>
+   <div id="mirror">
+    <div class="mirror-head">
+     <div class="tabs" id="choose-wind" role="group" aria-label="切换观察主题"></div>
+     <div class="switch"><button id="wind-prev" aria-label="上一组画面">←</button><label><span id="wind-count"></span><select id="pick-wind" aria-label="选择同机位画面"></select></label><button id="wind-next" aria-label="下一组画面">→</button></div>
+    </div>
+    <div id="ridge" aria-busy="true">
+     <div id="layers"></div>
+     <div class="handhold" aria-hidden="true"><b>‹　›</b></div>
+     <span class="former">H31</span><span class="later">H32</span>
+     <input type="range" min="0" max="100" step="1" value="44" id="reveal" aria-label="左右拖动比较画面，向左显示新版" aria-describedby="mirror-note">
+    </div>
+    <div class="mirror-text">
+     <p id="mirror-note" aria-live="polite"></p>
+     <div class="links"><a id="wind-left" target="_blank" rel="noopener">原图 H31 ↗</a><a id="wind-right" target="_blank" rel="noopener">原图 H32 ↗</a></div>
+    </div>
+    <p class="caption" id="wind-meta"></p>
+   </div>
+   <div class="pairnotes">
+    <div><h3>一棵树怎样立住</h3><p id="stone-hint"></p><div class="links"><a href="松峰近观.html#whole">同视角转动两版 ↗</a><a href="松峰近观.html#roots">近看盘根 ↗</a><a href="Grove/Pine-H32.glb" download>取出松峰 GLB ↓</a></div></div>
+    <div><h3>鳍尖为什么突然不动</h3><p id="fins-hint"></p></div>
+   </div>
+   <div class="title line"><div><small>连续操作　 /　 自由御剑</small><h2>到松下，回望鳌背集</h2></div><p>在鳌背集的牌楼前御剑升高，越过屋檐去左前方的松峰。落地看剑回旋，收剑后步行，转身再飞回来。这条路不需要解锁任务。</p></div>
+   <div id="journey"></div>
+   <p class="caption" id="tree-report"></p>
+   <div id="ridge-data"></div>
+   <div class="arc-proof">
+    <div>
+     <h3>剑尖碰到树了吗</h3>
+     <p id="arc-notes"></p>
+     <div class="links"><a href="松峰近观.html#return">换个角度看这一剑 ↗</a><a href="Grove/Return.glb" download>带动作的 GLB ↓</a><a href="Grove/Return.json">逐帧位置 ↗</a></div>
+    </div>
+    <a id="inspect-arc" href="松峰近观.html#return"><img loading="lazy" width="1600" height="900" alt="游戏原帧中剑尖和树干的轮廓重叠，打开三维图可转到侧面" src="Gallery/Trial/pathMountain32/circle.jpg"></a>
+   </div>
+  </section>
+  <section id="time" class="inner">
+   <div class="title"><div><small>04　 /　 性能与动作</small><h2>一帧需要多久</h2></div><p>桌面 Chrome，同一浏览器一次只跑一个场景。每种视图各 21 个机位，每处预热 5 帧，计时 31 帧。包含 GPU 同步读回。时间越低越好。</p></div>
+   <div id="ranges"></div>
+   <details id="double" hidden>
+     <summary>交换新旧版本的测试顺序，双眼表现会变吗</summary>
+     <p id="double-result"></p><div id="double-table"></div>
+     <p id="double-sub" class="caption"></p>
+   </details>
+   <div id="turn-test"><h3>第一次进入双眼，转身看市集</h3>
+     <p>从页面打开开始计时。进入模拟双眼后，每帧转过 7.5°，连续转两圈。新版先在标题页出现前准备双眼所需的部分材质，加载时间和转身时的停顿需要一起看。</p>
+     <div id="turn-times"></div><p class="caption">两版各测一次。标题就绪和首幅双眼画面均从导航开始计时，包含输入等待。最慢单帧包含读回。浏览器缓存、驱动与温度都会影响数据。<a href="Records/turnH31.json">H31 原始记录</a>　<a href="Records/turnS32.json">H32 原始记录</a></p>
+   </div>
+   <div id="pulse" hidden><h3>站在鳌背集门前，抬头看一会儿</h3><p>直接打开游戏进入市集，在入口站定，让场景正常运转。先等 4 秒，再用浏览器的动画回调连续记录 15 秒。这段时间没有截屏、改动时钟或读取画面像素。保留默认自适应画质。</p><div id="cadence"></div><p class="caption">上方折线图使用固定视角和同步读回。这里看两次动画回调之间的间隔，包含浏览器调度，受到设备和显示设置影响。窗口尺寸与实际画布可能不同。每秒回调次数不能当作头显刷新率。</p></div>
+   <div class="pairnotes">
+    <div><h3>内存与显存</h3><div id="ram"></div></div>
+    <div><h3>实际运行环境</h3><p id="device"></p><p>触控由桌面浏览器模拟，双眼每眼为 1008 × 1104。真机手机、实体头显的帧率、发热、眩晕与追踪精度均未测试。</p></div>
+   </div>
+   <div class="hands">
+    <a href="Gallery/Trial/pathS32/give.jpg"><img loading="lazy" src="Gallery/Trial/pathS32/give.jpg" alt="双眼画面中星纹沿手写轨迹落向游衡的额头"></a>
+    <div><small>模拟双眼　 /　 手剑对位</small><h3>放低手，等它俯首</h3><p id="pose"></p><p id="higher"></p></div>
+   </div>
+   <div id="hard" class="caption"></div>
+  </section>
+ </div>
+ <div class="night">
+  <section id="notes" class="inner">
+   <div class="title"><div><small>05　 /　 路线与边界</small><h2>实测记录</h2></div><p>Pass 表示在列出的输入与判定条件下通过。Fail 表示有一项未通过。Untested 表示没有这项实测。镜头越界、故意穿过道具或极端手位需要单独验证。</p></div>
+   <div class="grid album" id="world"></div>
+   <div id="verdict"></div>
+   <details id="ledger">
+    <summary id="ledger-title">展开分项日志</summary>
+    <div id="cases"></div>
+   </details>
+   <div class="pairnotes">
+    <div><h3>资料与复核</h3><p>复现命令与依赖在 Source.zip 的 README.md。运行时页面、测试页面和源码包的完整指纹见重新构建记录。SHA256.txt 可核对本目录文件。</p>
+     <div class="links"><a href="Records/rebuild32.json">重建记录</a><a href="Records/summary.json">原始汇总</a><a href="Records/comparisons.json">实景索引</a><a href="来源说明.txt">创作来源</a></div>
+    </div>
+    <div><h3>画面从哪里来</h3><p id="film"></p>
+     <div class="links"><a href="五曜入剑.mp4">完整演示</a><a href="Records/movies.json">逐帧检查</a><a href="Records/film-actions.json">影片动作记录</a></div>
+    </div>
+   </div>
+  </section>
+  <footer><div class="row"><a href="先看这里.html">←　返回首页</a><span>叩天门　 /　 五曜入剑</span><a href="#route">回到开头 ↑</a></div></footer>
+ </div>
+<script>
+const data=/*JOURNAL*/
+/*APP*/
+</script>
+</body>
+</html>

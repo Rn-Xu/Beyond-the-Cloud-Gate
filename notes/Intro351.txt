@@ -1,0 +1,34 @@
+叩天门    /    五曜入剑    /    3.0 · H35.1
+Beyond the Cloud Gate    ·    Five Stars
+
+建议先把整份压缩包解压到本机较短的路径。在 Chrome 或 Edge 里打开「先看这里.html」。
+若只想玩，双击本层的「叩天门.html」。第一次要解码模型和材质，等五曜进度走完。
+按 Enter 去鳌背集，空格步行进浮生院，E 走御剑教学。完整走法见「快速上手.txt」。
+
+第一次玩，建议试试这一程
+进桂月坊捣米，奉团点星，画五曜阵。等星印落入剑心后，从供盘两旁绕向双角。
+朝云海画出航路，御剑穿过七朵莲，把星送给游衡。回到星台，给自己画另一颗。
+去天阙宫读《天门志》，再到摘星楼点亮四季。南渡口的游衡还记得谁的印记？
+
+想自由走动
+按 M 打开山图。浮生院可以进门煮茶。去照花汀，从桥右侧下水。
+想潜游，去摘星楼海域找水下金拱门。38 个操作步骤的画面可在导览里逐一查看。
+
+入口与存档
+使用同一路径、同一浏览器和同一入口继续。直接打开网页与本机 XR 服务的存档分开。
+「Start.html」能看本页使用的显卡。「独显启动.cmd」使用独立的 Chrome 存档。
+本机 XR 需要 Node.js 和支持 WebXR 的浏览器，在本层运行 node LocalXR.cjs。
+浏览器打开终端打印出的本机地址，进入五曜入剑，再进入 VR。按 Ctrl+C 停止。
+双眼和触摸在电脑上模拟。实体头显、手机与长时间佩戴舒适性待测。
+
+作品、开发和原始记录
+「循星实测.html」收录新一轮的同机位对照、触点、双眼和计时。
+本层 Source.zip 与 Web.zip 是 H35.1 源码和网页包。源码内 README.md 说明构建方法。
+「叩天门-XR-3.0-五曜入剑-H35」是完整保留的 H35 历史档案，内有原始实录、
+独立模型、原版源码、对照画册和原始测试。存档入口仍运行 H35。
+对外发布前请自行核对赛事当期要求、素材许可和提交范围。当前版本保存在本机。
+
+For the current H35.1 game, extract the entire folder and use 先看这里.html or 叩天门.html.
+Select EN. Press Enter for the night market or Space to walk into the manor.
+The H35 subfolder holds the original film, galleries, source, models and historic tests.
+The H35.1 source and web builds are in the outer folder. Read 快速上手.txt for controls.

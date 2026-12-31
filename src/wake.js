@@ -1,6 +1,7 @@
 import {T,PI,tau,half,sin,cos,hypot,sqrt,abs,clamp,mod,lerp,smooth,vec,col,rng,floor,max,min,group,mesh,surface,tint,flat,lit,glow,Batch,PAVE,STONE,MOSS,WOOD,GOLD,DOOR,TILE,DISK,WHITE} from './base'
 const UP=vec(0,1,0)
 import {echoMesh} from './guard'
+import {echoClearance} from './formation'
 export {echoMesh}
 export function tailMesh(w,N,color,opacity=.776,add=true){
  const g=surface(N-1,1,(u,v)=>[0,0,0,u,v,tint(color,.521+.49*(1-u))])
@@ -19,6 +20,7 @@ export function tailMesh(w,N,color,opacity=.776,add=true){
 export function wake(w){
  const j=w.journey,rand=rng(747),num=12,obj=new T.Object3D()
  const echoes=echoMesh(w,num),trail=[]
+ const clearance=echoClearance(w,echoes,obj)
  const cross=vec(),lift=vec(),wing=vec(),zero=vec(),alignment=new T.Matrix4()
  const v=vec(),right=vec(),f=vec(),pos=vec(),perp=vec(),p=vec()
  const tintColors=[0x76eceb,0x76eceb,0xffd38b,0xffd38b]
@@ -58,43 +60,62 @@ export function wake(w){
       obj.position.copy(pos)
       obj.quaternion.setFromRotationMatrix(alignment.lookAt(zero,f,lift))
       obj.rotateZ(d*(.514+.72*u+.268*sin(t0*1.594+.66*k)+release*PI))
-      obj.scale.setScalar(scale);obj.updateMatrix();echoes.setMatrixAt(i,obj.matrix)
+      obj.scale.setScalar(scale)
+      // The fixed tour's full-width passage is tested against the stone arch.
+      // In free flight the rider can skim its edge or turn in the middle.
+      const depthScale=j.mode==='play'?clearance.blade(i,true):1
+      obj.updateMatrix();echoes.setMatrixAt(i,obj.matrix)
       const narrow=(.046+.019*u)*(1+.38*release)
-      r.o.material.opacity=scale*(.624+.286*speed)
+      r.o.material.opacity=obj.scale.x*(.624+.286*speed)
       for(let k2=0;k2<18;k2++){
        const h=k2/17,dist=(.561*scale+h*(1.419+release*12.446+u*.834))
        p.copy(pos).addScaledVector(f,-dist).addScaledVector(lift,-.26*h*h+.044*h*sin(age*6-h*4))
        p.addScaledVector(cross,-d*h*h*(.172+release*1.839))
-       r.set(k2,p,lift,narrow*scale*(1-.31*h))
+       if(depthScale<1)p.lerpVectors(j.pos,p,depthScale)
+       r.set(k2,p,lift,narrow*obj.scale.x*(1-.31*h))
       }
       r.commit()
    }
    echoes.visible=c>0;echoes.count=c;echoes.instanceMatrix.needsUpdate=true
-   right.crossVectors(v,UP).normalize();perp.crossVectors(right,v).normalize()
-   for(let {d,r,r2} of fronts){
-    const ride=smooth(fly,.536,.986)
-    r.o.visible=r2.o.visible=ride>.001
-    if(!r.o.visible)continue
-    for(let k=0;k<37;k++){
-      let u=k/36,phase=t*2.561-u*5.461+d*.381
-      p.copy(j.pos).addScaledVector(v,5.281-u*3.968)
-       .addScaledVector(right,d*(.119+u*.879+sin(phase)*.141))
-       .addScaledVector(perp,-.679+sin(phase*.924)*.094-u*.051)
-      r.set(k,p,perp,.014+.056*u)
-      p.addScaledVector(perp,cos(phase)*.206-.023)
-      r2.set(k,p,perp,.011+.037*u)
-    }
-    r.o.material.opacity=ride*(.244+speed*.295);r2.o.material.opacity=ride*.496
-    r.commit();r2.commit()
-   }
  })
+ if(__DEBUG__)w.wakeProps.draw=w.actors.at(-1)
+ // The sword may retract at a wall. Rebuild the leading ribbons only
+ // after the flight hull has been clamped, from the actual blade basis.
+ w.swordWake=(t,amount,velocity)=>{
+   const {o,carrier}=w.blade
+   const speed=clamp(velocity/11.1)
+   const ride=amount*smooth(carrier.scale.x,.548,.918)
+   if(ride>.001){
+     o.updateWorldMatrix(true,false)
+     right.setFromMatrixColumn(o.matrixWorld,0).normalize()
+     perp.setFromMatrixColumn(o.matrixWorld,1).normalize()
+   }
+   for(let {d,r,r2} of fronts){
+     r.o.visible=r2.o.visible=ride>.001
+     if(!r.o.visible)continue
+     w.tintBlade?.(r.o.material,w.realm?.temper||0)
+     const scale=o.scale.x*carrier.scale.x
+     for(let k=0;k<37;k++){
+       const u=k/36,phase=t*2.561-u*5.461+d*.381,open=sin(u*1.781)
+       p.set(d*(.043+open*(.693+speed*.405+sin(phase)*.137)),
+         .019+(sin(phase*.924)*.103+.11)*open,-5.412+u*4.248).applyMatrix4(o.matrixWorld)
+       r.set(k,p,perp,(.009+.051*u)*scale)
+       p.addScaledVector(perp,(cos(phase)*.217-.047)*open*scale)
+       r2.set(k,p,perp,(.008+.031*u)*scale)
+     }
+     r.o.material.opacity=ride*(.126+speed*.463);r2.o.material.opacity=ride*(.104+.332*speed)
+     r.commit();r2.commit()
+   }
+ }
  const burst=new T.InstancedMesh(new T.OctahedronGeometry(.097,0),flat(WHITE),258)
+ burst.setColorAt(0,new T.Color()) // Include instanced colour in shader warm-up.
  burst.frustumCulled=false;w.scene.add(burst)
  const petal=surface(6,7,(u,v)=>{
     const x=u*2-1,d=sin(PI*v)**.655
     return [x*.066*d,(v-.5)*.165-.021*(1-x*x)*v*v,.036*x*x*d+.022*sin(PI*v),u,v,tint(0xffebe3,.692+.362*v)]
  })
  const blossom=new T.InstancedMesh(petal,flat(WHITE,{vertexColors:true,side:T.DoubleSide}),171)
+ blossom.setColorAt(0,new T.Color()) // Include instanced colour in shader warm-up.
  blossom.frustumCulled=false;w.scene.add(blossom)
  const blips=Array.from({length:258},()=>[rand(0,tau),rand(1,11),rand(-2.4,3.8),rand(.2,1.6),rand(0,6.28)])
  w.actors.push(({t})=>{

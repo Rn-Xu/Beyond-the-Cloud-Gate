@@ -6,8 +6,18 @@ require('./browser.cjs')(async p=>{
  fs.writeFileSync(out+'plans.json',JSON.stringify(audit))
  let problems=[]
  for(let {structures,features,site} of audit){
+    for(let i=0;i<structures.length;i++){
+       const a=structures[i]
+       for(let j=0;j<i;j++){
+          const b=structures[j]
+          // A hall and its own upper tiers deliberately share a centre.
+          if(Math.hypot(a.x-b.x,a.z-b.z)<.01)continue
+          const clearance=Math.max(Math.abs(a.x-b.x)-a.w-b.w,Math.abs(a.z-b.z)-a.d-b.d,a.y-b.y-b.h,b.y-a.y-a.h)
+          if(clearance<.085)problems.push('['+site+'] '+a.kind+' / '+b.kind+' at '+a.x+', '+b.x+' gap '+clearance.toFixed(3))
+       }
+    }
     for(let f of features){
-       const margin=f.type==='crown'||f.type==='grove'?.081:.024
+       const margin=f.type==='crown'||f.type==='grove'?.167:.048
        for(let {kind,x,y,z,w,d,h} of structures){
         const gapX=Math.max(x-w-f.maxX,f.minX-x-w),gapZ=Math.max(z-d-f.maxZ,f.minZ-z-d)
         const gapY=Math.max(y-f.maxY,f.minY-y-h)

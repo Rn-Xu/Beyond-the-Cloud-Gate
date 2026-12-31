@@ -1,0 +1,29 @@
+叩天门  ·  五曜入剑                 3.0  /  H35.2
+Beyond the Cloud Gate · Five Stars
+
+完整解压。用启用了 WebGL 2 的 Chrome 或 Edge 打开「先看这里.html」。
+想直接玩就双击「叩天门.html」。首次建景时，等五曜下方的进度条走完。
+
+按 Enter 去夜市。穿过牌楼向左走，帮玉兔捣三次米。
+把桂花团奉上星台，一笔连回起点，抬头看你的星纹落进剑心。
+走到双角之间，画出自己的航路，御剑穿过七朵莲，把第一颗星送给游衡。
+回航后试着给飞剑画一颗不一样的星。阅读《天门志》，点亮四时灯，去南渡口赴约。
+
+按空格从浮生院开始。走到两扇门中间，等门扇让开。右边的茶座可以煮茶。
+按 M 看山图。去照花汀从桥右下水。想潜游，到摘星楼海域找金拱门。
+按 J 选「去鹿鸣涧」。进树舍抬头看雪梨灯，在右边的药案按 F 取梨。
+到前门外等九秋走近，朝它按 F 递梨。等它咽下，走近鹿首按 F 抚额，跟着蹄下的花走。
+按 F1 看帮助。完整按键与手势见「入山须知.txt」。
+
+「五曜留影.html」可对照树屋新旧两景，拆看绢灯与竹篮，旋转 20 件展品。
+「循星实测.html」可在左眼、右眼和双眼间切换，慢放或逐帧观察御剑。
+「五曜入剑.mp4」是 H35 的主线影片，保留当时的游戏画面和操作提示。
+
+「Start.html」可查看显卡。独显启动使用单独的 Chrome 配置。
+本机 XR 入口需要 Node.js。运行 node LocalXR.cjs，在同一台电脑打开输出地址。
+继续游玩请使用相同的浏览器和地址。双击游戏和本机 XR 的存档分开。
+双眼、手势和触控来自电脑模拟。实体头显与实体手机未实测。
+
+Extract the entire folder. Open 先看这里.html in Chrome or Edge and select EN.
+Use 叩天门.html to play directly. Press Enter for the night market or Space for the manor.
+Open 入山须知.txt for the English controls, optional PC WebXR and credits.

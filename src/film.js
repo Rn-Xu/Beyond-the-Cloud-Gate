@@ -49,9 +49,9 @@ void main(){
    vec2 a=p.xz*.0054+wind;
    vec3 base=texture2D(lace,a+p.y*.00146).rgb;
    vec3 ridges=texture2D(lace,a*1.674-.054*base.gb+.071).rgb;
-   float height=3.17+22.*(base.r-.482)+8.05*(ridges.g-.5);
+   float height=-4.76+32.*(base.r-.482)+11.61*(ridges.g-.5);
    float lower=exp(-abs(p.y-height)*.152);
-   float haze=.025+.29*lower+.19*(1.-smoothstep(-20.,13.,p.y));
+   float haze=.016+.213*lower+.258*(1.-smoothstep(-20.,11.,p.y));
    float volume=haze*(.21+smoothstep(.12,.787,base.g*.71+ridges.r*.29));
    vec2 u=(p.xz-overhead.xz*p.y/overhead.y)*.0066+wind*.47;
    vec3 flakes=texture2D(lace,u+.48).rgb;
@@ -63,7 +63,7 @@ void main(){
    depth+=stepLength;
  }
  float cloud=1.-exp(-stepLength*body*.00381);
- float radiance=stepLength*(lit*.00577+shafts*.00094);
+ float radiance=stepLength*(lit*.00521+shafts*.00076);
  float angle=.28+.73*pow(towards,4.)+.281*pow(other,4.);
  vec3 dusk=mix(vec3(1.,.729,.496),vec3(.366,.545,.987),night);
  vec3 aura=mix(vec3(.695,.782,1.047),vec3(.13,.213,.581),night);
@@ -72,7 +72,39 @@ void main(){
  gl_FragColor=vec4(air,cloud);
 }`
 
+// Broad, low-frequency light only. Keep the primary colour, depth,
+// contact shadows and grain at full resolution. The radiance is
+// attenuated by the original high-resolution geometry, including
+// branches passing in front of the sun.
+const radiance=matrix+`
+uniform sampler2D blur;
+void main(){
+ float hash=rnd(floor(gl_FragCoord.xy));
+ float fog=0.;
+ if(sun>.001){
+  vec2 ray=(light-st)*.045;
+  vec2 loc=st+ray*hash;
+
+  for(int i=0;i<21;i++){
+   vec3 h=readColor(loc);
+   float mask=smoothstep(.831,1.321,h.r)*smoothstep(.71,.956,h.g);
+   mask*=smoothstep(60.,388.,distanceAt(loc));
+   fog+=mask*(1.-float(i)*.027);
+   loc+=ray;
+  }
+ }
+ vec3 aura=vec3(0.);
+ // A second soft shoulder for sunlit clouds and the lantern glow at night.
+ for(int j=0;j<8;j++){
+   float a=float(j)*2.39996,r=10.82+float(j)*2.715;
+   aura+=texture2D(blur,st+vec2(cos(a),sin(a))*r*pixels).rgb*.125;
+ }
+ gl_FragColor=vec4(aura,fog*.0625);
+}
+`
+
 const fragment=matrix+`
+uniform sampler2D radianceMap;
 uniform sampler2D blur;
 uniform sampler2D mist;
 uniform float night;
@@ -80,7 +112,9 @@ void main(){
  vec2 xy=st*2.-1.;
  vec2 d=st-light;
  d.x*=pixels.y/pixels.x;
- vec3 c=readColor(st);
+ vec4 surface=texture2D(colorTex,st);
+ vec3 c=clamp(surface.rgb,vec3(0.),vec3(2.14));
+ float uncovered=clamp(surface.a,0.,1.);
  float z=distanceAt(st);
  float hash=rnd(floor(gl_FragCoord.xy));
  // Paired horizon samples suppress false contact shadows on smooth slopes.
@@ -88,9 +122,12 @@ void main(){
  if(z<46.){
    float radius=clamp(extent*(.58+z*.012)/z,3.,41.);
    float bias=.015+z*.00114;
+   vec2 axis=vec2(cos(hash*2.39996),sin(hash*2.39996));
+   const mat2 advance=mat2(-.7373667,.6754927,-.6754927,-.7373667);
    for(int i=0;i<9;i++){
-    float a=(float(i)+hash)*2.39996,r=(float(i)+.41+hash)*.105;
-    vec2 ofs=vec2(cos(a),sin(a))*r*radius*pixels;
+    float r=(float(i)+.41+hash)*.105;
+    vec2 ofs=axis*r*radius*pixels;
+    axis=advance*axis;
     float p=z-distanceAt(st+ofs);
     float q=z-distanceAt(st-ofs);
     float eps=.036+z*.0041;
@@ -99,34 +136,21 @@ void main(){
     float nearB=smoothstep(bias,eps,q)*(1.-smoothstep(.1*hi,hi,q));
     occ+=max(nearA,nearB)*smoothstep(-bias,2.*eps,p+q);
    }
-  c*=1.-.68*occ/9.*(1.-smoothstep(14.,45.,z));
+  c*=1.-.68*occ*uncovered/9.*(1.-smoothstep(14.,45.,z));
  }
  // Physically occluded dawn shafts. The sun position comes from the camera's projection.
  float lum=dot(c,vec3(.2126,.7152,.0722));
+ vec4 soft=texture2D(radianceMap,st);
  if(sun>.001){
-  vec2 ray=(light-st)*.045;
-  vec2 loc=st+ray*hash;
-  float fog=0.;
-  for(int i=0;i<21;i++){
-   vec3 h=readColor(loc);
-   float mask=smoothstep(.831,1.321,h.r)*smoothstep(.71,.956,h.g);
-   mask*=smoothstep(60.,388.,distanceAt(loc));
-   fog+=mask*(1.-float(i)*.027);
-   loc+=ray;
-  }
-  c+=sun*vec3(1.,.632,.277)*fog*.0141*exp(-length(d)*3.47);
-  c+=sun*vec3(1.,.462,.148)*.041*exp(-length(d)*8.7);
+  float range=length(d);
+  c+=sun*vec3(1.,.632,.277)*(soft.a*.1872)*exp(-range*3.47);
+  c+=sun*vec3(1.,.462,.148)*.041*exp(-range*8.7);
  }
  vec3 bloom=texture2D(blur,st).rgb;
- vec3 aura=vec3(0.);
- // A second soft shoulder for sunlit clouds and the lantern glow at night.
- for(int j=0;j<8;j++){
-   float a=float(j)*2.39996,r=10.82+float(j)*2.715;
-   aura+=texture2D(blur,st+vec2(cos(a),sin(a))*r*pixels).rgb*.125;
- }
+ vec3 aura=soft.rgb;
  vec4 fog=texture2D(mist,st);
- float feather=smoothstep(4.36,29.88,z);
- c=mix(c,c*(1.-fog.a)+fog.rgb,feather*(.881-.381*night));
+ float feather=smoothstep(7.13,43.7,z);
+ c=mix(c,c*(1.-fog.a)+fog.rgb,feather*(.794-.287*night));
  c+=bloom*glow*(1.-smoothstep(.61,1.28,lum)*.751);
  c+=aura*mix(vec3(.111,.088,.094),vec3(.239,.189,.153),night)*(.271+.684*feather)*(1.-.47*smoothstep(.31,.94,lum));
  c+=vec3(.035,.042,.047)*(1.-smoothstep(.02,.49,lum))*(.123+.163*feather);
@@ -175,22 +199,27 @@ export function lens(w){
  const size=new T.Vector2()
  const target=new T.WebGLRenderTarget(1,1,{type:linear?T.HalfFloatType:T.UnsignedByteType,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),depthBuffer:true,samples:Math.min(4,renderer.capabilities.maxSamples)})
  const small=new T.WebGLRenderTarget(1,1,{type:target.texture.type,depthBuffer:false})
- const small2=small.clone(),haze=small.clone()
+ const small2=small.clone(),haze=small.clone(),halo=small.clone()
  const mist=shader({uniforms:{depths:target.depthTexture,skyCam:new T.Matrix3(),aperture:new T.Vector2(),vantage:vec(),clock:w.time,night:w.dark,lace:w.maps.lace,clips:new T.Vector2(eye.near,eye.far)},vertexShader:passVertex,fragmentShader:veil,depthTest:false,depthWrite:false})
  const wide=shader({uniforms:{delta:new T.Vector2(),from:target.texture,pick:1},vertexShader:passVertex,fragmentShader:scatter,depthTest:false,depthWrite:false})
- const grade=shader({uniforms:{colorTex:target.texture,pixels:new T.Vector2(),depths:target.depthTexture,light:new T.Vector2(),extent:552,sun:1,glow:.481,blur:small2.texture,mist:haze.texture,night:w.dark,clips:new T.Vector2(eye.near,eye.far)},vertexShader:passVertex,fragmentShader:fragment,depthTest:false,depthWrite:false})
+ const grade=shader({uniforms:{radianceMap:halo.texture,colorTex:target.texture,pixels:new T.Vector2(),depths:target.depthTexture,light:new T.Vector2(),extent:552,sun:1,glow:.481,blur:small2.texture,mist:haze.texture,night:w.dark,clips:new T.Vector2(eye.near,eye.far)},vertexShader:passVertex,fragmentShader:fragment,depthTest:false,depthWrite:false})
+ const {colorTex,depths,pixels,light,sun:beam,blur,clips}=grade.uniforms
+ const diffuse=shader({uniforms:{colorTex,depths,pixels,light,sun:beam,blur,clips},vertexShader:passVertex,fragmentShader:radiance,depthTest:false,depthWrite:false})
  let prev=0
  const sun=vec(-.4573,.0838,-.88993).normalize(),v=vec()
  const flags={enabled:!w.compact,linear}
- function picture(){
-  if(!flags.enabled||renderer.xr.isPresenting){
-    w.pal.mode.value=0;renderer.render(scene,eye);return {...renderer.info.render}
+ function picture(warmView){
+  if(!warmView&&w.reflectors)for(const reflect of w.reflectors)reflect()
+  w.trimScenery?.()
+  if(warmView||!flags.enabled||renderer.xr.isPresenting){
+    w.pal.mode.value=0;renderer.render(scene,warmView||eye);return {...renderer.info.render}
   }
   renderer.getDrawingBufferSize(size)
   let W=size.x,H=size.y
   if(W!==target.width||H!==target.height){
    target.setSize(W,H)
    small.setSize(Math.ceil(W/4),Math.ceil(H/4));small2.setSize(small.width,small.height);haze.setSize(small.width,small.height)
+   halo.setSize(Math.ceil(W/3),Math.ceil(H/3))
    grade.uniforms.pixels.value.set(1/W,1/H)
   }
   const u=grade.uniforms,b=wide.uniforms
@@ -214,10 +243,133 @@ export function lens(w){
   renderer.setRenderTarget(small);renderer.render(stage,camera)
   b.delta.value.set(0,1/small.height);b.from.value=small.texture;b.pick.value=0
   renderer.setRenderTarget(small2);renderer.render(stage,camera)
+  o.material=diffuse
+  renderer.setRenderTarget(halo);renderer.render(stage,camera)
   o.material=grade
   renderer.setRenderTarget(null);renderer.render(stage,camera)
   return stats
  }
- return Object.assign(flags,{picture})
+ // Warm the actual object variants (skinning, morphs, instance colours
+ // and the double-sided transparent pair) while the next valley is built.
+ // Use the actual target color space and lights. No pass is displayed
+ // until the whole world, including its physics, is ready for input.
+ const seen=new WeakSet()
+ function prepare(first=false){
+   const gl=renderer.getContext()
+   if(first&&flags.enabled){
+      renderer.setRenderTarget(haze)
+      for(const material of [mist,wide,diffuse]){
+         o.material=material
+         renderer.compile(stage,camera)
+      }
+      renderer.setRenderTarget(null)
+      o.material=grade
+      renderer.compile(stage,camera)
+   }
+   const warm=new T.Group()
+   if(first){
+      const g=new T.BufferGeometry()
+      g.setAttribute('position',new T.Float32BufferAttribute([0,0,0],3))
+      g.setAttribute('color',new T.Float32BufferAttribute([1,1,1],3))
+      for(const m of Object.values(w.pal))if(m.isMaterial)mesh(warm,g,m)
+   }else{
+      // compile() only traverses this collection. Never reparent the real
+      // models, which carry bone matrices, callbacks and per-instance colour.
+      scene.traverse(p=>{
+         if(!(p.isMesh||p.isSprite||p.isPoints||p.isLine)||!p.material||seen.has(p))return
+         seen.add(p);warm.children.push(p)
+      })
+   }
+   if(flags.enabled)renderer.setRenderTarget(target)
+   renderer.compile(warm,eye,scene)
+   if(flags.enabled){
+      renderer.setRenderTarget(null)
+      if(w.display.immersive)renderer.compile(warm,eye,scene)
+   }
+   gl.flush()
+ }
+ // Some drivers do the expensive final work only on the first draw.
+ // Use the opening sightlines behind the loading screen, through a tiny
+ // scissor. The world keeps its own pose. Never render into live XR views.
+ // compile() can defer the final link until a material is first drawn.
+ // Warm the market at the normal view angle after the shadow bake. Only
+ // borrow visibility for the props that sleep when the title eye is far
+ // from the street. No visit, inventory, actor tick or XR frame is run.
+ function street(point){
+    const props=new Map()
+    function show(o,force=false){
+       for(let part=o;part&&part!==scene;part=part.parent){
+          if(!props.has(part))props.set(part,[part.visible,part.frustumCulled])
+          part.visible=true
+          if(part===o&&force)part.frustumCulled=false
+       }
+    }
+    const tiny=flags.enabled?new T.WebGLRenderTarget(6,4,{type:target.texture.type,samples:target.samples}):null
+    try{
+       if(tiny)renderer.setRenderTarget(tiny)
+       show(w.kitchen.p)
+       show(w.lanternshop.p)
+       show(w.marketRite.cup.anchor)
+       for(const o of w.display.dusk)show(o,true)
+       for(const lion of w.gateLions)show(lion.hi.frame)
+       for(const {o} of w.performers)show(o)
+       point.position.fromArray(w.display.market)
+       for(const {o,bounds} of w.stageCells){
+          if(!o.visible&&bounds.distanceToPoint(point.position)<31)show(o)
+       }
+       w.kitchen.p.traverse(o=>{if(o.isInstancedMesh)show(o,true)})
+       show(w.marketRite.stars,true)
+       for(let o of w.ink.nibs)show(o,true)
+       for(let [x,y,z,yaw,pitch] of [w.display.market,[-88.51,27.88,97.81,-Math.PI*.5,-.125],[-84.01,28.05,90.2,0,-.196]]){
+          point.position.set(x,y,z)
+          point.rotation.set(pitch,-yaw,0,'YXZ')
+          point.updateMatrixWorld()
+          flags.picture(point)
+       }
+       // Looking back from the last flower exposes the maple, the sun
+       // in the armillary, and the ginkgo in a single sweep. Keep the
+       // opening shot of the Kun and this east-facing view on the same
+       // shader path as the visit, independent of the window shape.
+       for(const item of w.kun.children)if(item.geometry?.hullDistance)show(item,true)
+       point.fov=69;point.aspect=1.27;point.updateProjectionMatrix()
+       point.position.set(-84,56,-12.09)
+       point.rotation.set(-.244,-1.844,0,'YXZ')
+       point.updateMatrixWorld()
+       flags.picture(point)
+    }finally{
+       for(const [part,[visible,cull]] of props){part.visible=visible;part.frustumCulled=cull}
+       if(tiny){renderer.setRenderTarget(null);tiny.dispose()}
+    }
+ }
+ function prime(){
+    if(renderer.xr.isPresenting||renderer.getRenderTarget())return
+    const viewport=renderer.getViewport(new T.Vector4()),rect=renderer.getScissor(new T.Vector4())
+    const scissor=renderer.getScissorTest(),mode=w.pal.mode.value
+    const warmXR=w.display.immersive&&flags.enabled
+    try{
+       renderer.setViewport(0,0,6,4)
+       renderer.setScissor(0,0,4,3)
+       renderer.setScissorTest(true)
+       street(new T.PerspectiveCamera(eye.fov,eye.aspect,eye.near,eye.far))
+       if(warmXR){
+          const point=new T.PerspectiveCamera(96,1.45,eye.near,eye.far)
+          point.position.fromArray(w.display.market)
+          for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+             point.rotation.set(0,a,0,'YXZ')
+             point.updateMatrixWorld()
+             flags.picture(point)
+          }
+       }
+       renderer.getContext().flush()
+    }finally{
+       renderer.setViewport(viewport)
+       renderer.setScissor(rect)
+       renderer.setScissorTest(scissor)
+       w.pal.mode.value=mode
+    }
+    // Re-establish the title culling volumes and the untouched framebuffer.
+    flags.picture()
+ }
+ return Object.assign(flags,{picture,prepare,prime})
 }
 

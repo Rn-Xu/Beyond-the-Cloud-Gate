@@ -16,7 +16,25 @@ const run=async (mobile=false)=>browser(async (p,errors)=>{
     await shot(''+i)
     assert.equal(await btn(i).getAttribute('aria-pressed'),'true')
   }
+  assert.equal(await p.evaluate(()=>typeof window.jadeRig),'undefined')
+  await btn(4).click()
+  assert(await p.locator('#angles').isVisible())
+  const inside=await p.evaluate(()=>Array.from(document.querySelectorAll('nav,#angles')).every(o=>{const r=o.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}))
+  assert(inside,'inspection controls clipped')
+  for(const a of [0,1,2,3]){
+     const cue=p.locator('[data-angle="'+a+'"]')
+     await cue.click()
+     assert.equal(await cue.getAttribute('aria-pressed'),'true')
+     await shot('angle'+a,172)
+  }
+  if(!mobile){
+    await p.mouse.move(500,318);await p.mouse.down();await p.mouse.move(617,285,{steps:7});await p.mouse.up()
+    assert.equal(await p.locator('#angles [aria-pressed=true]').count(),0)
+    await p.keyboard.press('5')
+    assert.equal(await p.locator('[data-angle="3"]').getAttribute('aria-pressed'),'true')
+  }
   await btn(0).click()
+  assert(!(await p.locator('#angles').isVisible()))
   await p.click('#moon');await shot('night',1557)
   await p.click('#hide');await p.locator('#hide').waitFor({state:'hidden'});assert.equal(await p.isVisible('#hide'),false)
   await shot('clean')

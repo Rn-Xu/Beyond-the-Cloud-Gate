@@ -5,7 +5,7 @@ process.chdir(path.resolve(__dirname,'..'))
 const clips=[[.4,1.8],[11.52,4],[23.65,2],[40.1,6.6],[68.8,3.6],[89.02,2.7],[96.4,6],[103.98,3.3]]
 const frames=clips.flatMap(([start,d])=>Array.from({length:Math.round(d*60)},(_,i)=>Math.round(start*60)+i))
 if(frames.length!==1800)throw Error('Short cut must be 30 seconds')
-const files=frames.map(i=>'work/rushes/'+String(i).padStart(5,'0')+'.jpg')
+const files=frames.map(i=>'work/rushes-v2/'+String(i).padStart(5,'0')+'.jpg')
 for(const file of files)if(!fs.existsSync(file)||fs.statSync(file).size<30000)throw Error(file)
 const args=['-y','-v','error','-stats','-f','image2pipe','-framerate','60','-vcodec','mjpeg','-i','-','-i','work/reel-mix.wav','-vf','scale=iw:ih:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,fade=t=in:st=0:d=0.19,fade=t=out:st=29.06:d=0.9',
  '-c:v','libx264','-crf','17','-preset','fast','-threads','8','-profile:v','high','-level:v','4.2','-maxrate','22M','-bufsize','40M','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',

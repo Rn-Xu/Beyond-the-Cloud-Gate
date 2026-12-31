@@ -27,3 +27,34 @@ for(let [name,t] of [['sword',20.31],['roof',41.31],['lotus',44.97],['bridge',50
  }
 }
 fs.writeFileSync('work/'+(baseline?'before-motion':'motion')+'.json',JSON.stringify(result,null,2))
+if(!baseline){
+ // Screen the entire continuous take as well, including turns, liftoffs and
+ // changes of detail between the six close inspections. Exclude no frames.
+ const width=128,height=72,stride=width*height,total=112*fps
+ const clip=cp.execFileSync(ff,['-v','error','-xerror','-threads','4','-i',file,'-an','-sn','-vf','scale=128:72:flags=area','-pix_fmt','gray','-f','rawvideo','-'],{maxBuffer:stride*(total+1)})
+ assert.equal(clip.length,total*stride)
+ const deltas=[0],peaks=[],cuts=[],frozen=[]
+ let repeated=0
+ for(let i=1;i<total;i++){
+   let d=0
+   for(let a=stride*i,end=a+stride;a<end;a++)d+=Math.abs(clip[a]-clip[a-stride])
+   deltas[i]=d/stride
+   repeated=d===0?repeated+1:0
+   if(repeated===6&&i<total-5)frozen.push(i-5)
+ }
+ for(let i=1;i<total;i++){
+   const window=deltas.slice(Math.max(1,i-10),i).concat(deltas.slice(i+1,i+11)).sort((a,b)=>a-b)
+   const median=window[Math.floor(window.length/2)],d=deltas[i]
+   if(d>=deltas[i-1]&&d>=(deltas[i+1]||0)){
+     const sample={frame:i,t:+(i/fps).toFixed(3),mean:+d.toFixed(3),median:+median.toFixed(3)}
+     peaks.push(sample)
+     if(d>Math.max(7.5,median*3+2.6))cuts.push(sample)
+   }
+ }
+ const top=peaks.sort((a,b)=>b.mean-a.mean).slice(0,10)
+ const report={frames:total,pairs:total-1,cuts,frozen,top}
+ fs.writeFileSync('work/timeline.json',JSON.stringify(report,null,2))
+ console.log('Full take:',report.pairs,'successive pairs. Largest change',top[0],'isolated cuts',cuts,'frozen runs',frozen)
+ assert.deepEqual(cuts,[],'Inspect abrupt changes in the continuous camera move')
+ assert.deepEqual(frozen,[],'Inspect repeated frames in the continuous camera move')
+}

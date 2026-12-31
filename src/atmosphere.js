@@ -1,5 +1,6 @@
 import {T,PI,tau,sin,cos,abs,pow,max,min,floor,lerp,smooth,clamp,rng,vec,col,group,mesh,shader,flat,WHITE} from './base'
-import {localToWorld} from './places'
+import {localToWorld} from './locations'
+import {bankFrame} from './bankframe'
 
 // Four seamless octaves, plus channels for cloud erosion and a sparse star field.
 // A single copy is sampled by the sky, the ground mist and the camera pass.
@@ -34,11 +35,13 @@ float starlight(vec2 start,float n,float cutoff){
  float repeatX=floor(n*6.283185+.5);
  vec2 uv=vec2((start.x*.159154943+.5)*repeatX,start.y*n);vec2 cell=floor(uv);cell.x=mod(cell.x,repeatX);
  float l=hash(cell),v=smoothstep(cutoff,1.,l);
- vec2 a=fract(uv)-.5+.608*vec2(hash(cell+18.)-.5,hash(cell+114.)-.5);
+ // Keep the whole ice halo inside its cell. Truncating the scattered
+ // five-ray wings at a cell edge produced square bites in bright stars.
+ vec2 a=fract(uv)-.5+.429*vec2(hash(cell+18.)-.5,hash(cell+114.)-.5);
  float k=dot(a,a);
  float flare=exp(-k*20.)*.376+exp(-k*196.)*1.165;
  flare+=.247*exp(-abs(a.x*a.y)*364.-length(a)*5.);
- return flare*v*(.754+.256*sin(1.58*clock+l*36.));
+ return flare*(1.-smoothstep(.031,.080,k))*v*(.754+.256*sin(1.58*clock+l*36.));
 }
 vec3 tideSky(vec3 d,vec3 sky,float az,float elev,float l,float sun,float amt){
  vec2 p=vec2(az,elev),clockVec=vec2(clock*.00039,clock*.00012);
@@ -83,21 +86,33 @@ vec3 tideSky(vec3 d,vec3 sky,float az,float elev,float l,float sun,float amt){
  float sea=smoothstep(.398,.642,hole*.826+.174*texture2D(lace,uv*.694).g);
  dark+=vec3(.094,.211,.392)*exp(-rad*5.1)+vec3(.51,.661,.742)*exp(-rad*21.);
  dark+=vec3(.238,.527,.724)*(.138*exp(-abs(rad-.133)*72.)+.031*exp(-abs(rad-.29)*48.));
- vec3 moon=mix(vec3(.476,.714,.938),vec3(1.321,1.347,1.241),sea);
+ // Grazing light falls across one edge of the moon and reveals the
+ // broad maria underneath. Stay below the shoulder of the bloom grade.
+ vec2 local=(d.xy-moonDir.xy)*15.44;
+ float relief=sqrt(max(0.,1.-dot(local,local)));
+ float turn=.81+.19*clamp(relief-.39*local.x+.23*local.y,0.,1.);
+ vec3 moon=turn*mix(vec3(.338,.524,.702),vec3(1.016,1.023,.927),sea);
+ moon*=.926+.123*texture2D(lace,uv*1.379).a;
  dark=mix(dark,moon,disc);
  dark=mix(dark,vec3(.227,.293,.561),cloud*.326*(.77+.212*high));
  return mix(sky,dark,amt);
 }
 `
+// In the compact pass, use the interpolated centre depth for a
+// translucent fragment. Keeping the normal depth test and depthWrite
+// off prevents the clouds from becoming occluders. The full desktop
+// path keeps its own per-sample depths.
+export const cloudDepth=w=>w.compact?'gl_FragDepth=gl_FragCoord.z;':''
+
 // Mist anchored at the edges of terraces, hanging slopes and waterfalls.
 function vapour(w){
  const rand=rng(65139),list=[]
  function veil(x,y,z,width,height,power=.35,speed=1,kind=0){
    list.push({x,y,z,width,height,power,speed,kind,seed:rand(0,8)})
  }
- for(let i=0;i<68;i++){
+ for(let i=0;i<56;i++){
    let a=i*2.451,r=rand(105,263)
-   veil(17+sin(a)*r,rand(-15,12),-57+r*cos(a),rand(68,163),rand(11,32),rand(.38,.82),rand(.26,.63))
+   veil(17+sin(a)*r,rand(-19,9),-57+r*cos(a),rand(52,128),rand(15,34),rand(.267,.681),rand(.26,.63))
  }
  for(let q of [
    [-31,-3,-60,80,9,.78],[-16,3,-123,83,8,.48],[66,4,-76,61,13,.425],[34,-3,-60,56,11,.61],
@@ -116,43 +131,51 @@ function vapour(w){
    veil(x,y,z,W,1.761,.529,.49,1)
    veil(x-2,y-.156,z+1.566,W*.8,.86,.431,.381,1)
  }
- const geometry=new T.PlaneGeometry(1,1)
+ const geometry=new T.PlaneGeometry(1,1,5,1),cloudViewer=vec()
  const data=new T.InstancedBufferAttribute(new Float32Array(4*list.length),4)
  geometry.setAttribute('settings',data)
- const mat=shader({uniforms:{clock:w.time,night:w.dark,lace:w.maps.lace},
+ const mat=shader({uniforms:{clock:w.time,night:w.dark,lace:w.maps.lace,cloudViewer},
   transparent:true,depthWrite:false,
   vertexShader:`
+  ${bankFrame}
   attribute vec4 settings;
-  varying vec2 q;varying vec4 spec;varying float d;varying float facing;
+  varying vec2 q;varying vec4 spec;varying float d;varying float facing;varying float heightInVeil;
   void main(){
    spec=settings;q=uv;
    vec3 at=instanceMatrix[3].xyz;
    vec3 delta=at-cameraPosition;
    d=length(delta);facing=max(0.,dot(normalize(delta),normalize(vec3(-.457,.084,-.89))));
-   vec3 right=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x);
-   vec3 up=vec3(viewMatrix[0].y,viewMatrix[1].y,viewMatrix[2].y);
-   vec3 loc=at+right*position.x*instanceMatrix[0].x+up*position.y*instanceMatrix[1].y;
-   gl_Position=projectionMatrix*viewMatrix*vec4(loc,1.);
+   float weight;
+   vec2 wh=vec2(instanceMatrix[0].x,instanceMatrix[1].y);
+   vec3 loc=bankFrame(at,position.xy*wh,wh.x,weight);
+   spec.x*=weight;
+   heightInVeil=loc.y-at.y;
+   // For a cloud surrounding the viewer every vertex has zero weight.
+   // Cull its card before it can cover an entire eye with zero alpha.
+   gl_Position=weight>0.?projectionMatrix*viewMatrix*vec4(loc,1.):vec4(2.,2.,2.,1.);
   }`,
   fragmentShader:`
    uniform sampler2D lace;
    uniform float night,clock;
-   varying vec2 q;varying vec4 spec;varying float d;varying float facing;
+   varying vec2 q;varying vec4 spec;varying float d;varying float facing;varying float heightInVeil;
    void main(){
      float wind=clock*.0053*spec.z;
      vec2 uv=q*vec2(.67,.32)+vec2(spec.y-wind,spec.y*.61);
      vec4 a=texture2D(lace,uv);
      vec4 b=texture2D(lace,uv*.622+vec2(.219-wind*.56,.42+wind*.194)+.144*a.gb);
      float x=abs(q.x*2.-1.);
-     float y=(q.y-.471)*2.+(b.r-.5)*.618+(a.r-.531)*.261+.164*sin(q.x*6.28+spec.y);
+     float y=(q.y-.471)*2.+(b.r-.5)*.754+(a.r-.531)*.392+.224*sin(q.x*7.66+spec.y);
      float h=clamp(1.-x*x-y*y*1.36,0.,1.);
      float curl=.466*a.r+.23*a.g+.31*b.r;
-     float density=smoothstep(.187,.721,curl-.295*y*y-.27*x*x)*h;
-     float k=spec.x*density*(.793+.239*spec.w)*smoothstep(.6,mix(13.,5.24,spec.w),d);
-     vec3 mist=mix(vec3(.641,.788,1.02),vec3(1.14,1.014,.983),smoothstep(-.527,.493,y+curl*.43));
+     float density=smoothstep(.239,.687,curl-.351*y*y-.364*x*x)*h;
+     float k=spec.x*density*(.711+.281*spec.w)*smoothstep(.6,mix(13.,5.24,spec.w),d);
+     k*=smoothstep(.0,.18,min(q.y,1.-q.y));
+     k*=mix(1.,smoothstep(-.034,.614,heightInVeil)*.651,spec.w);
+     vec3 mist=mix(vec3(.504,.673,.892),vec3(1.00,.968,.946),smoothstep(-.527,.493,y+curl*.43));
      mist+=vec3(.311,.108,.042)*pow(facing,5.);
      mist=mix(mist,vec3(.132,.331,.592)*(.702+.31*b.r),night);
      gl_FragColor=vec4(mist,k);
+     ${cloudDepth(w)}
      #include <colorspace_fragment>
    }`
  })
@@ -160,6 +183,7 @@ function vapour(w){
  clouds.frustumCulled=false;clouds.renderOrder=-4;w.scene.add(clouds)
  w.actors.push(({t,pos})=>{
    let i=0
+   cloudViewer.copy(pos)
    for(const {x,y,z,width,height,power,speed,kind,seed} of list){
      if(kind&&Math.hypot(x-pos.x,y-pos.y,z-pos.z)>95)continue
      o.position.set(x+sin(t*.126*speed+seed)*width*.077,y+.076*height*sin(t*.157+seed),z+height*.076*cos(t*.05+seed))

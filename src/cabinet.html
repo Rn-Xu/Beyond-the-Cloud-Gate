@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="color-scheme" content="dark">
+ <title>万象阁 · 叩天门 3.0</title>
+ <style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="seal" viewBox="-28 -28 56 56" fill="none" stroke="currentColor" stroke-width="1.4">
+  <circle r="21.4"/><circle r="24.5" stroke-width=".5"/>
+  <path d="M-25 0h7l6-8 5 5L0-15 8-2l5-5 5 7h7M-17 6h10l7-11 7 11h10M-13 11h26M-5 15H5M0-28v7M0 21v7"/>
+  <path d="M-6-17L0-25l6 8L0-21Z M-3 6 0 0l3 6Z" fill="currentColor" stroke="none"/>
+ </symbol>
+ <symbol id="playmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4 20 12 6.5 20Z"/></symbol>
+ <symbol id="holdmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+ <symbol id="spinmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.2 13c.2-5.5 19.5-5.9 19.5-.1 0 2.9-5 4.7-10.5 4.3M7.5 16.8c-2.4-.7-4-1.6-5-3.1M5.5 12.2l-3.1 2-1.3-3.6M10 5.3l2-1.8 2 1.8M12 4.5V14m0 5.7v.8"/>
+ </symbol>
+ <symbol id="meshmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.36">
+  <path d="m2.8 7 9.2-5 9.2 5v10L12 22l-9.2-5Z M2.8 7l9.2 5 9.2-5M12 12v10M12 2v10L2.8 17m9.2-5 9.2 5"/></symbol>
+ <symbol id="resetmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.62">
+  <path d="M4 3v6h6M4 9a8.6 8.6 0 1 1-.24 5"/></symbol>
+ <symbol id="lightmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55">
+  <circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"/></symbol>
+ <symbol id="downloadmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.57">
+  <path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="closemark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.48">
+  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 12h6m-3-3v6"/></symbol>
+</defs></svg>
+<aside>
+ <header>
+   <svg class="logo"><use href="#seal"/></svg>
+   <div><h1>万象阁</h1><p>BEYOND THE CLOUD GATE</p></div>
+ </header>
+ <div class="folio"><span>叩天门</span><i></i>三维造物志</div>
+ <div id="volumes" aria-label="藏品分卷">
+   <button id="volume3" data-first="Kun" aria-pressed="true">浮生<small>12</small></button>
+   <button id="volume4" data-first="Banxia" aria-pressed="false">烟火<small>10</small></button>
+   <button id="volume5" data-first="Jiuqiu" aria-pressed="false">行旅<small>8</small></button>
+   <button id="volume6" data-first="Qinghe" aria-pressed="false">檐庭<small>11</small></button>
+   <button id="volume2" data-first="SwordDragon" aria-pressed="false">山门<small>10</small></button>
+ </div>
+ <nav aria-label="藏品"></nav>
+ <div class="aside-foot">造物志<span>·</span>四十八件</div>
+</aside>
+<main>
+ <div id="artboard" aria-hidden="true"><svg id="halo" viewBox="0 0 700 700">
+  <g transform="translate(350,350)" fill="none" stroke="currentColor">
+  <circle r="336" stroke-width=".5"/><circle r="324" stroke-opacity=".41"/><circle r="305" stroke-dasharray=".75,8.832" stroke-width="5"/>
+  <circle r="318" stroke-width=".35" stroke-opacity=".62"/>
+  <path d="M0-345l5 9-5 9-5-9ZM0 345l5-9-5-9-5 9ZM-345 0l9 5 9-5-9-5ZM345 0l-9-5-9 5 9 5Z"/>
+  </g></svg></div>
+ <section aria-label="三维预览" id="stage"><div id="loading" role="status">正在开卷</div></section>
+ <div class="topline"><div class="chapter"><span id="number">壹</span><i></i><span id="kind">灵兽</span></div>
+   <div class="tools">
+    <button id="detail" aria-pressed="false" title="切换全貌和特写"><svg><use href="#closemark"/></svg><b>特写</b></button>
+    <button id="spin" title="自动环绕 O · 背面 B" aria-label="自动环绕" aria-pressed="false"><svg><use href="#spinmark"/></svg><b>环绕</b></button>
+    <button id="wire" title="线框" aria-pressed="false"><svg><use href="#meshmark"/></svg><b>线框</b></button>
+    <button id="light" title="切换明暗" aria-pressed="false"><svg><use href="#lightmark"/></svg><b>明暗</b></button>
+    <button id="reset" title="恢复初始视角"><svg><use href="#resetmark"/></svg><b>复位</b></button>
+   </div>
+ </div>
+ <section id="legend">
+    <div class="title"><h2 id="title">玉宸</h2><span id="sub"></span></div>
+    <p id="desc"></p>
+    <div id="stats"></div>
+ </section>
+ <div id="hint"><span>拖动旋转</span><i></i><span>滚轮或双指缩放</span><i></i><span>右键平移</span><i></i><span>B 看背面</span></div>
+ <section class="deck" aria-label="动画控制">
+    <button id="play" title="播放或暂停"><svg><use href="#holdmark"/></svg></button>
+    <button id="speed" title="切换播放速度">1×</button>
+    <input id="time" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+    <output id="seconds">0.00 / 6 s</output>
+    <button id="save" title="保存当前 GLB 模型"><svg><use href="#downloadmark"/></svg><b>保存 GLB</b></button>
+ </section>
+</main>
+<!--DATA-->
+<script>/*APP*/</script>
+<!--LICENSE-->
+</body></html>

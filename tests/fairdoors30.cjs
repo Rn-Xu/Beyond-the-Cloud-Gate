@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict')
+require('./game30.cjs')('marketdoors',async({p,market,walk,look,snap,tick})=>{
+  await market()
+  const aperture=()=>p.evaluate(()=>dev.w.shopGates.map(g=>g.doors.map(o=>o.amount)))
+  assert.deepEqual(await aperture(),[[0,0],[0,0]])
+  await walk([0,6.33],[0,2.312],[1.813,-5.927],[4.754,-7.616],[8.654,-7.687])
+  for(let [d,x] of [[1,8.608],[-1,-6.627]]){
+     const slot=d===1?1:0,key=d===1?'east':'west'
+     await look(x,1.798,-3.432)
+     await snap(key+'Before')
+     await walk([x,-5.692])
+     await tick(.526);await snap(key+'Open')
+     const gates=await aperture()
+     console.log(key,gates)
+     assert(gates[slot].every(a=>a>.94)&&gates[1-slot].every(a=>a===0))
+     await walk([x,-4.124],[x,-2.643])
+     await snap(key+'Inside')
+     if(d===1)await walk([x,-1.676],[8.712,.794],[8.775,2.947],[8.699,-2.431])
+     else await walk([x,-1.816],[x,-2.639])
+     await look(x,1.573,-9.381)
+     await snap(key+'Leave')
+     await walk([x,-4.185],[x,-6.674],[x,-7.867])
+     await tick(1.384)
+     assert.deepEqual(await aperture(),[[0,0],[0,0]])
+     if(d===1)await walk([5.226,-8.145],[1.716,-10.386],[-2.159,-10.214],[-6.627,-7.712])
+  }
+  console.log('Both market gates and aisles passed')
+})

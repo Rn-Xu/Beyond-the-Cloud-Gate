@@ -1,0 +1,64 @@
+叩天门   /   五曜入剑                                   3.0 · H35.2
+BEYOND THE CLOUD GATE                                    FIVE STARS
+
+把整份压缩包解压到一个文件夹。用支持 WebGL 2 的 Chrome 或 Edge 打开「先看这里.html」。
+首次建景可能需要一分钟左右。请等五曜下的进度条走完。不同电脑用时会有差异。
+标题亮起后按 Enter 去夜市。按空格步行进浮生院，按 E 跟随御剑教学。游戏可离线运行。
+游玩时使用同一目录和浏览器。直接打开 HTML 与本机 XR 入口的存档分开。
+看短片可以在导览中切换语言和字幕。原版 H35 录制的「五曜入剑.mp4」保留了当时的路标。
+五曜留影.html 可近看树舍、青瓷炉和药案，拆看绢灯与竹篮。循星实测.html 可逐帧对照召剑、回剑与归鞘。
+
+过牌楼往左走，在桂月坊按三次 F 帮玉兔捣米。拿团子到长街另一头，奉在星台上。
+沿金线一笔连回起点。抬头看花灯，等那一笔飞向剑心。绕过供盘，再顺金标走向双角之间。标下的数字是前往鳌首的剩余距离。
+面对云海按 F 画路，松开再按 F 御剑。过七朵莲，望向游衡额心，按 F 赠星。
+转身回航。落地时剑绕回脚下，按 E 收剑，等它回鞘再走。回到星台按 Q，给剑画一颗不一样的星。
+按 M 去天阙宫。乘右侧莲台上楼，翻开《天门志》。在摘星楼点亮西楼春夏，东楼秋冬。
+跟着桥上的铜钉去南渡口，照着星痕唤回游衡。看看它还记得哪一颗。
+
+WASD 走动，拖动环顾，F 互动，E 召剑或归鞘，空格上升，C 下降或俯身，V 切换声音，F1 帮助。
+照花汀过桥从右侧下水，绕到莲台背面，沿灯笼旁石阶入池。摘星楼的水下金拱门通向海底。
+想进树屋，按 J 选「去鹿鸣涧」，从棲霞樹舍的拱门进去，抬头看灯。
+对着右边药案的竹篮按 F，取走最上面的一枚山梨。回前门外停步，等九秋靠近再按 F 递梨。
+等它咽下，慢慢走近鹿首。出现「轻抚鹿额」时再按 F。跟它走几步，看看蹄下的花。
+触屏点右侧动作键。模拟双眼下可用左手短捏，提示在左侧。抬手或转头时，手和鹿仍会挡住视线。
+导览的「进一扇门，走到海底」收录煮茶、涉水、收剑和潜游的 38 张操作图。
+屋内的家具、门框和桥墩仍会阻挡通行。远山和部分点景楼阁没有可进入的内部。
+
+WebXR 可选。需要本机安装 Node.js，在本文件夹运行 node LocalXR.cjs，在同一台电脑的浏览器中
+打开终端输出的本机地址。先进入五曜入剑，再选 VR。结束时按 Ctrl+C。独立头显无法通过
+这个回环地址连接电脑。双眼和触摸只在桌面浏览器模拟，实体头显和手机待测。
+
+Extract the entire folder. Open 先看这里.html in Chrome or Edge with WebGL 2 and select EN.
+Allow time for the bar below the stars to fill. Building the scene can take a minute or longer.
+Enter the realm from the cover, or play the film with captions. The H35.2 game works offline. The film shows H35.
+Use the same browser and folder to continue your visit. The HTML and local XR server use separate saves.
+Open 五曜留影.html to explore the 3D models and 循星实测.html to compare the stereo captures.
+
+Press Enter for the market. Help the rabbit on the left, take a rice cake to the altar and draw a star.
+Watch the lights retrace your hand. Walk between the horns, face the clouds and press F to draw your route.
+Press F again to ride. At the seventh lotus, look at the Kun and give it your star. Turn around to return.
+Let the blade circle back under your feet. Press E to sheathe it before walking away.
+Back at the altar, press Q to draw a different star for your blade. Read the scroll upstairs in the Palace.
+Light spring and summer in the west tower, autumn and winter in the east. Follow the brass studs to the pier.
+Trace the mark for Youheng. Which star does it remember?
+
+From the title, Space opens the manor route. E opens the flight lesson. In the world, WASD moves, drag looks,
+F interacts, E calls or sheathes your blade, Space rises, C descends or crouches, M opens the map and F1 helps.
+Use the lantern stairs behind the lotus to reach the pond floor. Swim under the gold arch at Star Pavilion.
+Press J and select Visit Stagwood. Go inside the hollow tree and look up at the silk lantern.
+Face the basket on the right and press F for a pear. Wait outside the front arch for Nine Autumns.
+Press F to offer the pear. Let him finish eating. Approach his head and press F to stroke his brow.
+Follow his hooves through the grass. On touchscreens use the action button. In XR, tap your left pinch.
+Distant mountains and some background buildings have no interiors.
+
+For optional PC WebXR, run node LocalXR.cjs with Node.js in this folder. Open the printed URL on this PC.
+Enter Five Stars before selecting VR. Press Ctrl+C to stop the server. Standalone headsets cannot reach
+this loopback URL. Stereo views and touch input were simulated on a computer. Physical devices remain untested.
+
+制作与来源   /   Production
+三维造型和交互来自本项目代码与已有资产。导览用游戏实景，短片为脚本输入逐帧录制。
+短片每秒 30 帧。实际帧率取决于设备。项目早期用 OpenAI ImageGen 生成远天、云与材质图集，
+使用 OpenAI Sound 原创配乐和环境音效，另有程序合成声音。游戏使用 Three.js。
+Three.js licence in THIRD-PARTY-THREE.txt. The film uses scripted gameplay capture at 30 fps.
+Frame rate during play varies by hardware. Original project materials include a sky, clouds and atlases
+made with OpenAI ImageGen, original audio made with OpenAI Sound and local procedural sound.

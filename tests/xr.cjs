@@ -1,17 +1,24 @@
 const fs=require('fs'),assert=require('assert'),rig=require('./rig.cjs')
 const release=process.argv.includes('--release'),record=process.argv.includes('--capture')
+// The shared driver already serves a single local document at this secure
+// origin and blocks all other requests. Observe that first navigation too.
+// Loading the same build twice counted the second cold start against a
+// 30-second gesture wait and discarded the first graphics context.
+const local='https://cloud-gate.test/'
+const others=[]
+let navigations=0
+const before=async p=>p.on('request',request=>{
+ const u=request.url()
+ if(u===local&&request.isNavigationRequest()){navigations++;return}
+ if(!u.includes('favicon'))others.push(u.slice(0,55))
+})
 require('./browser.cjs')(async(p,errors)=>{
- const local='https://cloud-gate.test/'
- let others=[]
- const html=fs.readFileSync(release?'production/index.html':'work/lab.html')
- await p.route('**/*',route=>{
-   const u=route.request().url()
-   if(u===local)return route.fulfill({status:200,contentType:'text/html;charset=utf-8',body:html})
-   if(!u.includes('favicon'))others.push(u.slice(0,55))
-   return route.abort()
- })
- await p.goto(local);await p.waitForFunction(()=>document.body.dataset.xr==='ready'&&document.body.classList.contains('ready'))
- const shot=async k=>{await p.waitForTimeout(230);await p.screenshot({path:'work/xr-'+k+'.jpg',quality:94})}
+ assert.strictEqual(p.url(),local)
+ assert.strictEqual(navigations,1)
+ assert.strictEqual(await p.evaluate(()=>typeof window.dev==='undefined'),release)
+ await p.waitForFunction(()=>document.body.dataset.xr==='ready'&&document.body.classList.contains('ready'))
+ const prefix=release?'work/xr-release-':'work/xr-'
+ const shot=async k=>{await p.waitForTimeout(230);await p.screenshot({path:prefix+k+'.jpg',quality:94})}
  const state=async()=>p.evaluate(()=>{let x=window.dev;return [document.body.className,window.xrLog,x?.w.vr.state,x?.j.pos.toArray(),x?.j.fly,x?.j.saved.size]})
  await p.evaluate(()=>{device.position.set(0,1.62,0);device.controllers.left.position.set(-.206,1.351,-.446);device.controllers.right.position.set(.207,1.358,-.426)})
  await p.click('#vrBtn');await p.waitForFunction(()=>document.body.classList.contains('vr'),null,{timeout:7200})
@@ -47,6 +54,29 @@ require('./browser.cjs')(async(p,errors)=>{
   }
  await p.waitForTimeout(1509);console.log('entered',await state());await shot('home')
  if(!record&&!release){
+   // A tracked lean and a large physical step deliberately cross the tile
+   // floor. Only the comfort veil changes, not the virtual rider's anchor.
+   const anchor=await p.evaluate(()=>dev.j.pos.toArray())
+   await p.evaluate(()=>device.position.set(.33,1.46,.03))
+   await p.waitForTimeout(138)
+   assert.ok(await p.evaluate(()=>dev.w.vr.state.dim<.01))
+   await p.evaluate(()=>device.position.set(0,.11,0))
+   await p.waitForFunction(()=>dev.w.vr.state.dim>.07&&dev.w.vr.state.dim<.93)
+   await p.evaluate(()=>device.position.set(0,.013,0))
+   await p.waitForFunction(()=>dev.w.vr.state.dim>.995)
+   await shot('boundary')
+   await p.evaluate(()=>device.position.set(0,-.819,0))
+   await p.waitForTimeout(220)
+   assert.ok(await p.evaluate(()=>dev.w.vr.state.dim>.995))
+   await p.evaluate(()=>device.position.set(0,1.62,0))
+   await p.waitForFunction(()=>dev.w.vr.state.dim<.01)
+   // Step beyond the entry pillar to verify swept, not just end-point, detection.
+   await p.evaluate(()=>device.position.set(-2.621,1.62,-1.053))
+   await p.waitForFunction(()=>dev.w.vr.state.dim>.995)
+   await p.evaluate(()=>device.position.set(0,1.62,0))
+   await p.waitForFunction(()=>dev.w.vr.state.dim<.01)
+   assert.deepEqual(await p.evaluate(()=>dev.j.pos.toArray()),anchor)
+   console.log('Room-scale view, boundary fade and return verified')
    // Check a complete cycle with short trigger presses at the starting terrace,
    // where the left input cannot be mistaken for a shrine interaction.
    const press=(side,value)=>p.evaluate(([s,v])=>device.controllers[s].updateButtonValue('trigger',v),[side,value])
@@ -78,12 +108,13 @@ require('./browser.cjs')(async(p,errors)=>{
  console.log('warp',await state());await shot('gate')
  await p.evaluate(()=>{device.primaryInputMode='hand';device.hands.right.position.set(.191,1.36,-.418);device.hands.left.position.set(-.191,1.36,-.418)})
  await p.waitForTimeout(338)
+ if(!release)await require('./gesture.cjs')(p)
  await p.evaluate(()=>device.hands.right.updatePinchValue(1));await p.waitForTimeout(711);await shot('hand');console.log('pinch',await state())
  await p.evaluate(()=>device.hands.right.updatePinchValue(0))
  await p.waitForTimeout(141)
  await p.evaluate(()=>{window.cue?.('draw');device.hands.left.updatePinchValue(1);device.hands.right.updatePinchValue(1)})
  for(let i=0;i<=27;i++){
-  await p.evaluate(i=>device.hands.right.position.set(-.22+.46*i,1.397+.096*Math.sin(i*6.282),-.418-.073*Math.sin(i*3.14159)),i/27)
+  await p.evaluate(i=>device.hands.right.position.set(-.162+.435*i,1.466+.093*Math.sin(i*6.282),-.524-.067*Math.sin(i*3.14159)),i/27)
   await p.waitForTimeout(22)
  }
  await shot('ink')
@@ -94,22 +125,7 @@ require('./browser.cjs')(async(p,errors)=>{
  if(!release)await p.waitForFunction(()=>dev.j.saved.has(0),null,{timeout:10836})
  else await p.waitForTimeout(4190)
  await p.evaluate(()=>device.hands.right.updatePinchValue(0))
- for(let number of [4,2,3,1]){
-   await p.waitForTimeout(172)
-   await p.evaluate(()=>device.hands.left.updatePinchValue(1))
-   if(!release)await p.waitForFunction(n=>dev.j.lastSite===n,number,{timeout:4790})
-   else await p.waitForTimeout(1430)
-   await p.evaluate(()=>device.hands.left.updatePinchValue(0))
-   await p.waitForTimeout(230)
-   if(!release){
-     assert.equal(await p.evaluate(()=>dev.j.nearest()?.id),number)
-     assert.equal(await p.evaluate(()=>!!dev.blocked(dev.w,...dev.j.pos.toArray(),true)),false,'XR landing '+number)
-   }
-   await p.evaluate(()=>device.hands.left.updatePinchValue(1));await p.waitForTimeout(273)
-   await p.evaluate(()=>device.hands.left.updatePinchValue(0))
-   if(!release)await p.waitForFunction(n=>dev.j.saved.has(n),number,{timeout:3000})
-   await shot('realm'+number)
- }
+ await require('./spellxr.cjs')(p,release,shot)
  console.log('completed',await state())
  for(let i=0;i<=39;i++){
    await p.evaluate(u=>device.quaternion.set(0,Math.sin(Math.PI*u/2),0,Math.cos(Math.PI*u/2)),i/39)
@@ -131,7 +147,10 @@ require('./browser.cjs')(async(p,errors)=>{
   await shot('return')
   console.log('exit',await state())
  }
+ assert.strictEqual(navigations,1)
  assert.strictEqual(others.length,0)
+ assert.deepEqual(errors,[])
+ console.log('One secure navigation, local build only, no page errors',release?'release':'lab')
  assert.deepEqual((await state())[1],[])
-},{q:'',init:rig,width:record?1600:1300,height:record?900:760,file:release?'production/index.html':'work/lab.html'})
+},{q:'',secure:true,before,init:rig,width:record?1600:1300,height:record?900:760,file:release?(process.env.PROD_FILE||'production/index.html'):(process.env.LAB_FILE||'work/lab.html')})
 

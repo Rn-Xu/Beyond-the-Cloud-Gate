@@ -1,62 +1,25 @@
 import {T,PI,tau,half,sin,cos,hypot,sqrt,abs,clamp,mod,lerp,smooth,vec,col,rng,floor,max,min,group,mesh,surface,tint,flat,lit,glow,Batch,PAVE,STONE,MOSS,WOOD,GOLD,DOOR,TILE,DISK,WHITE} from './base'
-import {sites,GATE,localToWorld} from './places'
+import {sites,GATE,localToWorld} from './locations'
+import {gilt,wire,bronze,teal,malachite,pair,turn,lotusBoss,jewel} from './craft'
 
-function crane(w){
- const p=group(w.scene),b=new Batch(),parts=[]
- const milk=0xfdfbfa,ink=0x283345
- b.egg(milk,0,0,.074,.179,.157,.443,0,10)
- b.tube(milk,[[0,.014,-.242],[0,.124,-.46],[0,.201,-.689],[0,.243,-.89]],.082,7,6,.047)
- b.egg(ink,0,.229,-.852,.069,.054,.176)
- b.egg(milk,0,.251,-.933,.093,.076,.119)
- b.egg(0xde391e,0,.309,-.921,.061,.039,.071)
- b.rod(0x66462c,[0,.251,-1.02],[0,.239,-1.312],.038,.003)
- for(let d of [-1,1]){
-  b.rod(ink,[.052*d,-.052,.27],[.078*d,-.01,.982],.019,.011)
-  b.egg(ink,.043*d,.065,.39,.088,.051,.238,0,7,.089,d*.141)
-  const wing=group(p,.096*d,.048,0),hand=group(wing,.532*d,.051,.041)
-  const root=new Batch(),tip=new Batch()
-  root.add(surface(6,3,(u,v)=>[d*u*.567,.062*sin(PI*v)+u*.074,-.266+v*.555+.053*u*(1.-v)]),milk)
-  for(let i=0;i<8;i++){
-   let a=i/7,x=d*a*.531
-   root.egg(i<2?0xaeb5bf:milk,x,.017+a*.055,.183,.108,.035,.207,0,6,.131,a*.195*d)
-   tip.egg(i<5?ink:0x536274,d*(.401-a*.237),-.007-a*.053,.429-a*.55,.102,.033,.347,0,6,.12,d*(1.23-a*.93))
-  }
-  tip.add(surface(5,3,(u,v)=>[d*u*.446,-.023*u+.026*sin(PI*v),-.211+v*.511+.145*u]),0xecebe7)
-  root.draw(wing,w.pal.arch);tip.draw(hand,w.pal.arch)
-  parts.push({wing,hand,d})
- }
- b.draw(p,w.pal.arch)
- return {p,flap:(a,f)=>{for(let {wing,hand,d} of parts){
-   wing.rotation.z=d*(.071+f*.473*sin(a))
-   hand.rotation.z=d*(-.089+f*.63*sin(a-1.01))
- }}}
-}
-function cranes(w){
- const rand=rng(371)
- let packs=[]
- for(let i=0;i<10;i++){
-  let {p,flap}=crane(w)
-  const near=i<3,leader=i===0||i===3,index=i<3?i:i-3
-  p.scale.setScalar(near?1.07:1.2)
-  const radius=near?24.61+rand(-1.96,1.96):38+rand(-3,3)
-  let phase=near?-2.689-index*.139:rand(-.87,-.521)+index*.111,
-   x=near?-.5:31,z=near?1:-93,y=near?7.13+rand(-1.311,1.921):21.39+rand(-2,5)
-  packs.push({flap,p,x,y,z,phase,radius,near,i})
- }
- w.actors.push(({t})=>{
-  for(let {flap,p,x,y,z,phase,radius,near,i} of packs){
-   const a=phase-(near?.198:.167)*t,dx=x+sin(a)*radius,dz=z+cos(a)*radius
-   let h=y+sin(a*2.6)*1.42+sin(a*5+i)*.341
-   p.position.set(dx,h,dz)
-   p.rotation.set(-.056*cos(a*2.6),a+half,-.181,'YXZ')
-   flap(t*4.632+i*2.353,.16+.84*smooth(sin(t*1.126+i*.71),-.513,.311))
-  }
- })
-}
 function drifting(w){
  const r=rng(138),rand=r,mat=flat(WHITE,{side:T.DoubleSide,vertexColors:false})
  const petal=surface(5,6,(u,v)=>[(u-.5)*sin(PI*v)**.62,.168*sin(PI*v)+.242*(u-.5)**2,(v-.5)*1.44])
  const spots=[[0,1,-4,7.26,7,74],[-86,7,-54,14,12,193],[32,34,-91,14,8,86]]
+ // Drift out of view behind the ridge. Slow the fade as a petal
+ // approaches tile or passes the viewer, with no particles indoors.
+ const local=vec(),sheds=w.shelters||[]
+ const clearance=(x,y,z)=>{
+   let s=1
+   for(const {local:mat,rx,rz} of sheds){
+     local.set(x,y,z).applyMatrix4(mat)
+     if(local.y>1.01||local.y< -18.5)continue
+     const gap=max(abs(local.x)-rx,abs(local.z)-rz,local.y)
+     if(gap<=0)return 0
+     s=min(s,smooth(gap,0,.693))
+   }
+   return s
+ }
  const petals=[],suns=[]
  const N=w.compact?56:133
  for(let [X,Y,Z,R,H,n] of spots)for(let i=0;i<n;i++){
@@ -86,7 +49,9 @@ function drifting(w){
     if(dist>1344)continue
     dummy.position.set(dx,dy,dz)
     dummy.rotation.set(phase*1.843,phase*1.26,a+sin(phase)*1.306)
-    dummy.scale.setScalar(size*smooth(dy-Y,-.3,.48))
+    const cover=clearance(dx,dy,dz)
+    if(!cover)continue
+    dummy.scale.setScalar(size*cover*smooth(dist,.077,.876)*smooth(dy-Y,-.3,.48)*(1-smooth(dy-Y,H-1.081,H-.29)))
     dummy.updateMatrix();cloud.setMatrixAt(i++,dummy.matrix)
   }
   if(flight>.05)for(let [x,y,z,size,a] of suns){
@@ -95,7 +60,7 @@ function drifting(w){
     let wind=velocity*clamp(1-r/8)*.18
     dummy.position.set(pos.x+ax+sin(a+t)*wind,pos.y+ay+cos(t*2.3+a)*wind,pos.z+az)
     dummy.rotation.set(a+t*1.829,t*.91,cos(a+2*t))
-    dummy.scale.setScalar(size*flight*(1-smooth(r,8,12))*smooth(r,.3,1.4))
+    dummy.scale.setScalar(size*flight*(1-smooth(r,8,12))*smooth(r,.3,1.4)*clearance(dummy.position.x,dummy.position.y,dummy.position.z))
     dummy.updateMatrix();cloud.setMatrixAt(i++,dummy.matrix)
   }
   cloud.count=i;cloud.instanceMatrix.needsUpdate=true
@@ -107,44 +72,105 @@ function drifting(w){
   }
   g.attributes.position.needsUpdate=true
  })
+ // The old square ground billboards appeared suspended in the pond.
+ // A notched, rolled petal has the same silhouette above and below it.
+ const flake=surface(6,7,(u,v)=>{
+    const a=u*2-1,leaf=sin(.035+v*(PI-.074))**.594
+    return [a*.454*leaf,.144*a*a*leaf+.092*v*v-.047*cos(v*PI),(v-.483)*1.456-.192*v**3*(1-Math.abs(a)**.73)]
+ },true)
  const mulch=new Batch()
  for(let [x,y,z,n] of [[0,.013,0,111],[-3.8,.075,-5.69,56],[-86,6.025,-54,206],[32,33.02,-91,138]]){
   for(let i=0;i<n;i++){
     let xx=rand(-2.97,2.96),zz=rand(-2.121,1.287),s=rand(.026,.064)
     if(y<.1&&z===0&&abs(xx)<.98)continue
     if(z< -25){xx*=3.2;zz*=4.8}
-    mulch.plane(colors[floor(rand(0,5))],x+xx,y+rand(.0,.007),z+zz,s,s*1.47,0,-half,rand(0,tau),0)
+    const c=colors[floor(rand(0,5))],h=y+rand(.0,.007),a=rand(0,tau)
+    const wet=x===-86&&hypot(xx,zz+1.31)<8.13
+    if(wet&&(abs(xx)<1.733||abs(zz+1.316)<1.754||abs(xx)<2.938&&abs(zz+1.316)<2.937))continue
+    mulch.frame(x+xx,wet?6.1112:h,z+zz,a,()=>mulch.add(flake,c),s*(wet?1.131:1))
   }
  }
  mulch.draw(w.scene,w.pal.light)
 }
 function streamers(w){
- const b=new Batch(),rand=rng(609),positions=[]
- const list=[[0,2.713,0,-8.052,2.84],[0,-6.14,-.01,-4.112,2.954],[1,6.302,0,10.89,3.81],[1,-6.302,0,10.89,3.81],[1,-26.33,-14.65,16.28,4.1],[1,26.33,-14.65,16.28,4.1],[3,-3.013,.13,8.32,3.58],[3,3.013,.13,8.32,3.58],[4,3.611,.11,7.01,3.258],[4,-3.621,.11,7.02,3.251]]
- for(let [id,x,y,z,h] of list){
-  let base=localToWorld(id,[x,y,z]),p=base.clone().add(vec(0,h,0))
-  b.rod(0xb57242,base,p,.071,.043,WOOD)
-  b.egg(0xf3c46e,p.x,p.y,p.z,.091,.232,.091)
-  for(let k=0;k<3;k++){
-   let L=rand(1.822,3.874),W=k?.061:.174,ph=rand(0,4)
-   const g=surface(21,1,(u,v)=>[u*L,-u*.512+v*W,0])
-   const a=g.attributes.position,orig=Float32Array.from(a.array)
-   let f=mesh(w.scene,g,flat(k===0?0xbe3427:k===1?0xdd6739:0xf3cf72,{side:T.DoubleSide}),p.x,p.y-.34-k*.088,p.z)
-   if(id===3||id===4)f.rotation.y=x<0?-2.47:-.672
-   positions.push({f,g,a,orig,L,W,ph})
+ const b=new Batch(),rand=rng(609),positions=[],feet=[]
+ // Width and height are local metres. Pairs are anchored back from the
+ // rail and open toward unobstructed air, away from the eave and tree.
+ const pairs=[
+    [0,4.864,0,-2.612,3.128,.954,-.38],
+    [1,5.374,0,10.782,3.718,-.752,.673],
+    [1,20.558,-14.628,17.536,2.634,-.817,.686],
+    [3,1.831,.161,9.337,3.59,.908,.399],
+    [4,3.424,.036,6.581,3.339,.797,.63]
+ ]
+ for(let [id,u,y,z,h,dx,dz] of pairs)for(const d of pair){
+   const x=d*u,base=localToWorld(id,[x,y,z]),p=base.clone().add(vec(0,h,0))
+   const spin=(id===1?GATE.turn:0)+Math.atan2(-dz,d*dx)
+   if(__DEBUG__)feet.push({base,id,h})
+   b.frame(base.x,base.y,base.z,spin,b=>{
+      turn(b,0,0,0,[[-.018,.256,0x755447],[.073,.254,0xc9b891],[.147,.212,0x876745],[.193,.179,gilt],
+       [.237,.173,teal],[.304,.124,malachite],[.349,.134,gilt],[.438,.083,bronze],[.447,.042,bronze]],10)
+      b.cyl(0x8b3929,0,h*.5+.21,0,.072,h-.31,.05,WOOD,10,2,1)
+      turn(b,0,0,0,[[h-.802,.051,bronze],[h-.769,.079,gilt],[h-.697,.074,malachite],[h-.661,.061,bronze],
+        [h-.192,.063,0xbd652e],[h-.139,.077,gilt],[h-.116,.101,teal],[h-.074,.132,malachite],
+        [h-.036,.104,wire],[h+.002,.059,bronze],[h+.082,.032,gilt],[h+.168,0,wire]],10)
+      b.ring(gilt,0,h+.189,0,.095,.017,0,0,0,21,5)
+      b.egg(0x4ec1ba,0,h+.19,0,.054,.065,.054,0,9)
+      b.egg(wire,0,h+.31,0,.026,.054,.026,0,7)
+      for(let j=0;j<3;j++){
+        const Y=h-.242-j*.185
+        b.ring(gilt,0,Y,0,.068,.014,half,0,0,20,4)
+      }
+      for(let j=0;j<3;j++)b.cyl(j===1?teal:wire,0,.63+.092*j,0,.087,.054,.088,0,10)
+   })
+   const ph=rand(0,tau)
+   for(let k=0;k<3;k++){
+     const L=[3.21,2.63,2.14][k]*(id===0||id===3||y< -12?.785:.971)*rand(.93,1.07),W=[.167,.113,.071][k]
+     const width=[0,.08,.159,.266,.5,.766,.841,.92,1]
+     const palette=k===0?[0x96171c,0xf24823]:k===1?[0xac2916,0xfd873c]:[0xb37436,0xffd46c]
+     const g=surface(w.compact?20:36,width.length-1,(q,v,i,j)=>{
+        const thread=j===1||j===7
+        let c=thread?wire:palette[i%3===0?0:1]
+        if(k===0&&!thread&&abs(.5-v)<.21&&i>1&&i<13)c=0xd53b22
+        return [q*L,(width[j]-.5)*W,0,q,width[j],tint(c,.936+.123*cos(q*17.76))]
+     })
+     const a=g.attributes.position
+     const f=mesh(w.scene,g,w.pal.light,p.x,p.y-.238-k*.186,p.z)
+     f.name='云幡';f.rotation.y=spin
+     g.computeBoundingSphere();g.boundingSphere.radius+=1.117
+     const range=Array.from(a.array)
+     const stride=a.count/width.length
+      const sail=Array.from({length:stride},(_,i)=>{
+         const x=range[i*3],u=x/L
+         return {x,u,fold:.919+.126*sin(u*PI*3.5)-.227*u**2,tip:.318*u**14/W}
+      })
+      positions.push({f,g,a,range,L,W,ph,k,site:id,stride,sail})
+   }
+ }
+ const poles=b.draw(w.scene,w.pal.arch)
+ poles.name='幡座';w.masonry.push(poles)
+ function animate(t){
+  for(const {a,range,ph,k,stride,sail} of positions){
+    const broad=.446*sin(t*.739+ph),xyz=a.array
+    for(let col=0;col<stride;col++){
+      const {x,u,fold,tip}=sail[col],wave=t*3.21-x*3.044+ph
+      const tilt=.597*u*sin(wave-.159),s=sin(wave)
+      const sx=.048+x*(.821+.037*s),sy=cos(tilt)*fold,sz=sin(tilt)*fold
+      const dy=x*(-.143+.038*s+.077*cos(x*2+t*1.842))-.021*k*u
+      const dz=u*(broad+.23*sin(wave-.486))+.017*k*u
+      // All nine samples across a section share its angle and displacement.
+      for(let i=col*3;i<xyz.length;i+=stride*3){
+        const y=range[i+1]
+        xyz[i]=sx+.023*y+abs(y)*tip
+        xyz[i+1]=sy*y+dy
+        xyz[i+2]=sz*y+dz
+      }
+    }
+    a.needsUpdate=true
   }
  }
- b.draw(w.scene,w.pal.arch)
- w.actors.push(({t})=>{
-  for(let {f,g,a,orig,L,W,ph} of positions){
-   for(let i=0;i<a.count;i++){
-    let x=orig[i*3],u=x/L,wave=t*3.43-x*3.42+ph
-    a.setXYZ(i,x*(.72+.06*sin(wave)),orig[i*3+1]+u*(.138*sin(wave)+.202*cos(x*2+t*1.921)),u*(.62*sin(phase(t,ph))+.21*sin(wave-.46)))
-   }
-   a.needsUpdate=true
-  }
- })
+ w.actors.push(({t})=>animate(t))
+ if(__DEBUG__)w.banners={positions,animate,poles,feet}
 }
-function phase(t,ph){return t*.81+ph}
-export function breathe(w){cranes(w);drifting(w);streamers(w)}
+export function breathe(w){drifting(w);streamers(w)}
 

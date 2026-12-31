@@ -129,7 +129,7 @@ async function regress(){
    console.log(report)
    assert.deepEqual(report.errors,[])
    assert.ok(report.seatCount>0&&report.slides>100&&report.peakAngle<.21&&report.peakStep<.75)
-   await p.click('#walk')
+   await p.click('#enter')
    const step=async(d,expected)=>assert.deepEqual(await p.evaluate(d=>{
      const {w,j}=dev
      dev.advance(d,w.controls.sample())
@@ -151,7 +151,7 @@ async function regress(){
    console.log('E / W / Space / C verified')
  },{width:1280,height:720})
  await browser(async p=>{
-   await p.tap('#walk');await p.tap('#ride')
+   await p.tap('#enter');await p.tap('#ride')
    const step=d=>p.evaluate(d=>{
      dev.advance(d,dev.w.controls.sample())
      const {w,j}=dev

@@ -2,13 +2,14 @@ import {T,vec,flat,WHITE,glowMap,clamp,lerp,smooth,sin,cos,tau,rng} from './base
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import dawn from '../assets/dawn.png'
 import mist from '../assets/mist.png'
-import {glaze} from './carving'
+import {dragonGlaze as glaze} from './enamel'
 import {visage} from './longface'
 import {bodySculpt} from './longbody'
 import {swim} from './coil'
 import {heaven} from './sky'
 import {silkNoise} from './atmosphere'
 import {lens} from './film'
+import {circuitDuration,cuePhase,dragonView,viewArc} from './circuit'
 
 const by=id=>document.getElementById(id),page=document.body
 async function gallery(){
@@ -82,7 +83,18 @@ async function gallery(){
  const slots=[...document.querySelectorAll('[data-pose]')]
  ctl.enableDamping=true;ctl.dampingFactor=.128;ctl.rotateSpeed=.716;ctl.zoomSpeed=.883;ctl.maxDistance=230
  ctl.minPolarAngle=.031;ctl.maxPolarAngle=Math.PI-.031
+ const cues=[...document.querySelectorAll('[data-angle]')]
+ let phase=0,take=3
+ const help=mobile?'单指环视<b>·</b>双指缩放或平移':by('help').innerHTML
+ function caption(){
+    by('angles').hidden=view!==4
+    page.classList.toggle('circuit',view===4)
+    for(let i=0;i<cues.length;i++)cues[i].setAttribute('aria-pressed',String(view===4&&take===i))
+    by('help').innerHTML=view!==4||take<0?help:
+      take===3?(pause?'已暂停<b>·</b>按播放继续环视':'环视中<b>·</b>拖动可自由取景'):'固定视角<b>·</b>选择环视继续巡龙'
+ }
  const preset=(n)=>{
+    if(n===4)return dragonView(head,phase,eye.aspect,eye.fov)
     const paw=body.legs[1].paw
     const [focus,unit,diameter,width,min]=[
       [head.localToWorld(vec(0,.199,-.26)),vec(-.855,.163,-.904),16.82,20.3,6.73],
@@ -94,8 +106,15 @@ async function gallery(){
     return {focus,unit:unit.normalize(),dist,min}
  }
  let transition=null,last=vec()
- function angle(n,immediate=false){
+ function angle(n,immediate=false,which=3){
+    const previous=view
     view=n
+    if(n===4){
+       if(previous!==4)phase=0
+       take=which
+       if(which<3)phase=cuePhase(which,phase)
+    }
+    caption()
     slots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
     const {focus,dist,unit,min}=preset(n)
     ctl.enabled=false;ctl.minDistance=min
@@ -105,22 +124,27 @@ async function gallery(){
       ctl.target.copy(focus);eye.position.copy(focus).addScaledVector(unit,dist)
       ctl.update()
     }else{
-      transition={start:performance.now(),at:ctl.target.clone(),length,from:d.normalize()}
+      const rad=Math.acos(clamp(d.clone().normalize().dot(unit),-1,1))
+      const duration=846+897*smooth(rad,.73,2.61)
+      transition={start:performance.now(),at:ctl.target.clone(),length,from:d.normalize(),duration}
     }
     last.copy(focus)
  }
  function move(ms){
    const {focus,dist,unit}=preset(view)
    if(transition){
-     const {start,at,length,from}=transition
-     let k=smooth((ms-start)/946)
-     const u=from.clone().lerp(unit,k).normalize()
-     if(u.lengthSq()<.5)u.copy(unit)
+     const {start,at,length,from,duration}=transition
+     const k=smooth((ms-start)/duration),u=viewArc(from,unit,k)
      ctl.target.lerpVectors(at,focus,k)
-     const radius=Math.exp(lerp(Math.log(length),Math.log(dist),k))
+     const base=Math.exp(lerp(Math.log(length),Math.log(dist),k))
+     const radius=base+sin(k*Math.PI)*smooth(1-from.dot(unit),.128,1.416)*Math.min(6,.28*Math.max(length,dist))
      eye.position.copy(ctl.target).addScaledVector(u,radius)
      eye.lookAt(ctl.target)
      if(k>=1){transition=null;ctl.enabled=true;ctl.update()}
+   }else if(view===4&&take>=0){
+     ctl.target.copy(focus)
+     eye.position.copy(focus).addScaledVector(unit,dist)
+     eye.lookAt(ctl.target)
    }else{
      const shift=focus.clone().sub(last)
      ctl.target.add(shift);eye.position.add(shift)
@@ -135,13 +159,16 @@ async function gallery(){
    eye.updateProjectionMatrix()
    renderer.setPixelRatio(Math.min(small?1.53:2,devicePixelRatio,Math.sqrt((small?1560000:4420000)/(w*h))))
    renderer.setSize(w,h,false)
-   angle(view,true)
+   angle(view,true,view===4&&take>=0?take:3)
  }
  let save=false
  function draw(ms){
    if(document.hidden)return
    const dt=clamp((ms-previous)/1000,.00001,.0666);previous=ms
-   if(!pause)t+=dt*.616
+   if(!pause){
+     t+=dt*.616
+     if(view===4&&take===3&&!transition)phase=(phase+dt/circuitDuration)%1
+   }
    illumination(dt);dance();move(ms)
    eye.updateMatrixWorld()
    for(let f of w.actors)f({t,pos:eye.position})
@@ -158,6 +185,7 @@ async function gallery(){
  }
  function stopped(){
    page.classList.toggle('still',pause)
+   caption()
    by('pause').setAttribute('aria-label',pause?'继续动作':'暂停动作')
  }
  function veil(){page.classList.toggle('clear')}
@@ -166,18 +194,49 @@ async function gallery(){
  by('pause').onclick=()=>{pause=!pause;stopped()}
  by('moon').onclick=()=>{night=!night;page.classList.toggle('night',night);by('moon').setAttribute('aria-pressed',String(night))}
  slots.forEach((btn,i)=>btn.onclick=()=>angle(i))
+ cues.forEach((btn,i)=>btn.onclick=()=>angle(4,false,i))
+ ctl.addEventListener('start',()=>{
+   if(view===4&&take>=0){
+     take=-1;transition=null
+     caption()
+   }
+ })
  addEventListener('keydown',e=>{
     if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return
     if(e.code==='Space'&&e.target.matches('button:focus-visible'))return
     const k={Space:'pause',KeyP:'save',KeyH:'hide',KeyT:'moon'}[e.code]
     if(k){e.preventDefault();by(k).click()}
     else if(e.code==='Escape')page.classList.remove('clear')
-    else if(/^[1-4]$/.test(e.key))angle(Number(e.key)-1)
+    else if(/^[1-5]$/.test(e.key))angle(Number(e.key)-1)
     else if(e.code==='KeyR')angle(view,true)
  })
- if(mobile)by('help').innerHTML='单指环视<b>·</b>双指缩放或平移'
  addEventListener('resize',resize)
  stopped();dance();resize();draw(performance.now())
+ if(__DEBUG__){
+   // The lab uses the same poses and camera interpolation with an explicit
+   // time step. This harness is removed from the distributable viewer.
+   window.jadeRig={T,head,body,eye,ctl,angle,get phase(){return phase},
+     hold(){renderer.setAnimationLoop(null)},
+     put(s,a,render=false){
+       t=s;phase=a;take=3;view=4;transition=null
+       dance();move(0)
+       if(render)this.picture()
+     },
+     cue(n,a=3,instant=false){
+       angle(n,instant,a)
+       if(transition)transition.start=0
+       return transition?.duration||0
+     },
+     tick(s,ms,render=false){
+       t=s;dance();move(ms)
+       if(render)this.picture()
+     },
+     picture(){
+       eye.updateMatrixWorld()
+       for(const f of w.actors)f({t,pos:eye.position})
+       fx.picture()
+     }}
+ }
  renderer.setAnimationLoop(draw)
  page.classList.add('ready')
 }

@@ -64,8 +64,7 @@ require('../tests/browser.cjs')(async p=>{
        n.push(...A.normalize().toArray())
        let tint=[1,1,1]
        if(o.material.isShaderMaterial){
-        let x=Math.abs(g.attributes.uv.getX(i))
-        tint=x<.13?[.031,.851,1]:x<.194?[1,.711,.253]:x>.756?[1,.939,.786]:[.376,.544,.763]
+        tint=window.bakeSteel(g.attributes.uv.getX(i),g.attributes.uv.getY(i),g.attributes.uv.getX(i^1))
        }else if(g.attributes.color)tint=A.fromBufferAttribute(g.attributes.color,i).toArray()
        else if(o.material.color)tint=o.material.color.toArray()
        c.push(...tint.map(k=>Math.min(1,Math.max(0,k))))
@@ -112,7 +111,7 @@ require('../tests/browser.cjs')(async p=>{
  if(numErrors)throw Error('invalid glb')
  fs.writeFileSync(dest,glb)
  }
- for(let key of ['Lotus','TempleBell','SwordArray','SwordDragon']){
+ for(let key of ['Lotus','TempleBell','SwordArray','SwordDragon','CloudScabbard','Crane','Couriers','CloudPearl']){
     const data=Buffer.from(await p.evaluate(k=>window.cloudExport(k),key),'base64')
     const report=await validator.validateBytes(data,{maxIssues:12})
     const {numErrors,numWarnings,messages}=report.issues

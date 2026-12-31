@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>循星实测 · 叩天门</title>
+<style>
+:root{color-scheme:dark;--paper:#f5ebd3;--soft:#c3d1cf;--tint:#91c4ba;--muted:#99b0b4;--ink:#0b1b24;--gold:#e0ba77;--edge:#37505a;--gilt:#bba06b;--wash:#102a35;--song:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--ui:"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;font-family:var(--ui);font-size:16px}
+*{box-sizing:border-box}
+html{scroll-padding-top:15px;background:#08161f}
+body{color:var(--paper);margin:0;line-height:1.75;background:radial-gradient(ellipse 66% 780px at 75% 100px,#20445477,transparent),linear-gradient(170deg,#0d222d 0,#0b1c28 28%,#0a1b23 58%,#102a35 79%,#08161f 100%);min-height:100vh}
+button,input,a{font:inherit;touch-action:manipulation}
+button,a{color:inherit}
+button{appearance:none;cursor:pointer;border:1px solid var(--edge);background:transparent;padding:.45em .96em;min-height:40px;border-radius:5px}
+a{color:var(--tint);text-underline-offset:5px;text-decoration-thickness:1px}
+button:hover,button[aria-pressed="true"]{background:#224650a8;color:var(--paper);border-color:#72aca3}
+a:hover{color:#fff3d1}
+:focus-visible{outline:3px solid #ffe09b;outline-offset:4px}
+::selection{background:#4d625a;color:#fff8e6}
+.wrap{max-width:1428px;width:90%;margin-inline:auto}
+nav,.bar,.switch,.caption,.end,.steps{display:flex;align-items:center;flex-wrap:wrap;gap:.7em 1.15em}
+nav,.caption,.end,.bar{justify-content:space-between}
+nav{min-height:81px;border-bottom:1px solid #425968}
+nav a,.end a{font-size:.88rem;text-decoration:none}
+.brand{font:600 19px var(--song);display:flex;align-items:center;gap:12px;color:var(--paper);letter-spacing:.12em}
+.brand svg{width:34px;height:42px;stroke:var(--gold)}
+.bar .brand{letter-spacing:.1em}
+small,.num,.kicker{font:500 .77rem/1.6 var(--ui);letter-spacing:.16em;color:var(--gold)}
+small{font-variant-numeric:tabular-nums}
+nav small{letter-spacing:.07em;font-size:.73rem;white-space:nowrap}
+ul{padding-left:1.2em}
+#lang{min-height:36px;padding:.28em .72em}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2,h3{font-family:var(--song);font-weight:500;line-height:1.33;letter-spacing:.045em}
+h1{font-size:clamp(2.55rem,4.35vw,4.7rem);line-height:1.22;margin:.28em 0 .38em}
+h2{font-size:clamp(1.85rem,2.9vw,3rem);margin:.24em 0}
+h3{font-size:1.35rem}
+p,.detail{font-size:1rem;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(245px,.7fr) 1.55fr;gap:clamp(2rem,4vw,6rem);align-items:center;padding-block:clamp(2rem,3.25vw,4rem) clamp(2.4rem,5.8vw,7rem)}
+.hero p,.text p{line-height:1.95;max-width:36em}
+.hero .stamp{display:flex;align-items:center;gap:.85rem;margin-top:1.6rem}
+.stamp svg{width:60px;height:60px;border:1px solid #65807c69;background:#193a4433;border-radius:50%;padding:7px;flex-shrink:0}
+.stamp span{font:1.07rem/1.5 var(--song)}
+.stamp small{display:block;color:var(--muted);letter-spacing:.02em;font:.78rem/1.75 var(--ui)}
+.lead{display:inline-flex;text-decoration:none;align-items:center;gap:2.25em;font-weight:600;color:#182b2d;background:linear-gradient(108deg,#e4c17f,#f6e4b1);padding:.58em 1.25em;border:1px solid #f6e4b1;border-radius:5px;box-shadow:inset 0 0 0 3px #d0ae704d;margin-top:1.7rem}
+.lead:hover{color:#11242c;filter:brightness(1.05)}
+.lead svg{width:27px;height:16px}
+.scene,.stereo,.mobilepic,.tablet{display:block;position:relative;overflow:hidden;background:#06131b;box-shadow:0 10px 44px #00121c60;outline:1px solid #71908e6b;outline-offset:0}
+.scene{aspect-ratio:16/9}
+img{display:block;max-width:100%;width:100%;height:auto}
+.scene img,.mobilepic img,.tablet img,.stereo img{height:100%;object-fit:contain}
+.caption{margin-top:1.25rem;align-items:flex-start}
+.caption .switch{gap:.45em}
+.caption strong{font:1.42rem/1.55 var(--song);color:var(--paper)}
+.caption p{margin-top:.21em;line-height:1.7;font-size:.91rem}
+.caption span.num{font-size:.78rem;margin-right:1rem;letter-spacing:.06em;display:inline-flex;align-items:center}
+#takeText{max-width:40em;flex:1;min-width:min(100%,260px)}
+.steps{gap:5px;margin-top:1.3rem;flex-wrap:nowrap}
+.steps button{height:34px;min-height:34px;position:relative;flex:1;padding:0;border:0;background:none;min-width:0}
+.steps button:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#64818b}
+.steps button:after{content:"";width:8px;height:8px;background:#132f3b;border:1px solid #86abb0;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.steps button[aria-pressed=true]:after,.steps button:hover:after{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #b3955728}
+.block{border-top:1px solid var(--edge);padding:clamp(3.2em,6vw,6.8em) 0}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);align-items:center;gap:clamp(2em,5vw,6.2em)}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,26px)}
+.handsets{max-width:min(100%,70vh);margin:auto}
+.mobilepic{aspect-ratio:393/852}
+.note{color:var(--muted);font-size:.88rem;line-height:1.7}
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15em 1.6em;margin:1.75em 0}
+dt{font-size:.84rem;color:var(--soft)}
+dd{margin:0;color:#f4dfad;font:clamp(1.45em,2.04vw,2em)/1.53 Georgia,var(--song);font-variant-numeric:tabular-nums}
+.line{display:flex;align-items:center;justify-content:space-between;gap:.35em 1em;flex-wrap:wrap;font-size:.85rem;color:var(--soft);margin-top:.77em;font-variant-numeric:tabular-nums}
+.line strong{color:var(--paper);font-weight:500}
+.controller{padding-top:1.65em;margin-top:1.8em;border-top:1px solid #54707065}
+.controller label,.controller output{font-size:.88rem;color:var(--paper)}
+input[type="range"]{display:block;width:100%;height:37px;margin:.25em 0 .75em;accent-color:var(--gold)}
+.switch{gap:.57rem}
+.switch button{font-size:.89em}
+.links,.tags{display:flex;flex-wrap:wrap;gap:.53em 1.4em;margin-top:1.4em;font-size:.89em}
+.blurb{display:flex;justify-content:space-between;align-items:center;gap:1em 3em;margin-bottom:1.8em;flex-wrap:wrap}
+.blurb p{max-width:48em}
+.tablet{aspect-ratio:568/320}
+.dot{position:absolute;transform:translate(-50%,-50%);width:4.7%;min-width:11px;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #0009,0 0 14px #fff7;background:#ffb67670;pointer-events:none}
+.dot.new{background:#4ff3d170}
+[hidden]{display:none!important}
+.xr{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(240px,1fr);align-items:center;gap:clamp(2em,5vw,6em)}
+.stereo{aspect-ratio:2016/1104}
+.stereo[data-side=left],.stereo[data-side=right]{aspect-ratio:1008/1104;max-height:70vh;margin:auto}
+.stereo[data-side=left] img,.stereo[data-side=right] img{position:absolute;max-width:none;width:200%;top:0}
+.stereo[data-side=right] img{right:0}
+.xr .caption{align-items:center}
+.compare-xr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:0 0 1.1em}
+.compare-xr .note{margin:0;line-height:1.6;flex:1;min-width:min(240px,100%)}
+.compare-xr .switch{gap:.45rem}
+.compare-xr .switch button{min-width:4.5em;min-height:42px}
+.xr-note{margin-top:1em}
+.data{text-align:left;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1.75em 0 1em;line-height:1.65}
+th,td{padding:.8rem .65rem;vertical-align:top;border-bottom:1px solid #37515a;text-align:right;font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+th{font-size:.87em;color:var(--tint)}
+:is(td,th):first-child{text-align:left;padding-left:0;color:var(--paper)}
+:is(td,th):last-child{padding-right:0}
+.dim{color:var(--muted);margin-top:.9em;font-size:.93rem}
+#album>.dim{max-width:none;font-size:.84rem;line-height:1.64}.callout{border-left:2px solid var(--gold);padding:.8em 1.23em;background:#152f39a1;margin:1.6em 0;max-width:81em}
+.end{padding:1.8rem 0 2.6rem;border-top:1px solid var(--edge)}
+.end a{color:var(--paper)}
+:lang(en) h1,:lang(en) h2,:lang(en) h3{font-family:Georgia,serif;letter-spacing:0}
+:lang(en) h1{font-size:clamp(2.55rem,4vw,4.14rem)}
+@media(min-width:991px) and (max-height:770px){nav{min-height:61px}.hero{padding-block:1.9rem 2.55rem}.hero h1{font-size:clamp(2.6rem,4.25vw,3.6rem)}.steps{margin-top:.6em}.caption{margin-top:.8rem}.hero .lead{margin-top:1rem}}
+@media(max-width:990px){.hero,.twocol,.xr{grid-template-columns:1fr;gap:2rem}.hero,.block{padding-block:2.8em}.hero .stamp{display:none}.hero .lead{margin-top:1.2em}.hero p,.text p{max-width:48em}.xr .text{grid-row:auto}.counts{max-width:530px}.handsets{width:min(100%,620px);max-width:none}.handsets .line{align-items:flex-start;flex-direction:column;gap:2px}.caption p{font-size:.93rem}.stereo[data-side=left],.stereo[data-side=right]{width:min(100%,59vh);max-height:none}}
+@media(max-width:630px){.wrap{width:91%}nav{padding:13px 0;min-height:0}.brand{font-size:1.06rem;gap:.42rem}.brand svg{width:26px;height:33px}nav .jump,nav small{display:none}.hero,.block{padding-block:2rem}.hero{gap:1.5em}h1{font-size:2.45rem}.kicker{font-size:.69rem}p{font-size:.94em}.switch{gap:.46em}.caption{gap:1em}.steps{margin-top:.66rem}.line{font-size:.8em}.land{grid-template-columns:1fr;gap:1.35rem}.blurb{margin-bottom:1.35em}.counts{margin:1.2em 0}.controller{margin-top:1.3em;padding-top:1em}.end{justify-content:flex-start}.callout{padding:.76em .95em}.num{letter-spacing:.06em}.xr-note{margin-top:.7em}td,th{font-size:.82rem;line-height:1.56;padding:.7em .25em}td:first-child,th:first-child{padding-left:0;width:28%}.bar{gap:.4em}.data{font-size:.9em}.stereo[data-side=left],.stereo[data-side=right]{max-height:none;width:100%}}
+@media(max-height:610px) and (min-width:631px){.handsets{max-width:min(100%,105vh)}}
+@media(max-width:990px){
+ #way{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ #way .text{display:contents}
+ #way .handsets{order:1;width:min(100%,56vh);margin:1.2em auto 0}
+ #way .controller{order:2;max-width:575px;width:100%;margin:.9em auto 0;padding-top:.3em;border:0}
+ #way .counts{order:3;max-width:none;border-top:1px solid #54707065;padding-top:1.05em}
+ #way .note{order:4}
+ #way .dim{order:5}
+ #way .links{order:6}
+}
+@media(max-width:990px) and (max-height:552px) and (orientation:landscape){
+ #way{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem 1.45rem}
+ #way .handsets{grid-row:1/5;grid-column:2;max-width:100%;width:100%;margin:auto}
+ #way .controller,#way .kicker,#way h2,#way .text p:not(.note):not(.dim){grid-column:1;margin:0}
+ #way .counts,#way .note,#way .dim,#way .links{grid-column:1/-1;margin:.22em 0}
+ #way h2{font-size:1.45rem}
+ #way .switch button{font-size:.8rem;padding:.4em .65em}
+ #way .line{gap:.17rem;font-size:.76rem}
+ #way .handsets{gap:.6em}
+ #way .text p{font-size:.83rem}
+ #way .controller label,#way .controller output{font-size:.8rem}
+}
+@media(max-width:990px){
+ #eyes.xr{gap:.85em}
+ #eyes>figure{grid-row:1}
+ #eyes .text{display:contents}
+ #eyes .text>.kicker{margin-top:1.3em}
+ #eyes h2{margin:0}
+ #eyes .counts,#eyes .links{margin-top:.5em}
+ #stepsXR{grid-row:2;margin:0;gap:.44em}
+}
+@media(max-width:990px) and (max-height:552px) and (orientation:landscape){
+ #eyes.xr{grid-template-columns:minmax(165px,1fr) minmax(0,2fr);gap:.86rem 1.15rem;padding-block:1.1rem}
+ #eyes>figure{display:contents}
+ #eyes .text>*{grid-column:1/-1}
+ #eyes .compare-xr{grid-column:1;grid-row:1;margin:0;gap:.58em;align-self:end}
+ #xrDetail{font-size:.8em;line-height:1.55}
+ #eyes .caption{grid-column:1;grid-row:2;margin:0;gap:.44em;align-self:start}
+ #eyes .caption strong{font-size:1.16rem}
+ #eyes .caption .switch{gap:.3em}
+ #eyes .switch button{font-size:.81rem;padding:.4em .54em;min-width:3.12em}
+ #eyes .compare-xr button{min-width:4.6em}
+ #stereo{grid-column:2;grid-row:1/3;width:min(100%,139vh);margin:0 auto}
+ #stereo[data-side=left],#stereo[data-side=right]{width:min(100%,65vh)}
+ #stepsXR{grid-row:3;gap:.38em}
+ #stepsXR:lang(zh){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ #eyes #stepsXR:lang(zh) button{min-width:0;padding:.3em .15em}
+}
+@media(min-width:554px) and (max-width:990px) and (max-height:552px) and (orientation:landscape){
+ #stepsXR:lang(zh){grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background-color .14s,color .14s,border-color .14s}}
+</style>
+</head>
+<body>
+<header class="wrap" id="top">
+<nav aria-label="导览">
+ <a class="brand" href="先看这里.html"><svg viewBox="0 0 36 44" fill="none" aria-hidden="true"><path d="M18 1L32 11V31L18 43L4 31V11Z M10 29L18 7L26 29L7 17H29Z" stroke-width="1.2"/><circle cx="18" cy="22" r="3"/></svg><span data-en="Cloud Gate">叩天门</span><small>3.0 · H35.1</small></a>
+ <div class="bar"><a class="jump" href="#way" data-en="Guidance">循星</a><a class="jump" href="#pad" data-en="Touch">收剑</a><a class="jump" href="#eyes" data-en="Stereo">双眼</a><a href="#data" data-en="Tests">实测</a><button id="lang" lang="en">EN</button></div>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero" id="journey">
+ <div>
+   <span class="kicker" data-en="FIELD NOTES　 /　 FIVE STARS">循星实测　 /　 五曜入剑</span>
+   <h1 data-en="A star remembered">游衡记得<br>你画的星</h1>
+   <p data-en="Offer a star to the sky whale. Draw a different one on your blade, then light the four seasons. At the pier, look for the mark you left behind.">在云海把第一颗星送给游衡，回到星台为剑重画一颗。点亮四时灯，再去南渡口，看看它带回来的是哪一笔。</p>
+   <div class="stamp"><svg viewBox="0 0 256 256" aria-hidden="true"><path id="given" fill="none" stroke="#ecce8c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="At the first meeting">初遇 · 赠星</span><svg viewBox="0 0 256 256" aria-hidden="true"><path id="kept" fill="none" stroke="#98dbcc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="On the blade">回航 · 留剑</span></div>
+   <a href="叩天门.html" class="lead"><span data-en="Enter the realm">进入仙山</span><svg viewBox="0 0 27 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 8H25L16 1M25 8L16 15"/></svg></a>
+ </div>
+ <figure id="album">
+   <a id="mainShot" class="scene" target="_blank" rel="noopener"><img alt=""></a>
+   <div class="steps" id="keys"></div>
+   <figcaption class="caption"><div id="takeText" aria-live="polite"><span class="num" id="number"></span><strong id="sceneName"></strong><p id="description"></p></div><div class="switch"><button id="mode"></button><button id="prev" aria-label="上一幕" data-label="Previous scene">←</button><button id="next" aria-label="下一幕" data-label="Next scene">→</button></div></figcaption>
+   <p class="dim" data-en="These images come from two runs on the public page with scripted input. Both visits survived a reload. Select any image for the original capture.">以上是正式网页两次实走的画面，由脚本操作键鼠或模拟触控。两次重载都保留了星纹。点开图片可看原图。</p>
+ </figure>
+</section>
+<section class="block twocol" id="way">
+ <div class="text">
+   <span class="kicker" data-en="01　 /　 THE WAY TO THE HORNS">01　 /　 鳌背 · 引路</span>
+   <h2 data-en="Past the offering dish">绕过供盘，走向双角</h2>
+   <p data-en="The old marker could point back to the very spot where you stood. The guide now turns with the rim and leads you to the brow. The number below it is your distance to the casting point.">原来的金标会指回脚下。现在先沿供盘边缘绕过去，越过盘沿便指向双角。金标下的数字告诉你离落笔画路还有多远。</p>
+   <dl class="counts"><div><dt data-en="Reached the brow · H35">到达鳌首 · H35</dt><dd id="was"></dd></div><div><dt data-en="Reached the brow · H35.1">到达鳌首 · H35.1</dt><dd id="now"></dd></div></dl>
+   <p class="note" data-en="Each portrait run starts after the offering. Nine starting positions, mirrored left and right, four step intervals and five heading offsets. The paired views below use the same input and camera.">竖屏测试先走到献供之后，再从 9 个起点分别左右绕行，组合 4 种步长、5 档转向偏差。下方的机位对照使用同一段转向输入。</p>
+   <p class="dim" id="steer"></p>
+   <div class="controller">
+    <div class="bar"><label for="angle" data-en="Matched views">同机位对照</label><output for="angle" id="pose"></output></div>
+    <input type="range" id="angle" min="0" step="1">
+    <div class="switch"><button id="before" aria-label="前一幅" data-label="Previous view">←</button><button id="gap" data-en="Next missing marker">下一处路标缺失</button><button id="after" aria-label="后一幅" data-label="Next view">→</button></div>
+   </div>
+   <div class="links"><a href="Records/Trail/Route.json" data-en="Camera and distance records">机位与路标记录</a><a href="Records/Trail/Controls/sideBW35m.json" data-en="360 portrait trials">竖屏走法明细</a></div>
+ </div>
+ <div class="dual handsets">
+   <figure><a class="mobilepic" id="old" target="_blank" rel="noopener"><img alt=""></a><figcaption class="line"><strong>H35</strong><span id="oldStatus"></span></figcaption></figure>
+   <figure><a class="mobilepic" id="fresh" target="_blank" rel="noopener"><img alt=""></a><figcaption class="line"><strong>H35.1</strong><span id="newStatus"></span></figcaption></figure>
+ </div>
+</section>
+<section class="block" id="pad">
+ <div class="blurb"><div><span class="kicker" data-en="02　 /　 TOUCH">02　 /　 飞剑 · 触控</span><h2 data-en="One tap to sheathe">一触归鞘</h2></div>
+ <div class="switch"><button id="showTap" aria-pressed="true" data-en="Tap position">显示触点</button><button id="switchPad" data-en="English controls">查看英文按键</button></div></div>
+ <div class="dual land">
+  <figure><a class="tablet" id="tapOld" target="_blank" rel="noopener"><img alt=""><i class="dot"></i></a><figcaption class="line"><strong>H35</strong><span id="tapFirst"></span></figcaption></figure>
+  <figure><a class="tablet" id="tapNew" target="_blank" rel="noopener"><img alt=""><i class="dot new"></i></a><figcaption class="line"><strong>H35.1</strong><span id="tapLast"></span></figcaption></figure>
+ </div>
+ <p class="dim" id="padLine"></p>
+ <p class="dim" data-en="Both views show the same moment after summoning, climbing and descending. Circles mark the input point near the upper right of Sheathe. Open either original to see the unmarked frame.">两幅图都取自召剑、上升、下降后，按收剑键前的一刻。圆圈标出收剑键右上方的实测触点。点开可看没有标记的原图。</p>
+ <div class="links"><a href="Records/Trail/Buttons.json" data-en="Layout measurements">布局与触点</a><a href="Records/Trail/Controls/pressBW35m.json" data-en="Input and return states">触控与归鞘状态</a></div>
+</section>
+<section class="block xr" id="eyes">
+ <figure>
+  <div class="compare-xr"><div class="switch" role="group" aria-label="版本" data-label="Edition"><button data-build="35">H35</button><button data-build="351">H35.1</button></div>
+   <p class="note" id="xrDetail"></p></div>
+  <a class="stereo" id="stereo" data-side="both" target="_blank" rel="noopener"><img alt=""></a>
+  <figcaption class="caption"><strong id="phase" aria-live="polite"></strong><div class="switch"><button data-side="left" data-en="Left">左眼</button><button data-side="both" data-en="Both">双眼</button><button data-side="right" data-en="Right">右眼</button></div></figcaption>
+ </figure>
+ <div class="text">
+  <span class="kicker" data-en="03　 /　 SIMULATED WEBXR">03　 /　 以手御剑 · 双眼模拟</span>
+  <h2 data-en="Inside the stereo view">双眼中的引星入剑</h2>
+  <p data-en="These are paired views rendered by the game in a PC browser using IWER. The virtual hands perform the gestures. Select an action, then compare the left and right views. A physical headset has not been tested.">这是在电脑浏览器中用 IWER 模拟头显和手部关节，由游戏分别绘制的两眼画面。选一个动作，切换左右眼核对。尚未使用实体头显。</p>
+  <div class="tags switch" id="stepsXR"></div>
+  <dl class="counts"><div><dt data-en="Sampled stereo pairs">采样双眼帧组</dt><dd id="frameCount"></dd></div><div><dt data-en="Turns">转头次数</dt><dd id="panCount"></dd></div></dl>
+  <p class="note" id="eyesLine"></p>
+  <div class="links"><a href="Records/Trail/StereoParity.json" data-en="Two builds compared">两版逐步对照</a><a href="Records/Trail/Hands.json" data-en="Gesture records">手势记录</a><a href="Records/Trail/Loopback.json" data-en="Local XR entry">本机 XR 入口测试</a></div>
+ </div>
+</section>
+<section class="block data" id="data">
+ <span class="kicker" data-en="04　 /　 REPRODUCIBILITY">04　 /　 运行记录</span>
+ <h2 data-en="What was measured">在 G15 上实测</h2>
+ <p data-en="RTX 3060 Laptop GPU, 6 GB. The measurements below use the browser clock. Scripted replay and exported film rates are reported separately. Touch and stereo were simulated on the same computer.">测试机用的是 6 GB 显存的 RTX 3060 笔记本显卡。下表来自浏览器真实时钟。动作回放和影片帧率另列。竖屏触控与双眼均在这台电脑上模拟。</p>
+ <table><thead><tr><th data-en="Run">操作</th><th data-en="Window">窗口</th><th data-en="Rate (Hz)">回调 / 秒</th><th data-en="p95 (ms)">95 分位<br>毫秒</th><th data-en="Over 50 ms">超 50 毫秒</th></tr></thead><tbody id="timings"></tbody></table>
+ <p id="timingLine" class="dim"></p>
+ <div class="callout"><p id="result"></p><p id="limit" class="dim"></p></div>
+ <div class="links"><a href="验收记录.md" data-en="Review">验收记录</a><a href="Records/Trail/Suite.json" data-en="Test reports">九组回归</a><a href="Records/Trail/Portal.json" data-en="Tree house">树屋遮挡</a><a href="Records/Trail/Balance.json" data-en="Reversed stereo tests">双眼换序复核</a><a href="Records/Trail/Native.json" data-en="Device records">实时时钟</a><a href="Records/Trail/Public.json" data-en="Journey">主线旅程</a><a href="Records/Axis/Circuit/rebuild.json" data-en="Unpacked game">解压重建</a></div>
+</section>
+</main>
+<footer class="wrap end"><a href="先看这里.html" data-en="← The guide">← 返回导览</a><a href="叩天门.html" data-en="Enter the realm">进入仙山</a><a href="README.md" data-en="Controls">游玩手册</a><a href="来源说明.txt" data-en="Credits">素材来源</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<script id="readings" type="application/json">@TRAIL@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),book=JSON.parse($('readings').textContent)
+const words=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML])
+const labels=[...document.querySelectorAll('[data-label]')].map(e=>[e,e.getAttribute('aria-label')])
+let en=false,mode=0,shot=6,where=book.pairs.findIndex(f=>f.i===19),phase=3,side='both',revision='351',show=true,englishPad=false
+const say=(zh,eng)=>en?eng:zh
+const comma=x=>Number(x).toLocaleString('en-US')
+const n=i=>String(i).padStart(2,'0')
+const set=(id,v)=>$(id).textContent=v
+const cut=(k,length)=>(k%length+length)%length
+function action(e,on){e.setAttribute('aria-pressed',String(!!on))}
+function photo(id,path,alt){
+ const a=$(id),img=a.querySelector('img')
+ if(img.getAttribute('src')!==path){img.src=path;a.setAttribute('href',path)}
+ img.alt=alt
+ a.setAttribute('aria-label',alt+say('，查看原图',', open full image'))
+}
+function makeButtons(id,items,choose){
+ const buttons=items.map((o,i)=>{
+   const b=document.createElement('button')
+   b.type='button';b.onclick=()=>choose(i)
+   $(id).append(b)
+   return b
+ })
+ return buttons
+}
+const chapters=makeButtons('keys',book.story,k=>{shot=k;gallery()})
+function gallery(){
+ const item=book.story[shot]
+ photo('mainShot',item.files[mode],say(...item.title))
+ set('number',n(shot+1)+' / '+n(chapters.length))
+ set('sceneName',say(...item.title));set('description',say(...item.detail))
+ const name=mode?say('触控','Touch'):say('桌面','Desktop')
+ set('mode',mode?say('换为桌面','Show desktop'):say('换为触控','Show touch'))
+ $('mainShot').className=mode?'mobilepic':'scene'
+ $('mainShot').style.cssText=mode?'width:min(100%,29vh);margin:auto':''
+ $('mode').setAttribute('aria-label',say('当前为','Current view is ')+name+' · '+$('mode').textContent)
+ for(const [k,b]of chapters.entries()){
+   b.title=say(...book.story[k].title);b.setAttribute('aria-label',b.title);action(b,k===shot)
+ }
+}
+function forward(t){shot=cut(shot+t,chapters.length);gallery()}
+$('mode').onclick=()=>{mode=1-mode;gallery()}
+$('prev').onclick=()=>forward(-1)
+$('next').onclick=()=>forward(1)
+$('album').onkeydown=e=>{if(!e.altKey&&!e.ctrlKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();forward(e.key==='ArrowRight'?1:-1)
+  if(chapters.includes(e.target))chapters[shot].focus()
+}}
+$('angle').max=book.pairs.length-1
+function renderPair(){
+ const s=book.pairs[where]
+ for(const [id,stat,k]of [['old','oldStatus','Old'],['fresh','newStatus','New']]){
+    const q=s[k]
+    const label=q.seen?say('路标可见','Visible')+(q.distance?' · '+q.distance:''):say('无路标','Hidden')
+    set(stat,label)
+    photo(id,q.path,(k==='Old'?'H35':'H35.1')+' · '+label)
+ }
+ $('angle').value=where
+ const display=n(where+1)+' / '+book.pairs.length+'　·　'+say('步序 ','Step ')+(s.i+1)
+ set('pose',display);$('angle').setAttribute('aria-valuetext',display)
+}
+$('angle').oninput=e=>{where=+e.target.value;renderPair()}
+$('before').onclick=()=>{where=cut(where-1,book.pairs.length);renderPair()}
+$('after').onclick=()=>{where=cut(where+1,book.pairs.length);renderPair()}
+$('gap').onclick=()=>{
+ for(let i=1;i<=book.pairs.length;i++){
+   const ix=cut(where+i,book.pairs.length),q=book.pairs[ix]
+   if(book.oldMissing.includes(q.i)&&!q.Old.seen&&q.New.seen){where=ix;break}
+ }
+ renderPair()
+}
+function pad(){
+ const index=englishPad?1:0
+ const cards=[book.taps[0][index],book.taps[1][index]]
+ for(let i=0;i<2;i++){
+   const item=cards[i],id=i?'tapNew':'tapOld',tap=item.first,mark=$(id).querySelector('i')
+   const status=tap.id==='ride'?say('收剑','Sheathe'):say('下降','Descend')
+   photo(id,item.shots.find(a=>a.mode==='down').path,(i?'H35.1':'H35')+' · '+status)
+   set(i?'tapLast':'tapFirst',say('点中「','Tap reached ')+status+say('」',''))
+   mark.hidden=!show;mark.style.left=tap.x/568*100+'%';mark.style.top=tap.y/320*100+'%'
+ }
+ const old=cards[0].misfires.length,now=cards[1].misfires.length
+ const sizes=cards[1].count
+ set('padLine',say('模拟触控，'+sizes+' 种窗口。按下收剑键上缘时误触其他按键的次数从 '+old+' 次降到 '+now+' 次。新版收剑后脚下的剑都已撤下。','In '+sizes+' emulated touch sizes, pressing near the top of Sheathe reached the wrong control '+old+' times before and '+now+' times now. In H35.1 the sword left the feet after every sheath.'))
+ set('switchPad',englishPad?say('查看中文按键','Chinese controls'):say('查看英文按键','English controls'))
+ action($('showTap'),show)
+}
+$('showTap').onclick=()=>{show=!show;pad()}
+$('switchPad').onclick=()=>{englishPad=!englishPad;pad()}
+const stages=makeButtons('stepsXR',book.xr,k=>{phase=k;eyes()})
+function eyes(){
+ const v=book.xr[phase]
+ const old=revision==='35'
+ const legend=old?'H35':'H35.1'
+ photo('stereo',old?v.archive:v.file,legend+' · '+say(...v.title)+say(' · 双眼原图',' · stereo capture'))
+ for(const b of document.querySelectorAll('[data-build]'))action(b,b.dataset.build===revision)
+ set('xrDetail',v.forward?say('看远处圆门下方的小金环。切换版本，比较它与盘沿的距离。','Watch the gold ring under the gate as you switch builds.'):say('同一段动作，切换版本或单眼查看。','Compare the same action, one eye or both.'))
+ $('stereo').dataset.side=side
+ set('phase',say(...v.title))
+ for(const b of document.querySelectorAll('button[data-side]'))action(b,b.dataset.side===side)
+ for(const [i,b]of stages.entries()){b.textContent=say(...book.xr[i].title);action(b,i===phase)}
+}
+for(const b of document.querySelectorAll('[data-build]'))b.onclick=()=>{revision=b.dataset.build;eyes()}
+for(const b of document.querySelectorAll('button[data-side]'))b.onclick=()=>{side=b.dataset.side;eyes()}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.title=say('循星实测 · 叩天门','Field notes · Beyond the Cloud Gate')
+ $('lang').lang=en?'zh-CN':'en'
+ set('lang',en?'中文':'EN')
+ for(const [a,original]of words){
+   if(en)a.textContent=a.dataset.en
+   else a.innerHTML=original
+ }
+ for(const [a,label]of labels)a.setAttribute('aria-label',say(label,a.dataset.label))
+ for(const [j,k]of [['given','gift'],['kept','star']])$(j).setAttribute('d','M'+book.seals[k].map(p=>p.join(' ')).join('L'))
+ set('was',book.was.join(' / '));set('now',book.now.join(' / '))
+ set('frameCount',comma(book.frames));set('panCount',book.pans)
+ set('eyesLine',say(...book.eyeText));set('steer',say(...book.steer))
+ const table=$('timings')
+ table.replaceChildren()
+ for(const q of book.timing){
+   const tr=table.insertRow()
+   for(const value of [say(...q.label),q.screen,q.hz,q.p95,q.late])tr.insertCell().textContent=value
+ }
+ for(const key of ['timingLine','result','limit'])set(key,say(...book[key]))
+ gallery();renderPair();pad();eyes()
+}
+$('lang').onclick=()=>{en=!en;render()}
+render()
+</script>
+</body></html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实测记录 · 叩天门 2.1</title>
+<style>
+:root{color-scheme:light;--text:#213a3b;--dark:#0a2025;--rule:#c8cfbf;--ink:#23464b;--jade:#12625f;--rust:#904528;--aged:#876331;--kai:KaiTi,STKaiti,"Songti SC",SimSun,serif;--num:Georgia,serif;--paper:#f5f3eb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.94 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--text);background:var(--paper)}
+a,button{color:inherit;outline-offset:4px}
+a{text-decoration:none}
+button{cursor:pointer;background:none;font:inherit;border:0}
+a:focus-visible,button:focus-visible{outline:2px solid #c48039}
+p,h1,h2,h3,figure{margin:0;font-weight:400}
+p+p{margin-top:12px}
+header,nav,footer{background:#0b2126;color:#f1e4c9}
+nav{border-bottom:1px solid #ffffff27}
+.wrap{width:min(88%,1240px);margin:0 auto}
+nav .wrap,.actions,.bottom,.menu,.sub{display:flex;align-items:center}
+nav .wrap{min-height:74px;justify-content:space-between;gap:16px}
+.home{font:28px var(--kai);letter-spacing:.14em;white-space:nowrap}
+.home span{font:italic 18px var(--num);color:#e9c690;letter-spacing:.07em}
+.menu{gap:28px;font-size:14px;letter-spacing:.08em}
+.menu a:hover,footer a:hover,header a:hover{color:#f3c68a}
+.hero{min-height:356px;display:grid;grid-template-columns:.86fr 1.07fr;align-items:center;position:relative;gap:4%;padding:46px 0}
+.plate{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero figure{position:relative}
+.hero img{outline:1px solid #f8ecce44;outline-offset:5px}
+.hero small{font:15px var(--num);letter-spacing:.18em;color:#e3bc83}
+h1{font:clamp(41px,4.3vw,78px)/1.4 var(--kai);letter-spacing:.1em;margin:9px 0 12px}
+header p{font-size:15px;max-width:33em;color:#c1d6d4}
+.actions{gap:18px;margin-top:25px;flex-wrap:wrap;font-size:14px}
+.actions a{color:#f3cc95}
+.actions a:first-child{border:1px solid #d5b58288;padding:6px 15px}
+.toc{border-bottom:1px solid var(--rule)}
+.toc .wrap{display:flex;white-space:nowrap;overflow:auto;gap:clamp(18px,3.3vw,50px);scrollbar-width:thin}
+.toc a{padding:13px 0;font-size:14px}
+.toc span{font:italic 16px var(--num);color:var(--aged);margin-right:7px}
+section{display:grid;grid-template-columns:minmax(180px,.32fr) minmax(0,1fr);gap:4.6%;padding:50px 0;border-bottom:1px solid var(--rule);scroll-margin-top:0}
+section>div{min-width:0}
+h2{font:clamp(27px,2.35vw,42px)/1.55 var(--kai);letter-spacing:.09em}
+h2 em{display:block;color:var(--aged);font:italic 22px/1.6 var(--num);letter-spacing:.12em}
+h2 em:after{content:"";display:inline-block;vertical-align:middle;width:43px;height:1px;background:#ae8d55;margin-left:11px}
+h3{font:clamp(21px,1.55vw,26px) var(--kai);color:var(--ink);letter-spacing:.075em;line-height:1.45;margin-bottom:8px}
+main a,.toc a:hover{color:var(--jade)}
+main a:hover{text-decoration:underline;text-underline-offset:4px}
+.links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:7px;font-size:14px;margin-top:18px}
+.probe{margin:25px 0 22px;background:var(--dark);color:#f9ecd5;border-radius:2px;overflow:hidden}
+.sub{justify-content:space-between;gap:7px;padding:11px 16px;flex-wrap:wrap}
+.sub>span{font-size:13px;color:#e1d0af;letter-spacing:.08em}
+.sub div{display:flex;flex-wrap:wrap;gap:4px}
+.sub button{color:#bdd6d5;font-size:13px;padding:4px 11px;white-space:nowrap;border:1px solid transparent;border-radius:2px}
+.sub button:hover{color:#fff1d9}
+.sub button[aria-pressed=true]{background:#efd19917;border-color:#e5c5878c;color:#ffdda3}
+#openShot,#angleLink{display:block;position:relative}
+#angles,#sides,#levels{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#sweep h3{margin-top:26px}
+#sweep .sub{padding:10px 13px}
+#sweep button{font-size:13px;line-height:1.5;padding:6px 9px}
+#sweep .probe{margin-bottom:12px}
+#sweep #frameNote{line-height:1.75;font-size:13px;padding:0 18px 15px;color:#c4d9d7}
+#sweep img{background:#081717}
+@media(max-width:680px){#sweep .sub{padding:9px 7px;justify-content:center}#sweep button{padding:5px 7px;font-size:12px}#angles{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:3px}#sweep #frameNote{font-size:12px;padding:1px 12px 12px}#levels,#sides{gap:1px}}
+#openShot span{position:absolute;right:15px;bottom:13px;background:#092325db;color:#fff5de;padding:3px 10px;font-size:12px}
+#annotation{font-size:13px;color:#c4d9d7;padding:0 20px 18px;line-height:1.8}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:23px 0 16px}
+.compare figure{position:relative}
+.compare figcaption{position:absolute;top:9px;left:9px;background:#061c24bc;color:#fff1ce;font:14px/1.8 var(--num);padding:0 12px;letter-spacing:.09em}
+#checks article{display:grid;grid-template-columns:1fr auto;column-gap:15px;border-bottom:1px solid var(--rule);margin-bottom:23px;padding-bottom:22px}
+#checks article p{grid-column:1/3;grid-row:2;font-size:15px;color:#345254}
+#checks article a{font-size:13px;align-self:center;grid-column:2;grid-row:1}
+#checks article:last-child{margin-bottom:0;padding-bottom:0;border:0}
+.scroll{overflow:auto;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;min-width:705px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.75}
+th,td{text-align:right;font-weight:400;padding:11px 10px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead{background:#16373b;color:#f7ebd2;font-size:13px}
+td.up{color:#a34220;font-weight:500}
+tr:nth-child(even){background:#d5e3d945}
+tbody tr:hover{background:#dbe3d2}
+#time .scroll{margin:18px 0 16px}
+#time .summary{font:23px/1.6 var(--kai);color:var(--jade)}
+#time .method,.fine{font-size:14px;color:#466164;margin-top:13px}
+details{border-top:1px solid var(--rule);margin:16px 0 0}
+summary{cursor:pointer;padding:13px 0 3px;color:var(--jade);font-size:15px}
+aside{color:#f8ebcd;padding:35px 0;background:#123036}
+aside .wrap{display:grid;grid-template-columns:minmax(180px,.32fr) minmax(0,1fr);gap:4.6%}
+aside p{font-size:15px;color:#d6e3df}aside h2 em{color:#ddbf85}
+.bottom{min-height:83px;justify-content:space-between;gap:19px;flex-wrap:wrap;color:#d3e0d8;font-size:13px}
+.bottom span{color:#ddc19a}
+@media(max-width:1050px){.wrap{width:91%}section,aside .wrap{grid-template-columns:1fr;gap:18px}h2 em{display:inline-block;margin-right:17px}.hero{min-height:300px}.hero p{font-size:14px}.hero small{font-size:13px}}
+@media(max-width:730px){body{font-size:15px;line-height:1.85}.wrap{width:90%}nav .wrap{min-height:58px}.home{font-size:22px}.home span{font-size:14px}.menu{gap:17px;font-size:13px}.menu a:nth-child(2){display:none}h2{font-size:25px}h2 em{font-size:19px;margin-right:12px}h2 em:after{width:26px;margin-left:8px}.hero{padding:25px 0 31px;gap:22px;grid-template-columns:1fr}.hero img{outline-offset:3px}h1{font-size:38px;margin:5px 0 7px}.actions{margin-top:16px}.hero small{font-size:12px}.sub{padding:10px;gap:5px}.sub>span{font-size:12px}.sub div{gap:0}.sub button{padding:5px 7px;font-size:12px}#annotation{font-size:12px;padding:0 13px 13px}.compare{gap:9px;margin:15px 0}.compare figcaption{font-size:11px;top:5px;left:5px;padding:0 6px}section{padding:31px 0}#time .summary{font-size:20px}.bottom{padding:22px 0;gap:7px}#checks article p{font-size:14px}table{font-size:13px}.links{font-size:13px}}
+@media(max-width:419px){.menu{gap:11px;letter-spacing:0}.home{letter-spacing:0}.sub>span{display:none}.sub{justify-content:center}.compare{grid-template-columns:1fr}.links{column-gap:14px}}
+@media(max-width:820px){
+.toc .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 7px;padding:7px 0;text-align:center}
+.toc a{font-size:13px;padding:6px 0}
+.toc span{font-size:14px;margin-right:5px}
+#time .scroll{overflow:visible}
+#time table{min-width:0;display:block;line-height:1.65;font-size:14px}
+#time tbody{display:block}
+#time thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#time tr{display:grid;border-bottom:1px solid var(--rule);padding:7px 11px 12px;gap:3px}
+#time td{display:flex;justify-content:space-between;align-items:baseline;gap:9px;white-space:normal;padding:1px 0;border:0}
+#time td:first-child{font:17px/1.9 var(--kai);color:var(--jade);margin-bottom:2px}
+#time td:not(:first-child):before{content:attr(data-label);color:#526967;font-size:12px;text-align:left}
+#time details tr{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 10px 10px}
+#time details td:not(:first-child):not(:last-child){flex-direction:column;gap:0;font-size:15px}
+#time details td:first-child,#time details td:last-child{grid-column:1/4}
+#time details td:last-child{justify-content:flex-start;color:#536f69;font-size:12px}
+#time details td:not(:first-child):before{font-size:11px}
+#time details td:not(:last-child):before{white-space:nowrap}
+#time details td:first-child{margin:0}
+#time .summary{font-size:19px}
+}
+@media(max-width:380px){#time table{font-size:13px}#time td:not(:first-child):before{font-size:11px}#time td{gap:5px}.toc a{font-size:12px}.actions{gap:10px;font-size:13px}}
+@media print{nav,.toc,.actions,.links,details,footer,button{display:none}body,aside,header{background:white;color:#1d3638}.wrap{width:100%}aside p,header p{color:#213a3b}.hero{padding:0;min-height:auto}h1{font-size:36px}section,aside .wrap{display:block;padding:15px 0}h2 em{display:inline-block;margin-right:8px}h2,h3{break-after:avoid}figure,.probe,article,table{break-inside:avoid}.probe{max-width:150mm}#annotation{color:#213a3b}table{min-width:0;font-size:10pt}thead{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="先看这里.html" class="home">叩天门 <span>2.1</span></a><div class="menu"><a href="同机位对照.html">版本对照</a><a href="观龙台.html">观龙台</a><a href="叩天门.html">进入仙境 ↗</a></div></div></nav>
+<header>
+<div class="wrap hero"><div><small>BEYOND THE CLOUD GATE　/　2.1</small>
+<h1>精修实测记录</h1>
+<p>沿着青龙的鬃毛、桃林的枝条与钟舌的摆动，看看这次改了什么。所有对照图都取自运行中的三维场景。</p>
+<div class="actions"><a href="同机位对照.html">54 组静帧对照 →</a><a href="动态对照.html">8 组动态对照 ↗</a></div></div>
+<figure><a href="Art/CloudGate.jpg" target="_blank" rel="noopener"><img src="Gallery/art/CloudGate.jpg" alt="玉宸越过天门" class="plate"></a></figure></div>
+</header>
+<div class="toc"><div class="wrap">
+<a href="#origin"><span>01</span>白线排查</a><a href="#light"><span>02</span>云海与山体</a>
+<a href="#checks"><span>03</span>接合与动作</a><a href="#eyes"><span>04</span>双眼画面</a><a href="#time"><span>05</span>运行开销</a><a href="#range"><span>06</span>验证边界</a>
+</div></div>
+<main class="wrap">
+<section id="origin"><h2><em>01</em>白线排查</h2>
+<div>
+<h3>从耳后沿龙颈看过去</h3>
+<p>{{origin}}</p>
+<div class="probe">
+<div class="sub"><span>固定视角</span><div id="poses"><button data-v="hero">漫游</button><button data-v="front">正面</button><button data-v="profile">侧面</button><button data-v="rear">背面</button></div></div>
+<a id="openShot" target="_blank" rel="noopener" href="Gallery/view20/profile.jpg"><img id="photo" class="plate" src="Gallery/view20/profile.jpg" alt="龙首细饰排查"><span>原图 ↗</span></a>
+<div class="sub"><span>分项检查</span><div id="passes"><button data-v="old">2.0 原图</button><button data-v="noWake">关尾迹</button><button data-v="noFine">关细饰</button><button data-v="new">2.1 成片</button></div></div>
+<p id="annotation" aria-live="polite"></p>
+</div>
+<p>{{sculpt}}</p><p>{{hair}}</p><p>{{rig}}</p>
+<div class="links"><a href="观龙台.html">观龙台 · 按 5 巡龙 ↗</a><a href="同机位对照.html#view-eye">观察瞳孔 ↗</a><a href="同机位对照.html#view-parted">口腔特写 ↗</a><a href="Records/ablation.json">固定机位数据</a><a href="Records/lockfit.json">接缝检测</a><a href="Records/tour.json">镜头检测</a></div>
+</div></section>
+<section id="light"><h2><em>02</em>云海与山体</h2>
+<div><p>{{sea}}</p>
+<div class="compare"><figure><a href="Gallery/view20/range.jpg" target="_blank" rel="noopener"><img class="plate" alt="2.0 群山" src="Gallery/view20/range.jpg"><figcaption>2.0</figcaption></a></figure><figure><a href="Gallery/view21/range.jpg" target="_blank" rel="noopener"><img class="plate" alt="2.1 群山" src="Gallery/view21/range.jpg"><figcaption>2.1</figcaption></a></figure></div>
+<h3>去掉瀑布下的水平雾边</h3>
+<p>开发中从低处望向摘星楼时，山腰浮现一条横线。分别移除近云和飘雾，横线依然存在。接近平视时，云层采样位置会随视角快速偏移。固定该角度范围内的采样间距，再让雾在上下边缘淡出，横线随之消失。</p>
+<p class="fine">{{band}}</p><div class="links"><a href="同机位对照.html#view-cliffShadow">低处看浮岛 →</a><a href="同机位对照.html#xr-rangeRoll-35">侧倾观察 →</a><a href="Records/horizon.json">云层扫描</a><a href="Records/cloud-pose.json">云片转动测试</a></div>
+</div></section>
+<section><h2><em>03</em>接合与动作</h2><div id="checks">{{checks}}
+<h3>两版逐帧对照</h3><p>{{moving}}</p>
+<div class="links"><a href="动态对照.html#dragon">龙首迎光 →</a><a href="动态对照.html#peach">过檐回剑 →</a><a href="动态对照.html#bronze">天钟起摆 →</a><a href="动态对照.html#stars">浑天仪入夜 →</a><a href="动态对照.html#sheath">归鞘与召剑 →</a><a href="动态对照.html#hands">双手写剑 →</a></div>
+<div class="links"><a href="Records/movement-fit.json">校时与帧差</a><a href="Records/movements.json">片段索引</a><a href="Records/media.json">影片解码</a></div>
+<h3 style="margin-top:26px">完整航程 · 有声</h3>
+<div class="links"><a href="先看这里.html#time-19">落剑回旋 →</a><a href="先看这里.html#time-38">飞檐桃雨 →</a><a href="先看这里.html#time-44">莲台共鸣 →</a><a href="先看这里.html#time-68">星河入夜 →</a><a href="先看这里.html#time-88">叩响天钟 →</a><a href="先看这里.html#time-95">玉宸出云 →</a></div></div></section>
+<section id="eyes"><h2><em>04</em>双眼画面</h2><div><p>{{parity}}</p>
+<div class="compare"><figure><a href="同机位对照.html#xr-flowerTouch"><img class="plate" src="Gallery/xr21/flowerTouch.jpg" alt="双手靠近桃花的模拟双眼画面"></a></figure><figure><a href="同机位对照.html#xr-bellReach"><img class="plate" src="Gallery/xr21/bellReach.jpg" alt="双手伸向天钟的模拟双眼画面"></a></figure></div>
+<p>{{stereo}}</p>
+<div id="sweep"><h3>侧倾与转头</h3>
+<p>{{tilt}}</p>
+<div class="probe">
+<div class="sub"><div id="angles"><button data-k="hero">抬首</button><button data-k="profile">龙鬃</button><button data-k="peal">天钟</button><button data-k="arch">朱桥</button><button data-k="tree">桃枝</button><button data-k="cliffShadow">云海</button></div><span>WebXR · 双眼</span></div>
+<a href="Gallery/sweepEyes/heroSweep15.jpg" id="angleLink" target="_blank" rel="noopener"><img class="plate" id="angleShot" src="Gallery/sweepEyes/heroSweep15.jpg" alt="双眼模拟检查图"></a>
+<div class="sub"><div id="sides"><button data-k="0">起点</button><button data-k="15">居中</button><button data-k="30">终点</button></div><div id="levels"><button data-k="sweepEyes">标准</button><button data-k="sweepLight">轻量</button></div></div>
+<div id="frameNote" aria-live="polite"></div></div>
+<div class="links"><a href="Records/sweepEyes.json">标准档 · 186 个姿态</a><a href="Records/sweepLight.json">轻量档 · 186 个姿态</a></div>
+</div>
+<h3 style="margin-top:26px">贴近青龙的边界</h3><p>{{boundary}}</p>
+<div class="links"><a href="Records/guardEyes.json">标准档边界</a><a href="Records/guardLight.json">轻量档边界</a><a href="Records/pursuit.json">加速追龙</a><a href="Films/WebXR.mp4">模拟双眼演示 ↗</a></div>
+<div class="links"><a href="同机位对照.html#xr-salute">双眼对照 →</a><a href="Records/parity.json">机位校对</a><a href="Records/checkEyes.json">标准档</a><a href="Records/checkLight.json">轻量档</a><a href="Records/xr21.json">高清档</a><a href="Records/handloss.json">追踪中断</a></div>
+</div></section>
+<section id="time"><h2><em>05</em>运行开销</h2><div>
+<p class="summary">{{summary}}</p>{{time}}
+<p>{{slower}}</p>
+<p class="method">{{protocol}}</p>
+{{details}}
+<div class="links"><a href="Records/timing.json">打开分轮记录 ↗</a><a href="实测报告.md" download>下载文字版 ↓</a></div>
+</div></section>
+</main>
+<aside id="range"><div class="wrap"><h2><em>06</em>验证边界</h2>
+<div><p>{{limits}}</p><p>十件 GLB 通过格式校验，错误与警告均为零。已核对万象阁内嵌模型与 Models 目录中的文件。通用播放器的材质和光照效果可能有差异。</p></div></div></aside>
+<footer><div class="wrap bottom"><span>叩天门　/　2.1 本地版</span><div class="menu"><a href="Records/models.json">模型校验</a><a href="Records/summary.json">汇总数据</a><a href="先看这里.html">返回首页 ↑</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id)
+const notes={
+ old:'2.0 游戏实景。先看耳后、下颌和龙颈逆光位置的亮丝。',
+ noWake:'只关闭 2.0 的飞行尾迹。鬃毛附近的细丝仍可见。',
+ noFine:'只隐藏 2.0 的细饰。宽鬃仍有明亮轮廓，这一张用于排查来源。',
+ new:'2.1 游戏实景。保留弧形金须，改用层叠的青色鬃束。'
+}
+const state={passes:'old',poses:'profile'}
+function display(){
+ const {passes:v,poses:k}=state
+ const file='Gallery/'+(v==='old'?'view20/'+k:v==='new'?'view21/'+k:'probe/'+k+'-'+v)+'.jpg'
+ $('photo').src=file;$('openShot').href=file;$('annotation').textContent=notes[v]
+ for(const [id,value] of Object.entries(state))for(const btn of $(id).children)btn.setAttribute('aria-pressed',String(btn.dataset.v===value))
+}
+for(const id of Object.keys(state))for(const btn of $(id).children)btn.onclick=()=>{state[id]=btn.dataset.v;display()}
+display()
+const sample={angles:'hero',sides:'15',levels:'sweepEyes'}
+function examine(){
+ const {levels,angles,sides}=sample
+ const url='Gallery/'+levels+'/'+angles+'Sweep'+sides+'.jpg'
+ $('angleShot').src=url
+ $('angleLink').href=url
+ const degrees=({hero:.20,profile:.25,peal:.3,arch:.32,tree:.51,cliffShadow:1.19})[angles]*(Number(sides)/15-1)*180/Math.PI
+ const place=$('angles').querySelector('[data-k="'+angles+'"]').textContent
+ const line=place+'　·　侧倾 '+degrees.toFixed(1)+'°　·　双眼 1280 × 720　·　点击图像查看原图'
+ $('angleShot').alt=line
+ $('frameNote').textContent=line
+ for(const [id,key] of Object.entries(sample))for(const btn of $(id).children)btn.setAttribute('aria-pressed',String(btn.dataset.k===key))
+}
+for(const k of Object.keys(sample))for(const btn of $(k).children)btn.onclick=()=>{sample[k]=btn.dataset.k;examine()}
+examine()
+</script>
+</body></html>

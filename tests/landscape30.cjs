@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict')
+require('./game30.cjs')('landform',async({p,mobile,at,walk,tick,interact,look,state,snap,tap,stroke,cast})=>{
+ at(0,4.482,40)
+ await p.evaluate(()=>{dev.j.start('explore');dev.w.dream.visit('bed')})
+ await tick(.218)
+ assert.equal((await state()).key,'silkwake')
+ await interact();await tick(2.2)
+ await walk([-4.145,.153],[-2.425,-.178])
+ await look(-2.474,1.119,-1.772)
+ await tick(7)
+ await snap('opening')
+ assert.equal((await state()).key,'landscape')
+ await interact()
+ const shape=t=>[.773*(t-.5),.123*Math.cos(t*6*Math.PI)+.058*Math.cos(3*Math.PI*t)+.038*Math.sin(13*Math.PI*t)]
+ await stroke('sketch',shape,88)
+ await tick(.526);await snap('emboss')
+ const check=()=>p.evaluate(()=>{
+   const {w,j}=dev,d=w.dream,r=w.realm
+   return {m:r.painting?.length,max:d.field?.hill.high,min:d.field?.hill.grain,stats:d.field?.stats,
+      tris:d.field?.hill.g.index.count/3,stage:d.travelling,foot:j.floor?.site}
+ })
+ console.log(await check())
+ assert.equal((await check()).m,49)
+ await tick(2.219);await snap('drawing')
+ await walk([-2.416,-.852])
+ await look(-2.474,1.103,-1.771)
+ await tick(.336);await snap('model')
+ await interact()
+ assert((await check()).stage)
+ if(process.argv.includes('--stages')){
+   for(let i=0;i<21;i++){await tick(.134);await snap('stage'+i)}
+ }else await tick(2.795)
+ await tick(.221);await snap('within')
+ const end=await state()
+ console.log(end)
+ assert(end.marks.includes('intopaper')&&!end.blocked&&!end.fly)
+ assert.equal((await check()).foot,-7)
+ at(32.813,10.774,92.485)
+ await p.evaluate(()=>{dev.w.ui.silence()})
+ await look(0,3.753,5.624);await snap('first')
+ await walk([-.02,-7.2],[-.106,-1.22])
+ await look(-4.671,4.439,8.263)
+ await snap('shore')
+ await p.evaluate(()=>{dev.j.start('play');dev.w.dream.visit(true);dev.advance(.256)})
+ assert.equal((await check()).m,49)
+ console.log('saved',await check())
+})

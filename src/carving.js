@@ -70,7 +70,7 @@ export function plume(b,pts,w,colors,axis=Y,k=0,n=17,h=.32,s=10){
 }
 export const side=(pts,d)=>pts.map(p=>[p[0]*d,p[1],p[2]])
 export function glaze(w,finish=0){
- const m=lit(WHITE,{vertexColors:true,side:T.DoubleSide,shininess:[37,61,49,23,51][finish],specular:[0x304055,0xffca76,0x536465,0x464445,0x5f5144][finish],fog:true})
+ const m=lit(WHITE,{vertexColors:true,side:T.DoubleSide,shininess:[37,61,49,23,51,41,57][finish],specular:[0x304055,0xffca76,0x536465,0x464445,0x5f5144,0x796465,0x63898e][finish],fog:true})
  m.customProgramCacheKey=()=> 'celadon'+finish
  m.onBeforeCompile=s=>{
    s.uniforms.night=w.dark
@@ -98,6 +98,26 @@ export function glaze(w,finish=0){
        outgoingLight=mix(outgoingLight,vec3(.027,.049,.071),.131*(1.-gilt));
       `:finish===1?`
        outgoingLight+=diffuseColor.rgb*(.134+.32*skyLight+.37*horizon)+tintLight*(sheen*.881+rim*.271);
+      `:finish===6?`
+       // Fine growth lines run around each individual shield. At glancing
+       // angles let the blue underside of the enamel catch the sky light.
+       float s=surfaceUv.x*2.-1.;
+       float t=surfaceUv.y;
+       float whorl=cos(64.*t+13.*s*s+sin(19.*s));
+       float sharp=1.-smoothstep(.019,.113,fwidth(t));
+       float copper=step(diffuseColor.g,diffuseColor.r);
+       outgoingLight*=.951+.087*whorl*sharp;
+       outgoingLight+=(1.-copper)*vec3(.023,.228,.263)*(.164+.724*rim+.218*horizon);
+       outgoingLight+=tintLight*sheen*(.106+.443*smoothstep(.749,1.,t));
+       outgoingLight+=diffuseColor.rgb*(.143+.121*skyLight);
+      `:finish===5?`
+       float x=surfaceUv.x-.5,y=surfaceUv.y;
+       float paper=x*178.+sin(y*6.)*.52+sin(x*16.+y*4.2);
+       float threads=cos(paper)+.63*sin(paper*1.791)+.418*sin(paper*.373);
+       float weight=1.-smoothstep(.4,2.51,fwidth(paper));
+       outgoingLight*=.911+.045*threads*weight;
+       outgoingLight+=diffuseColor.rgb*(.096+.182*y)+rim*vec3(.241,.139,.084)+tintLight*sheen*.116;
+       outgoingLight+=vec3(.094,.018,.008)*pow(abs(2.*x),5.);
       `:finish===2?`
        outgoingLight+=tintLight*(rim*.295+sheen*.168)+vec3(.139,.291,.32)*horizon*.21;
       `:finish===3?`

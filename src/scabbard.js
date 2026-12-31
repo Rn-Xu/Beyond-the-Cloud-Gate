@@ -1,4 +1,6 @@
-import {T,PI,sin,cos,lerp,smooth,clamp,vec,tint,group,glow,Batch} from './base'
+import {T,PI,tau,sin,cos,abs,pow,lerp,smooth,clamp,vec,tint,group,glow,Batch} from './base'
+import {leafRelief,flourish,wire,teal,pair,malachite} from './craft'
+import {pa} from './carving'
 import {glaze,shell,sweep,plume,X,ice,ivory,gold,bronze,jade,ink} from './carving'
 
 // The origin is the throat. Local -Z points into the case, just as on Jiguang.
@@ -17,10 +19,44 @@ function casework(w,parent){
   section(-3.61,.259,.09),section(-4.85,.209,.078),section(-5.24,.16,.071),
   section(-5.26,.002,.002)
  ],()=>tint(ink,.22),32,28)
- shell(b,[
+ const wall=[
   section(-.036,.385,.144),section(-.48,.376,.145),section(-1.74,.352,.136),
   section(-3.98,.306,.127),section(-4.96,.258,.119),section(-5.22,.212,.089)
- ],(u,v,x)=>tint(Math.abs(x)>.945?dark:green,.76+.15*cos(v*6)+.23*Math.abs(u)),40,38)
+ ]
+ shell(b,wall,(u,v,x)=>tint(abs(x)>.945?dark:green,.793+.13*cos(v*6)+.202*abs(u)+.053*sin(141*v+21*x)),60,74)
+ const axes=wall[0].map((_,i)=>wall.map(row=>row[i]))
+ // Resolve the exact height of the lacquer using the same superellipse as
+ // the case itself. Small veins never lift off the taper near its chape.
+ const skin=(u,z,side,h=.003)=>{
+   let a=0,b=1
+   for(let count=0;count<14;count++){
+     const k=(a+b)*.5
+     if(pa(axes[0],k)>-z)a=k
+     else b=k
+   }
+   const t=(a+b)*.5,r=pa(axes[1],t),e=pa(axes[2],t)
+   return [r*u,(e*pow(1-pow(abs(u),2/.67),.67*.5)+h)*side,-z]
+ }
+ for(const face of pair){
+    for(const d of pair){
+       for(let j=0;j<4;j++){
+         const pos=1.243+.618*j
+         const map=(x,v,h)=>skin(d*(.174+x*.691),pos+.348-.674*v,face,.007+h)
+         flourish(b,map,.0086,0xe6b267,wire)
+         leafRelief(b,map,[.041,-.131],[.822,-.069],.031,[0x419278,malachite,0x85c2ad],-.063,6,.007)
+         const Y=pos+.473
+         b.egg(0xf9d798,...skin(d*.766,Y,face,.008),.014,.009,.024,0,8,0,d*.116)
+       }
+       for(const [start,finish] of [[.277,.947],[1.153,3.837],[4.049,4.771]]){
+          const rail=Array.from({length:15},(_,i)=>skin(d*.916,lerp(start,finish,i/14),face,.008))
+          b.tube(0xe1ae64,rail,.007,16,5,.006)
+       }
+       for(let j=0;j<4;j++){
+          const outline=(u,v,h)=>skin(d*(.083+.184*j+u*.076),4.136+v*.412-.021*j,face,h+.006)
+          leafRelief(b,outline,[.926,0],[-.621,1],.683,[0xd29a52,bronze,wire],.113,6,.014)
+       }
+    }
+ }
  function band(z,length,x,y,edge=ivory,face=bronze){
    shell(b,[section(z,x-.026,y-.022),section(z-.017,x,y),
     section(z-length*.5,x,y),section(z-length+.017,x,y),section(z-length,x-.022,y-.016)],
@@ -38,6 +74,18 @@ function casework(w,parent){
  band(-3.842,.105,.346,.151)
  band(-3.988,.052,.334,.146)
  band(-4.77,.126,.301,.154,bright,jade)
+ for(const [z,r,h] of [[-.287,.39,.149],[-.936,.38,.152],[-1.164,.37,.145],[-3.814,.324,.139],[-4.06,.31,.134],[-4.739,.287,.13]]){
+   const loop=[]
+   for(let j=0;j<=44;j++){
+     const t=tau*j/44
+     loop.push([Math.sign(sin(t))*abs(sin(t))**.67*r,Math.sign(cos(t))*abs(cos(t))**.67*h,z])
+   }
+   b.tube(gold,loop,.0067,48,4)
+ }
+ for(let j=0;j<8;j++)for(const d of pair){
+    const x=d*(j+.53)*.042
+    b.box(0xf8d589,x,.169*(1-(x/.381)**4*.44),-1.104,.019,.011,.019,0,0,PI/4)
+ }
  shell(b,[section(-4.877,.285,.132),section(-5.05,.281,.136),section(-5.29,.229,.119),
           section(-5.407,.127,.072),section(-5.471,.002,.002)],
   (q,v,x)=>tint(v>.64||Math.abs(x)>.825?gold:green,.85+Math.abs(q)*.16),32,26)

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>案上乾坤 · 叩天门</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="house" href="先看这里.html"><i>叩</i><span data-en="Beyond the Cloud Gate">叩天门</span></a>
+ <nav><a href="#paper" data-en="On paper">展卷</a><a href="#reveal" data-en="Scenes">实景</a><a href="#models" data-en="Objects">拆看</a><a href="#ride" data-en="Journey">行迹</a></nav>
+ <button id="language" class="pale">EN</button><a href="叩天门.html" class="begin" data-en="Play ↗">进山门 ↗</a>
+</header>
+<main>
+ <section class="wrap opener" id="paper">
+  <div class="heading"><div class="sig"><b>天阙</b><span>H34</span></div>
+   <div><small data-en="PALACE STUDY · II">天阙宫　上层书室</small><h1 data-en="A river in a scroll">案上乾坤</h1></div>
+   <p data-en="Watch the ink spread into a river. The four lights remember which floors you have visited.">展卷见山，洇墨成河。两座小楼，记得你点过的每一盏四时灯。</p>
+  </div>
+  <div class="paperBody">
+   <div>
+    <a class="frame paperFrame" id="paperLink" target="_blank" rel="noopener" href="Chamber/Paper/cold.jpg"><img fetchpriority="high" id="sky" src="Chamber/Paper/cold.jpg" width="1920" height="1080" alt="天门志"><span class="open" data-en="Full image ↗">原图 ↗</span></a>
+    <div class="line move"><button id="prev" aria-label="上一帧 / Previous frame">←</button><input aria-label="展卷 / Timeline" type="range" id="page" min="0" max="10" value="6" step="1"><button id="next" aria-label="下一帧 / Next frame">→</button><button id="day" class="pale" aria-pressed="false" data-en="Daylight">看日景</button></div>
+   </div>
+   <aside>
+    <div><div class="line"><small class="folio" id="folio"></small><output id="elapsed"></output></div>
+     <h2 id="moment" aria-live="polite"></h2><p id="meaning"></p></div>
+    <div><div class="lamps" id="lamps"></div><button id="clear" class="pale" data-en="No lamps">未点灯</button>
+     <p class="minor" data-en="Choose a season to preview its progress. These are staged states. In the game you climb the towers to light the lamps.">选择季节，查看依次点亮后的卷面。这里用指定进度演示，游戏中要亲自登楼点灯。</p>
+     <a href="#ride" data-en="See the playable route ↓">查看实际操作 ↓</a></div>
+   </aside>
+  </div>
+  <div class="guide">
+    <div><strong data-en="01　Find the desk">壹　入室</strong><p data-en="On the map, choose Heavenly Palace. Take the lotus lift inside the hall or fly in through the door above the moon relief.">按 M 在山图选天阙宫。进正殿搭回风莲台，或御剑越过月梁，从二楼正门飞入。</p></div>
+    <div><strong data-en="02　Read the scroll">贰　问路</strong><p data-en="Sheathe the sword, walk to the moon window and press F at the scroll. The glint indicates the next floor. Read again when the scroll clears.">收剑，走到月窗前，对准书案按 F 读卷。金光会停在下一盏灯的楼层。纸上复原后可再读。</p></div>
+    <div><strong data-en="03　Find four lights">叁　寻灯</strong><p data-en="Go to Star Terrace. Spring and Summer are in the west tower, Autumn and Winter in the east. After lighting all four, draw a circle at the south pier.">去摘星楼。西楼藏春夏，东楼藏秋冬，乘莲台逐层点灯。四灯齐明后到南渡口画圆唤鲲。</p></div>
+  </div>
+ </section>
+ <section class="wrap" id="reveal">
+  <div class="cap"><div><small data-en="I　IN THE GAME">一　同机位实景</small><h2 data-en="Moonlight on the desk">月照花枝，灯暖案头</h2></div>
+  <p class="minor" data-en="Drag the divider to compare the same camera and time of day. Some close views place the camera over the desk, beyond normal walking limits.">拖动分界线对照。两版采用相同机位与昼夜设置，部分近景机位伸到案面上方，超出正常步行范围。</p></div>
+  <div class="bar">
+   <select id="point" aria-label="观察点 / View"></select>
+   <div class="seg" id="platform"><button value="Desk" data-en="Desktop">桌面</button><button value="Portrait" data-en="Portrait">竖屏模拟</button><button value="Stereo" data-en="Stereo">模拟双眼</button></div>
+   <button class="pale" id="sun" aria-pressed="true" data-en="Daylight">看日景</button>
+  </div>
+  <div class="duo" id="duo">
+   <img id="after" alt="H34" decoding="async"><img id="before" alt="H33" decoding="async">
+   <div id="rail"><i>‹ ›</i></div><span id="clearance" hidden data-en="Inspection camera · inside walk boundary">近摄机位 · 触及步行限界</span>
+   <b>H33</b><b>H34</b>
+   <input type="range" id="wipe" value="44" min="0" max="100" aria-label="对照分界 / Image divider">
+  </div>
+  <div class="line caption"><a target="_blank" rel="noopener" id="old">H33 ↗</a><span id="size"></span><a target="_blank" rel="noopener" id="new">H34 ↗</a></div>
+  <div class="turn"><div class="seg"><button id="prevFrame" aria-label="前一个机位 / Previous view">←</button><button id="nextFrame" aria-label="后一个机位 / Next view">→</button></div><p id="remark"></p></div>
+ </section>
+ <section class="wrap" id="models">
+  <div class="cap"><div><small data-en="II　THREE STUDIES">二　三件近观</small><h2 data-en="Openwork and thread">透雕与针脚</h2></div>
+   <p class="minor" data-en="Rotate geometry exported from the game. Separate the layers or look at a section. Studio lighting and the simple material preview are for inspection.">游戏中的几何原件，可旋转、分层和剖看。这里单独布光，以简化材质展示结构。游戏的实际光影见上方对照。</p>
+  </div>
+  <div class="bar">
+    <div id="tools" class="seg"><button value="Censer" data-en="Censer">洞天香炉</button><button value="Plum" data-en="Plum">疏梅青瓷</button><button value="Pair" data-en="Brocade">日月锦垫</button></div>
+    <label><input id="compact" type="checkbox"><span data-en="Light mesh">轻量网格</span></label>
+    <label><input id="shade" type="checkbox"><span data-en="Lamplight">暖灯</span></label>
+  </div>
+  <div class="workbench">
+   <div id="stage">
+    <canvas id="art" tabindex="0" aria-label="旋转模型 / Rotate the object"></canvas>
+    <div id="rescue" hidden data-en="WebGL is unavailable. Use the GLB download links below.">当前浏览器无法启动 WebGL，可从下方下载 GLB 文件。</div>
+    <span id="scale"></span>
+    <div id="poses" class="seg"><button value="front" data-en="Front">正面</button><button value="back" data-en="Back">背后</button><button value="top" data-en="Top">俯视</button><button value="detail" data-en="Detail">近看</button></div>
+   </div>
+   <aside id="controls">
+    <div><small id="objkey"></small><h3 id="objtitle"></h3><p id="objNote"></p></div>
+    <div class="seg" id="parts"></div>
+    <label for="part" class="line"><span data-en="Separate layers">分层距离</span><output id="expansion"></output></label>
+    <input type="range" min="0" max="100" value="0" id="part">
+    <div class="line filters">
+     <label><input type="checkbox" id="wire"><span data-en="Edges">线框</span></label>
+     <label><input type="checkbox" id="shave"><span data-en="Section">纵剖</span></label>
+     <button class="pale" id="home" data-en="Reset">复原</button>
+    </div>
+    <small id="count"></small>
+    <div class="line download"><a id="large" download data-en="Full GLB ↓">标准 GLB ↓</a><a id="small" download data-en="Light GLB ↓">轻量 GLB ↓</a></div>
+   </aside>
+  </div>
+  <p class="minor" data-en="Drag to orbit. Click the model to enable wheel zoom or focus the canvas and use arrow keys, + and −. Right drag to pan. The counter includes whole active meshes, even in section view.">拖动旋转，右键平移。点模型后可用滚轮缩放，也可聚焦画布，用方向键与加减键查看。面数按勾选部件的完整网格计算，剖视不改原件。</p>
+ </section>
+ <section class="wrap" id="ride">
+  <div class="cap"><div><small data-en="III　FROM THE COURTYARD">三　亲至卷前</small><h2 data-en="Enter, read, return">从庭院到书案</h2></div>
+   <p class="minor" data-en="Select a moment in a continuous simulated hand flight or inspect the lamp tests from three starting points. The stereoscopic views are from IWER in Chrome. No physical headset has been tested.">看连续的双手模拟飞行，或查看分别从三处入口起步的点灯测试。双眼来自 Chrome 上的 IWER 模拟，未实测实体头显。</p></div>
+  <div class="movie">
+   <div>
+    <div id="film" class="frame" data-scope="both">
+     <video id="take" playsinline muted preload="metadata" poster="Chamber/Ride/film.jpg" src="Chamber/御剑读卷.mp4" aria-label="御剑进书室 / Fly into the study"></video>
+    </div>
+    <div class="line timebar"><button id="play" data-en="Play">播放</button><input aria-label="录像进度 / Playhead" id="head" type="range" min="0" value="0" max="1000"><output id="stamp">0:00</output></div>
+   </div>
+   <aside>
+    <small data-en="ONE TAKE · 30 FPS">连续取景　/　30 帧每秒</small>
+    <h3 data-en="Over the moon gate">越檐读卷</h3>
+    <p class="minor" data-en="A silent, uncut take. Scripted IWER hand and head poses run at 60 fixed steps a second. Each frame comes from the stereo framebuffer.">从庭院到离开书室，一镜到底。模拟头部和双手，每秒 60 个固定步长，从双眼画面隔帧取样。短片无声。</p>
+    <div class="seg" id="eye"><button value="both" aria-pressed="true" data-en="Both">双眼</button><button value="left" data-en="Left">左眼</button><button value="right" data-en="Right">右眼</button></div>
+    <div id="chapters"></div>
+    <a target="_blank" rel="noopener" href="Chamber/御剑读卷.mp4" data-en="Watch the original ↗">打开原片 ↗</a>
+   </aside>
+  </div>
+  <h3 data-en="Look at the steps">分步查看</h3>
+  <p class="turn" data-en="The Kun route follows one fresh save from the Palace to Lantern Isle and back. These frames come from the public game using map travel, keyboard and mouse inputs.">「乘鲲往返」从空存档开始。正式版同一次游玩，用山图、键鼠飞行、乘台点灯，最后画圆召鲲往返长明洲。</p>
+  <div class="bar"><div id="device" class="seg"><button value="Trip" data-en="Kun route">乘鲲往返</button><button value="Ride" data-en="Hand flight">双手飞行</button><button value="Walk" data-en="Keys">键鼠点灯</button><button value="Touch" data-en="Touch">触屏模拟</button></div><span id="meter"></span></div>
+  <div class="route">
+   <a class="frame" id="link" target="_blank" rel="noopener"><img alt="" id="ridePic"><span class="open" data-en="Full image ↗">原图 ↗</span></a>
+   <div class="places" id="places"></div>
+  </div>
+  <p class="turn"><span id="log"></span></p>
+ </section>
+ <footer class="wrap"><div><strong data-en="Beyond the Cloud Gate">叩天门</strong><small>3.0　/　H34</small></div>
+   <div><a href="先看这里.html" data-en="Entrance">观览入口</a><a href="独显实测.html" data-en="Performance">实测与边界</a><a href="Chamber/模型记录.json" data-en="Mesh data">模型记录</a><a href="Source.zip" data-en="Source">源文件</a><a href="#" data-en="Top ↑">回到页首 ↑</a></div>
+ </footer>
+</main>
+<script>/*SCRIPT*/</script>
+</body></html>

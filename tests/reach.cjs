@@ -21,7 +21,7 @@ require('./browser.cjs')(async p=>{
   const a=V(),b=V(),c=V(),min=new T.Vector3(),max=new T.Vector3()
   let triangles=0
   w.scene.traverse(o=>{
-   if(o.material!==w.pal.arch||!o.isMesh||o.isInstancedMesh)return
+   if((o.material!==w.pal.arch&&o.material!==w.pal.sculpt)||!o.isMesh||o.isInstancedMesh)return
    const mesh=o.geometry,index=mesh.index?.array,verts=mesh.attributes.position
    const pt=(v,i)=>v.fromBufferAttribute(verts,index?index[i]:i).applyMatrix4(o.matrixWorld)
    const count=index?index.length:verts.count

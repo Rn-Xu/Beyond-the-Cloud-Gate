@@ -1,6 +1,8 @@
-import {T,PI,tau,half,sin,cos,sqrt,pow,min,max,abs,clamp,lerp,smooth,vec,col,rng,floor,group,mesh,surface,tint,flat,Batch,PAVE,STONE,MOSS,WOOD,PINE,LEAF,FLOWER,HERB,WHITE} from './base'
+import {T,PI,tau,half,sin,cos,hypot,sqrt,pow,min,max,abs,clamp,lerp,smooth,vec,col,rng,floor,group,mesh,surface,tint,flat,Batch,PAVE,STONE,MOSS,WOOD,PINE,LEAF,FLOWER,HERB,WHITE} from './base'
 
-const bark=0x694837
+import {weld,fine} from './craft'
+import {terraces,hangingFern} from './scree'
+import {ledgeGarden,cultivated} from './grove'
 // Geometry envelopes in the local coordinates of each building site.
 function mark(batch,from,type,x,y,z,seed){
  if(!batch.audit)return
@@ -13,31 +15,61 @@ function mark(batch,from,type,x,y,z,seed){
  if(a.length>from)batch.audit.features.push({type,x,y,z,seed,minX,minY,minZ,maxX,maxY,maxZ})
 }
 // Profiles run from the low root to the sunlit crown. Recesses darken independently of sunlight.
-const spiral=[[0,.084],[.092,.222],[.195,.27],[.306,.435],[.41,.463],[.49,.599],[.62,.637],[.72,.88],[.82,.92],[.91,1],[.974,.95],[.983,.68],[.989,.01]]
-const kars=[[0,1.1],[.34,.98],[.54,.93],[.705,.68],[.812,.669],[.86,.49],[.913,.42],[.954,.38],[.975,.273],[1,.21],[1.001,.01]]
-const boulder=[[0,.62],[.19,.92],[.58,1],[.87,.87],[1,.54],[1.02,.01]]
-const tooth=[[0,.2],[.13,.39],[.21,.56],[.49,.63],[.6,.84],[.92,.91],[1,.7],[1.009,.01]]
+const spiral=[[0,0],[.048,.101],[.152,.235],[.231,.265],[.316,.45],[.424,.488],[.483,.597],[.626,.661],[.708,.863],[.869,.944],[.933,1],[.97,.942],[.979,.68],[.981,0]]
+const kars=[[0,0],[.013,1.1],[.34,.98],[.54,.93],[.705,.68],[.812,.669],[.86,.49],[.913,.42],[.954,.38],[.975,.273],[1,.21],[1.001,0]]
+const boulder=[[0,0],[.049,.62],[.19,.92],[.58,1],[.87,.87],[1,.54],[1.022,0]]
+const tooth=[[0,0],[.069,.281],[.153,.425],[.21,.566],[.49,.63],[.626,.815],[.697,.836],[.904,.921],[.985,.7],[1,.474],[1.009,0]]
 export function cliff(b,x,y,z,rx,h,rz,seed,style=0,N=11,colr=0xd1d3dc,fuzz=1){
- const startIndex=b.a.length
- const rand=rng(seed*121|0),points=[spiral,kars,boulder,tooth][style]
+ const startIndex=b.a.length,begin=b.i.length
+ const split=b.site===4&&style===3&&h>8.1&&y>2.8
+ const rand=rng(seed*121|0),points=split?terraces:[spiral,kars,boulder,tooth][style]
  const dx=rand(-.25,.25)*rx,dz=rand(-.2,.2)*rz,theta=rand(0,tau),drift=rand(-.18,.18)
- const rows=Array.from({length:N},()=>[rand(.84,1.15),rand(-.19,.19),rand(.78,1.04),rand(-.067,.052)])
- b.add(surface(N,points.length-1,(u,t,i,j)=>{
-  let [s,r]=points[j],q=rows[i%N]
-  const a=theta+tau*u+q[1]*fuzz/N*3+drift*s
-  const mag=(1+(q[0]-1)*fuzz)*r*rand(.957,1.043)
-  const hh=s+(j>points.length-4&&style===0?rand(-.025,-.012):j===0||j===points.length-1?0:q[3]*fuzz*min(1,rx/h*3)+rand(-.016,.016))
+ // The same contour is carried up through the strata. Duplicate the seam
+ // vertex exactly, including its height, shade and normal. Close both ends.
+ const near=b.site!=null&&style!==1
+ const cols=near&&N>=8?Math.round((b.compact?1.19:split?2.41:1.54)*N):N
+ const rows=Array.from({length:cols},()=>[rand(.862,1.124),rand(-.17,.17),rand(.72,1.062),rand(-.038,.037)])
+ const seam=[]
+ const g=surface(cols,points.length-1,(u,t,i,j)=>{
+  if(i===cols)return seam[j]
+  let [s,r]=points[j],q=rows[i]
+  const a=theta+tau*u+q[1]*fuzz/cols*3+drift*s
+  const fault=split&&i%5===2?.919-.076*sin(a*7-s*.73):1
+  const mag=(1+(q[0]-1)*fuzz)*r*rand(.953,1.045)*fault
+  const striation=.46+.54*cos(theta+a*4.5+s*.67)
+  const amp=min(1,rx/h*3)*fuzz
+  const hh=s+(r===0?0:clamp(.042+striation*.82,0,1)*amp*q[3]*min(1,(1-s)*12)+rand(-.009,.006)*min(1,r*4))
   const o=pow(max(0,1-s),1.5)
-  let k=tint(colr,q[2]*(.41+.68*smooth(s,.0,.97))*rand(.91,1.08))
-  if(j>=points.length-3&&q[0]<.98)k.lerp(col(0x667843),.45)
-  if(j>points.length-3&&style!==2&&s>0.8)k.g=1.61
-  return [x+rx*mag*sin(a)+dx*o,y+h*(hh-1),z+rz*mag*cos(a)+dz*o,
-    u*max(.8,(rx+rz)*.28)+theta,s*h*.082,k]
- }),WHITE,STONE)
- if(__DEBUG__&&style!==0)mark(b,startIndex,'rock',x,y,z,seed)
+  const c=.452+.645*smooth(s,.04,.954)
+  let k=tint(colr,(r===0?.932:q[2])*(c+.063*striation)*rand(.957,1.064))
+  if(split){
+    const seam=j===10||j===13||j===17
+    const cap=(j===9||j===12||j===16)
+    k.multiplyScalar((seam?.724:cap?1.12:1)*(fault<.98?.73:1))
+    if(cap)k.g+=.671*smooth(sin(a*6.016+j),-.64,.618)
+  }
+  if(j>=points.length-3&&q[0]<.994)k.lerp(col(0x5c7547),.307)
+  if(j>=points.length-2&&style!==2)k.g=1.44
+  const p=[x+rx*mag*sin(a)+dx*o,y+h*(hh-1),z+rz*mag*cos(a)+dz*o,u*max(.8,(rx+rz)*.28)+theta,s*h*.082,k]
+  if(!i)seam[j]=p
+  return p
+ })
+ if(b.site===3&&style===0&&h>31){
+   // The annular crown of Star Pavilion surrounds a hollow reef. Keep
+   // the radial seam but omit the fan across the top of the grotto.
+   g.setIndex(Array.from(g.index.array.slice(0,-6*cols)))
+   g.gridSize=null
+ }
+ b.add(weld(g,cols),WHITE,STONE)
+ if(split)hangingFern(b,g,cols,seed)
+ if(__DEBUG__&&style!==0&&b.audit){
+   mark(b,startIndex,'rock',x,y,z,seed)
+   const f=b.audit.features.at(-1)
+   f.start=begin;f.end=b.i.length
+ }
 }
 export function baseRock(b,x,y,z,rx,rz,h,seed,style=0,n=18,sep=1){
- const rand=rng(seed*763)
+ const rand=rng(seed*763),start=b.a.length
  cliff(b,x,y-.25,z,rx*.99,h,rz*.99,seed,style,24,0xd7d9e2,.72)
  for(let i=0;i<n;i++){
   const a=(i+rand(-.4,.4))*tau/n,r=rand(.77,.91),k=rand(.14,.25)
@@ -46,12 +78,46 @@ export function baseRock(b,x,y,z,rx,rz,h,seed,style=0,n=18,sep=1){
   cliff(b,cx,top,cz,rx*k,depth,rz*k,seed+i*23+2,style===0?3:2,8,rand()>.54?0xeff0ee:0xd4cfc7)
   if(i%2===0)cliff(b,cx+sin(a)*rx*k*.8,top-h*.081,cz+cos(a)*rz*k*.84,rx*k*.45,depth*rand(.4,.93),rz*k*.5,seed+71*i,3,7,0xd5dae5)
  }
+ if(b.site===3&&h>31){
+   for(let i=start;i<b.a.length;i+=3){
+      if(b.a[i+1]<-13.14)continue
+      const r=hypot(b.a[i],b.a[i+2]),lip=9.921*smooth(b.a[i+1],-13.14,-9.13)
+      if(r<lip&&r>.0001){ b.a[i]*=lip/r;b.a[i+2]*=lip/r }
+   }
+ }
 }
-export function cover(b,x,y,z,rx,rz,k=MOSS,color=0xa5af79,n=50){
- b.add(surface(n,2,(u,v)=>{
-  let dx=sin(u*tau)*v*rx,dz=cos(u*tau)*v*rz
-  return [x+dx,y,z+dz,dx/5,dz/5,tint(color,1-v*v*.12)]
- },true),WHITE,k)
+export function cover(b,x,y,z,rx,rz,k=MOSS,color=0xa5af79,n=64,annular=false){
+ if(k!==MOSS){
+   b.add(surface(n,2,(u,v)=>{
+     let dx=sin(u*tau)*v*rx,dz=cos(u*tau)*v*rz
+     return [x+dx,y,z+dz,dx/5,dz/5,tint(color,1-v*v*.12)]
+   },true),WHITE,k)
+   return
+ }
+ // Keep the full walkable ellipse level. Beyond it the sod rolls over
+ // a scalloped lip, then turns under the exposed shelves of basalt.
+ const seed=(rx*321+z*11+x*38)|0
+ const contour=(a,i)=>{
+   const w=.031*sin(7*a+seed)+.021*sin(13*a)+.019*cos(21*a-.84)+.008*sin(35*a)
+   const s=.976+.036+max(-.015,w)
+   const k=.54+.25*sin(6*a-.536)+.18*cos(13*a+seed)
+   const [r,h]=[[0,0],[.54,0],[.94,0],[.99,0],[s+.009,-.041],[s+.025,-.173-k*.27],[s+.02+w*.4,-.568-k*.593],[s+.007+w*.42,-1.089-k*.951],[.903+w,-1.975-k],[.56,-2.871-k],[0,-3.751]][i]
+   // Keep the underside of the island below the submerged passage.
+   const vault=annular&&b.site===2&&i>=8&&cos(a)<-.774
+   const radius=annular&&b.site===3&&i>=9?(i===9?.771:.654):vault&&i===8?max(.932,r):r
+   return [x+rx*radius*sin(a),y+(vault?min(h,-3.762):h),z+rz*radius*cos(a)]
+ }
+ const N=b.compact&&b.site!==2?80:112
+ for(const [start,end,atlas] of [[annular?3:0,5,MOSS],[5,10,STONE]]){
+   let g=surface(N,end-start,(u,v,i,j)=>{
+     const a=(i%N)*tau/N,row=j+start,[X,Y,Z]=contour(a,row)
+     let c=atlas===MOSS?tint(color,[1,1,.91,.92,.83,.769][row]):tint(0xbbc2c0,.914+.106*sin(14*a)-v*.322)
+     if(row===5&&atlas===STONE)c.g=1.331
+     return [X,Y,Z,X/4.286,Z/4.286,c]
+   },true)
+   b.add(weld(g,N),WHITE,b.handGarden&&atlas===MOSS?83:atlas)
+ }
+ if(b.detail)ledgeGarden(b,b.plants,x,y,z,rx,rz,contour,seed)
 }
 export function crag(b,x,y,z,r,h,d,seed){
  cliff(b,x,y+h,z,r,h*1.41,d,seed,2,8,0xd5d3cb)
@@ -67,87 +133,42 @@ export function postcard(t,x,y,z,H,seed){
  for(let j=0;j<2;j++)t.plane(0xb2c481,x,y+H*.46,z,H*1.12,H,PINE,0,seed+1.57*j,0,1,1,j===1)
  if(__DEBUG__)mark(t,startIndex,'grove',x,y,z,seed)
 }
-export function tree(b,t,x,y,z,H,seed,peach=false,quality=1){
- const a0=b.a.length,b0=t.a.length
- const rand=rng(seed*6317+70)
- const a=rand(0,tau),bias=rand(.06,.27),stems=quality===2?9:6
- const fine=peach&&quality>1,hue=peach?0x985e51:0x965e48
- const pos=(s)=>[x+H*(cos(a)*bias*s+sin(a)*sin(s*8)*.08),y+s*H,z+H*(sin(a)*bias*s+cos(a)*sin(s*7)*.076)]
- const start=pos(-.04),top=pos(.93)
- if(b.obstacle)for(let [s,dh,r] of [[.086,.247,.063],[.291,.209,.052],[.478,.199,.045]]){
-   const [X,Y,Z]=pos(s)
-   b.obstacle(X,Y-H*dh*.5,Z,r*H,H*dh,r*H,true)
- }
- b.tube(hue,[start,pos(.22),pos(.41),pos(.64),top],H*.05,quality*4+3,fine?12:7,H*.009,WOOD)
- if(fine){
-   // Twisted grain rises from the roots without adding separate cards to the canopy.
-   for(let j=0;j<7;j++){
-     const pts=[]
-     for(let i=0;i<=7;i++){
-       const v=i*.053,angle=a+j*tau/7+v*1.8+.093*sin(v*20+j),r=H*(.045-.043*v)
-       const [px,py,pz]=pos(v)
-       pts.push([px+r*cos(angle),py,pz+r*sin(angle)])
+export function tree(b,t,x,y,z,H,seed,peach=false,quality=1,heading=0,spread=null){
+ const a0=b.a.length,b0=t.a.length,detail=b.detail?.a.length
+ const begin=b.i.length,petalStart=t.i.length
+ if(spread){
+    // Constrain the scaffold limbs along the wall normal. Place the whole
+    // tree inside the frame, including the attachment points, fruiting
+    // twigs, roots, foliage, and the centres of the trunk colliders.
+    b.frame(x,y,z,0,()=>t.frame(x,y,z,0,()=>{
+       const axis=vec(spread[0],1,spread[1])
+       b.matrix.scale(axis);t.matrix.scale(axis)
+       b.frame(0,0,0,heading,()=>t.frame(0,0,0,heading,()=>cultivated(b,t,0,0,0,H,seed,peach,quality)))
+    }))
+ }else if(heading){
+    b.frame(x,y,z,heading,()=>t.frame(x,y,z,heading,()=>cultivated(b,t,0,0,0,H,seed,peach,quality)))
+ }else cultivated(b,t,x,y,z,H,seed,peach,quality)
+ // In the orchard above the sunken hall the roots spread horizontally
+ // through a shallow layer of soil. Compress only buried wood, including
+ // branch trim, before the rendering and collision meshes are split.
+ if(b.site===2&&z< -7.86&&abs(x)<6.73){
+   for(let [batch,from] of [[b,a0],[b.detail,detail]])if(batch){
+     for(let i=from;i<batch.a.length;i+=3){
+        const depth=-.053-batch.a[i+1]
+        if(depth<=0)continue
+        const slope=Math.exp(-depth/.238)
+        batch.a[i+1]=-.053-.238*(1-slope)
+        const h=batch.b[i+1]/max(slope,.01)
+        const size=Math.hypot(batch.b[i],h,batch.b[i+2])||1
+        batch.b[i]/=size;batch.b[i+1]=h/size;batch.b[i+2]/=size
      }
-     b.tube(j%2?0xb47359:0x71322a,pts,.0072*H,8,5,.0011*H,WOOD)
    }
  }
- for(let j=0;j<(quality>1?6:3);j++){
-  const v=j*2.4+a,r=H*rand(.1,.21)
-  if(fine){
-    b.tube(hue,[pos(.134),pos(.088),[x+r*.55*sin(v-.12),y+H*.019,z+r*.55*cos(v-.12)],
-       [x+r*.826*sin(v+.064),y+.013,z+r*.826*cos(v+.064)],[x+r*sin(v),y-.043,z+r*cos(v)]],
-      H*.036,9,6,H*.004,WOOD)
-  }else b.rod(hue,pos(.099),[x+r*sin(v),y-.02,z+r*cos(v)],H*.037,H*.009,WOOD)
- }
- for(let i=0;i<stems;i++){
-  const s=i/(stems-1),a1=i*2.399+a
-  const mag=(1-s*.41)*H*rand(.26,.56)*(peach?1.08:.94)
-  let head=pos(lerp(.29,.76,s)),h2=y+lerp(.53,.952,s)*H+rand(-.065,.06)*H
-  let m=[head[0]+sin(a1)*mag,h2,head[2]+cos(a1)*mag]
-  let mid=[lerp(head[0],m[0],.61),h2-H*rand(.064,.145),lerp(head[2],m[2],.61)]
-  if(fine){
-    const knot=[lerp(mid[0],m[0],.54)+.032*H*cos(a1),lerp(mid[1],m[1],.71),lerp(mid[2],m[2],.54)-.032*H*sin(a1)]
-    b.tube(hue,[head,mid,knot,m],.024*H,11,7,.004*H,WOOD)
-    const twig=[knot[0]+.087*H*cos(a1),m[1]-.068*H,knot[2]-.085*H*sin(a1)]
-    b.tube(hue,[mid,knot,twig],.008*H,6,5,.001*H,WOOD)
-    for(let l=0;l<3;l++){
-      const az=a1+l*2.39,k=.033*H,px=lerp(twig[0],knot[0],l*.231),py=lerp(twig[1],knot[1],l*.231),pz=lerp(twig[2],knot[2],l*.231)
-      b.frame(px,py,pz,az,b=>{
-        b.rod(hue,[0,0,0],[k*.32,k*.393,k*.39],.008,.005,0,4)
-        b.egg(0xffcb81,.32*k,.387*k,.42*k,.066*k,.062*k,.092*k,0,5)
-        for(let j=0;j<5;j++){
-          let ang=j*tau/5
-          b.egg(l===0?0xffb1b0:0xffd9c7,k*(.32+.131*sin(ang)),k*(.387+.131*cos(ang)),k*.451,.102*k,.136*k,.034*k,0,5,.261,0,-ang)
-        }
-      })
-    }
-  }else{
-    b.rod(hue,head,mid,.024*H,.016*H,WOOD,5)
-    b.rod(hue,mid,m,.017*H,.004*H,WOOD,5)
-  }
-  const R=H*(1-.41*s)*(peach?.264:.318)
-  for(let j=0;j<(quality===2?4:2);j++){
-   let beta=a1+j*2.4,off=(j?rand(.22,.81):0)*R
-   let xx=m[0]+cos(beta)*off,yy=h2+rand(-.24,.15)*R,zz=m[2]+sin(beta)*off
-   if(j===1)b.rod(hue,mid,[xx,yy,zz],H*.009,H*.002,WOOD,4)
-   let w=R*rand(1.02,1.74),h=w*(peach?.61:.402)
-   let shade=peach?tint(0xffdfdd,rand(.93,1.47)):tint(rand()>.38?0xb9ca86:0x9cbe88,rand(.58,.96)+s*.31)
-   for(let k=0;k<3;k++)t.plane(shade,xx,yy+k*h*.038,zz,w,h,peach?FLOWER:LEAF,k===2?-1.28:rand(-.56,.41),beta+1.17*k,rand(-.2,.18),1,1,k===0)
-  }
- }
- for(let j=0;j<6;j++){
-   let [x1,y1,z1]=top,R=H*(peach?.211:.259),a=j*1.238
-   t.plane(peach?0xffeeee:0xcadb86,x1+cos(a)*.51*R,y1-.019*H,z1+sin(a)*.51*R,R*1.37,R*(peach?.857:.561),peach?FLOWER:LEAF,j%3===0?-1.27:rand(-.58,.44),a,rand(-.15,.17))
- }
+ if(__DEBUG__&&b.audit)(b.audit.trees??=[]).push({x,y,z,H,seed,start:begin,end:b.i.length,peach,petalStart,petalEnd:t.i.length})
  if(__DEBUG__){
     mark(b,a0,'wood',x,y,z,seed)
     mark(t,b0,'crown',x,y,z,seed)
- }
- if(quality===2){
-   for(let i=0;i<19;i++){
-    const a=rand(0,tau),r=rand(.1,.53)*H
-    grass(t,x+cos(a)*r,y,z+sin(a)*r,rand(.12,.35),seed+i)
-   }
+    if(b.detail)mark(b.detail,detail,'sprig',x,y,z,seed)
  }
 }
 export function orchard(w,b,t,x,y,z,r,seed,peach=.32,n=12,omit=()=>false,reserves=[]){
@@ -162,7 +183,7 @@ export function orchard(w,b,t,x,y,z,r,seed,peach=.32,n=12,omit=()=>false,reserve
    if(free(xx,zz,1.26*s)){
      crag(b,xx,y,zz,s,rh,s*.86,i*12+seed)
      if(hasTree&&free(xx,zz,H*.926)){
-       tree(b,t,xx,y+s*.65,zz,H,seed+45*i,bloom)
+       tree(b,t,xx,y+rh*1.063,zz,H,seed+45*i,bloom)
      }
    }
    for(let j=0;j<5;j++){
@@ -171,30 +192,5 @@ export function orchard(w,b,t,x,y,z,r,seed,peach=.32,n=12,omit=()=>false,reserve
    }
  }
 }
-export function horizon(w){
- const {scene,pal}=w,rand=rng(1830),b=new Batch(),t=new Batch()
- const make=(x,y,z,r,H,seed,detail=0)=>{
-  cliff(b,x,y,z,r,H,r*.81,seed,1,detail?14:8,detail?0xbec7ce:0xb1b9ce)
-  for(let j=0;j<(detail?8:4);j++){
-   let a=j*2.4,off=r*rand(.28,.79),h=y-rand(.051,.38)*H
-   let xx=x+sin(a)*off,zz=z+cos(a)*off
-   cliff(b,xx,h,zz,r*rand(.37,.58),H*.81,r*rand(.36,.55),seed+82*j,1,7,0xbcc5d4)
-   if(detail||j===0)postcard(t,xx,h-.53,zz,rand(.18,.44)*r,a)
-  }
-  for(let i=0;i<(detail?8:2);i++){
-    let a=i*2.4,k=i===0?0:rand(.1,.32)
-    postcard(t,x+sin(a)*r*k,y-(k*.21+.019)*r,z+cos(a)*r*k,rand(.19,.39)*r,i)
-  }
- }
- for(let i=0;i<64;i++){
-  let a=tau*i/64,r=rand(219,407),h=rand(47,116),x=r*sin(a),z=-54+r*cos(a)
-  if(abs(a-2.68)<.32||abs(a-3.52)<.26)h*=.53
-  make(x,h-73,z,rand(21,65),h,i+31,0)
- }
- for(let [x,y,z,r] of [[-22,-5,-81,11],[-70,-7,-16,12],[-30,-9,-135,14],[-154,24,-76,25],[-114,3,-141,14],[127,23,-158,22],[99,-7,-148,15],[64,-8,23,13],[-39,4,69,14],[18,20,130,21],[-102,26,46,15],[118,12,35,16],[-116,9,-25,19],[127,-8,-93,15]]){
-  make(x,y,z,r,y+65,rand(5,260),1)
-  w.blocks.push({kind:'peak',x,y,z,rx:r,rz:r*.79,h:y+65})
- }
- b.draw(scene,pal.arch);t.draw(scene,pal.leaf)
-}
+export {ranges as horizon} from './ranges'
 

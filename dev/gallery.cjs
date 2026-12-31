@@ -3,6 +3,19 @@ process.chdir(path.resolve(__dirname,'..'))
 const folder='production/Gallery'
 fs.mkdirSync(folder,{recursive:true})
 const stills={summon:1.36,pass:10.3,wake:14.61,catch:21.41,blade:24.97,roof:41.32,spring:43.8,lotus:45.81,leave:50.44,stars:69.62,twilight:71.73,palace:78,bell:90.6,dragon:99.36,home:105.89}
+function updatePress(){
+ const dest='.github/images'
+ fs.mkdirSync(dest,{recursive:true})
+ for(const [src,key] of [['pass','flight'],['ink','ink'],['dragon','dragon'],['lotus','lotus']]){
+   const vista='work/rushes-v2/00420.jpg'
+   const image=key==='flight'&&fs.existsSync(vista)?vista:folder+'/'+src+'.jpg'
+   fs.copyFileSync(image,dest+'/remaster-'+key+'.jpg')
+ }
+}
+if(process.argv.includes('--press-only')){
+ updatePress()
+ process.exit(0)
+}
 require('../tests/browser.cjs')(async p=>{
  const shot=async(name)=>p.screenshot({path:'production/'+name+'.jpg',quality:97})
  const canvas=async(name)=>{
@@ -40,10 +53,11 @@ require('../tests/browser.cjs')(async p=>{
  })
  await canvas('ink')
  for(let [name,time] of Object.entries(stills)){
-  const src='work/rushes/'+String(Math.round(60*time)).padStart(5,'0')+'.jpg'
+  const src='work/rushes-v2/'+String(Math.round(60*time)).padStart(5,'0')+'.jpg'
   if(fs.existsSync(src))fs.copyFileSync(src,folder+'/'+name+'.jpg')
   else{await p.evaluate(t=>{dev.go(t)},time);await canvas(name)}
  }
+ if(process.argv.includes('--press'))updatePress()
  console.log('Captured 1920 x 1080 cover and gallery')
 },{width:1920,height:1080})
 

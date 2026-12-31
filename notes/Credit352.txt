@@ -1,0 +1,28 @@
+叩天门   /   五曜入剑   /   3.0 · H35.2
+制作与来源
+
+模型和交互
+
+场景、角色、建筑和器物源自本项目的 JavaScript、Three.js 几何、局部骨骼、形态键和程序动画。Codex 辅助设计、编程、建模、调光、测试和文档整理。模型按项目自身的制作记录标明来源，未标注为 Meshy 生成。
+
+本轮的雪梨灯在 src/pearshade.js 生成。src/mountainpear.js 与 src/maplelight.js 将它装进树屋。绢面、枝叶、冠檐、底盘、灯座、挂链和穗结都参与真实场景渲染。dev/pearasset352.cjs 从同一套几何定义导出两档 GLB。展台用单独的观察材质和灯光，允许拆开五组件。进入游戏后，绢面明暗会受场景光影响。
+
+山梨、竹编、青瓷炉和药罐的曲面在 src/orchardcarving.js 构建。药签沿用树舍药柜的字帖图集 src/keeperink.js。dev/harvest352.cjs 依照游戏里的位置导出整篮山梨。对照实景使用游戏内光照，分件展台使用独立观察材质。
+
+Axis 内有 20 件展品的两种精度，共 40 个 GLB。除雪梨灯与竹篮外的 18 件取自本项目 H35，导出工具为 dev/clockhouse35.cjs。展台保留相应几何和已有的采样动画，单件模型不包含整套游戏逻辑。原始定义可从 Source.zip 的 src、dev 和 assets 继续编辑。早期 .skin 文件是项目烘焙的场数据、几何或骨骼。浮生院的 hall.png 由场景几何与灯位采样生成。
+
+游戏以外的工具与素材
+
+项目早期已有 5 张 OpenAI ImageGen 图像。dawn.png 用于远天，mist.png 用于云雾，earth.png、lacquer.png、trees.png 用于场景纹理和图集。生成提示在 notes/ImageGen.txt。其余图像的烘焙、生成与来源见 dev 下对应工具。
+音乐与环境声沿用已有作品。score.mp3 与松风、瀑布、御剑、召剑、天钟、脚步、檐铃七组音效来自已记录的 OpenAI Sound 生成内容，提示与原始名称在 notes/Sound.txt。交互另用程序合成与混音。H35.2 未新增生成音频、外部曲目或付费资源。
+前端运行时使用 Three.js，许可随附于 THIRD-PARTY-THREE.txt。构建与测试工具包括 Node.js、esbuild、Playwright、IWER、glTF Validator 和 FFmpeg，依赖见 package-lock.json。页面使用系统字体。开发工具的许可按各自上游声明适用。
+
+影像和记录
+
+主影片「五曜入剑.mp4」取自 H35。它以游戏内输入逐帧录制，配合事件重放混音，含独立中英文字幕轨文件。封面和章节插图也来自本项目既有影像。文件记录见 Records/Trail/Models.json 和 Illustrations.json。
+
+H35.2 的五曜主线与 38 步步行导览从可游玩页面采集。「五曜留影」的实景使用 H35.1 和 H35.2 两个实验入口对准同一机位，包含自由观察的近摄机位。「循星实测」的分眼对照来自两个实验入口和电脑上的 IWER 模拟。双眼录像为无声并排画面，召剑每秒 30 帧，回剑每秒 31 帧。导出速度不能代表设备性能。真实时钟记录见 Records/Trail 下的 Native.json、Balance.json 和 Timber.json。
+
+鹿鸣涧双眼提示对照另用 H35.2 早期候选版作基准。正常画面先保存，读回遮挡时的诊断画面不用于展示。版本、采集方法与模拟设备限制见验收记录。
+
+来源记录用来说明现有项目中的作品和工具。它不包含额外的外部模型采购凭证、平台专项授权函或赛事资格保证。对外发布前，请就具体用途核对相应许可和当期参赛条款。
